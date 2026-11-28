@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tovia · הרשמה</title>
+<meta name="description" content="נרשמים לטוביה בדקה: שם, עסק ומספר עוסק, ושולחים בוואטסאפ.">
+<meta name="theme-color" content="#F7F3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#F7F3EE; --ink:#262626; --muted:#5F5F5F; --forest:#103B33; --mint:#62E6B0; --line:#DDD5CB; --err:#A33B2A;
+          --ease:cubic-bezier(.2,.8,.2,1); }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; min-height:100vh; min-height:100dvh; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans Hebrew",system-ui,sans-serif; line-height:1.6;
+         display:flex; flex-direction:column; }
+  .serif { font-family:"Frank Ruhl Libre",Georgia,serif; font-weight:500; }
+  a { color:var(--forest); }
+  :focus-visible { outline:2px solid var(--forest); outline-offset:3px; }
+  .shell { width:100%; max-width:480px; margin:0 auto; padding:16px 20px 32px; flex:1; display:flex; flex-direction:column; }
+
+  header { display:flex; align-items:center; justify-content:space-between; padding-bottom:18px; }
+  .brand { display:flex; align-items:center; gap:8px; font-size:20px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .logo { width:30px; height:30px; border-radius:50%; background:var(--forest); display:grid; place-items:center; }
+  .count { font-size:14px; color:var(--muted); }
+
+  .progress { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:32px; }
+  .progress i { height:3px; border-radius:2px; background:#E2DAD0; overflow:hidden; }
+  .progress i::after { content:""; display:block; height:100%; background:var(--forest); transform:scaleX(0); transform-origin:right; transition:transform .7s var(--ease); }
+  .progress i.on::after { transform:none; }
+
+  .step { display:none; flex-direction:column; gap:20px; flex:1; }
+  .step.on { display:flex; animation:in .6s var(--ease) both; }
+  h1 { margin:0; font-size:clamp(34px,9vw,44px); line-height:1.08; font-weight:600; letter-spacing:-.02em; }
+  .sub { margin:-10px 0 4px; color:var(--muted); font-size:17px; }
+  label, .label { display:flex; flex-direction:column; gap:6px; font-size:15px; font-weight:500; }
+  label small { font-weight:400; color:var(--muted); }
+  input { height:54px; padding:0 16px; border:1px solid var(--line); border-radius:12px; background:#fff; font:inherit; font-weight:400; font-size:17px; color:var(--ink);
+          transition:border-color .25s, box-shadow .25s; }
+  input:focus { outline:none; border-color:var(--forest); box-shadow:0 0 0 3px rgba(16,59,51,.12); }
+  input.bad { border-color:var(--err); animation:shake .4s; }
+  .error { min-height:22px; margin:-12px 0 -8px; font-size:14px; color:var(--err); }
+
+  .seg { position:relative; display:grid; grid-template-columns:repeat(3,1fr); padding:4px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  .seg::before { content:""; position:absolute; top:4px; bottom:4px; right:4px; width:calc((100% - 8px) / 3); border-radius:9px; background:var(--forest);
+                 transform:translateX(calc(var(--i,0) * -100%)); transition:transform .45s cubic-bezier(.3,1.25,.5,1); }
+  .seg button { position:relative; height:46px; border:0; background:none; font:inherit; font-size:15px; color:var(--muted); cursor:pointer; transition:color .3s; }
+  .seg button[aria-pressed=true] { color:#fff; font-weight:500; }
+
+  .review { margin:0; padding:6px 18px; border-radius:16px; background:#fff; }
+  .review div { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #EEE8E0; }
+  .review div:last-child { border:0; }
+  .review dt { color:var(--muted); } .review dd { margin:0; font-weight:500; text-align:left; overflow-wrap:anywhere; }
+
+  .actions { margin-top:auto; padding-top:20px; display:flex; gap:10px; }
+  .cta { flex:1; display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 24px; border:0; border-radius:12px;
+         background:var(--mint); color:#14241F; font:inherit; font-weight:600; font-size:18px; text-decoration:none; cursor:pointer; transition:transform .25s var(--ease), background .2s; }
+  .cta:hover { background:#4FDCA2; transform:translateY(-2px); }
+  .cta:active { transform:scale(.98); }
+  .back { min-height:56px; padding:0 18px; border:1px solid var(--line); border-radius:12px; background:none; font:inherit; font-size:16px; color:var(--muted); cursor:pointer; }
+
+  .scene { position:relative; overflow:hidden; height:220px; border-radius:24px; display:grid; place-items:center; }
+  .scene svg.hills { position:absolute; inset:0; width:100%; height:100%; }
+  .badge { position:relative; width:76px; height:76px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 14px 34px rgba(16,59,51,.25); animation:pop .7s var(--ease) both; }
+  .badge path { stroke-dasharray:30; animation:draw .5s ease-out .4s both; }
+
+  @keyframes in { from { opacity:0; transform:translateY(18px) } to { opacity:1; transform:none } }
+  @keyframes shake { 25% { transform:translateX(5px) } 75% { transform:translateX(-5px) } }
+  @keyframes pop { from { opacity:0; transform:scale(.5) } to { opacity:1; transform:none } }
+  @keyframes draw { from { stroke-dashoffset:30 } to { stroke-dashoffset:0 } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+  @media (min-width:700px) { .shell { padding-top:40px; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <a class="brand" href="./">
+      <span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+      Tovia
+    </a>
+    <span class="count" id="count" aria-live="polite">שלב 1 מתוך 3</span>
+  </header>
+  <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <form class="step on" novalidate>
+    <h1>נעים מאוד, <span class="serif">אני טוביה.</span></h1>
+    <p class="sub">ואיך קוראים לכם?</p>
+    <label>השם המלא שלך<input id="owner" name="name" autocomplete="name" maxlength="60" required></label>
+    <label>שם העסק <small>כפי שיופיע על האישורים</small><input id="business" name="organization" autocomplete="organization" maxlength="60" required></label>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button class="cta">ממשיכים ←</button></div>
+  </form>
+
+  <form class="step" novalidate>
+    <h1>איזה עסק <span class="serif">יש לכם?</span></h1>
+    <div class="label">סוג העסק
+      <div class="seg" id="seg">
+        <button type="button" data-type="עוסק פטור" data-id="מספר עוסק פטור" aria-pressed="true">עוסק פטור</button>
+        <button type="button" data-type="עוסק מורשה" data-id="מספר עוסק מורשה" aria-pressed="false">עוסק מורשה</button>
+        <button type="button" data-type='חברה בע"מ' data-id="ח.פ" aria-pressed="false">חברה בע"מ</button>
+      </div>
+    </div>
+    <label><span id="id-label">מספר עוסק פטור</span><input id="bid" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="9 ספרות" dir="ltr" style="text-align:right" required></label>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button type="button" class="back">חזרה</button><button class="cta">ממשיכים ←</button></div>
+  </form>
+
+  <form class="step" novalidate>
+    <h1>בודקים, <span class="serif">ושולחים.</span></h1>
+    <label>אימייל <small>לא חובה</small><input id="email" type="email" name="email" autocomplete="email" maxlength="60" dir="ltr" style="text-align:right"></label>
+    <p class="error" role="alert"></p>
+    <dl class="review" id="review"></dl>
+    <p class="sub" style="margin:0;font-size:15px">הכפתור פותח וואטסאפ עם הפרטים כתובים. שולחים את ההודעה, וטוביה מאשר. ההודעה מהטלפון שלכם היא האימות, אז אין סיסמה ואין קוד.</p>
+    <div class="actions"><button type="button" class="back">חזרה</button><button class="cta">שולחים לטוביה ←</button></div>
+  </form>
+
+  <div class="step" id="done">
+    <div class="scene" aria-hidden="true">
+      <svg class="hills" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D8C5"/><stop offset="1" stop-color="#F9EEE2"/></linearGradient></defs>
+        <rect width="400" height="220" fill="url(#sky)"/>
+        <circle cx="300" cy="66" r="26" fill="#F7C9A6"/>
+        <path d="M0 140 C70 100 140 112 210 130 S350 106 400 122 V220 H0Z" fill="#A9C7A6"/>
+        <path d="M0 170 C90 136 170 162 250 154 S360 144 400 160 V220 H0Z" fill="#5E9373"/>
+        <path d="M0 198 C100 174 190 194 280 184 S370 186 400 190 V220 H0Z" fill="#1F5A48"/>
+      </svg>
+      <div class="badge"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#103B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    </div>
+    <h1>עוד לחיצה אחת, <span class="serif">בוואטסאפ.</span></h1>
+    <p class="sub" style="margin:0">נפתח לכם צ'אט עם טוביה, וההודעה כבר כתובה. לחצו "שליחה", אשרו את הפרטים, וזהו: אפשר להוציא את האישור הראשון.</p>
+    <div class="actions" style="flex-direction:column">
+      <a class="cta" id="wa" href="#">לא נפתח? פותחים שוב ←</a>
+      <button type="button" class="back" id="edit">תיקון פרטים</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // The bot's WhatsApp number, digits only. Keep in sync with index.html.
+  var BOT_NUMBER = "15551484068";
+
+  var steps = [].slice.call(document.querySelectorAll(".step")), bars = document.querySelectorAll(".progress i"), at = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var seg = $("seg"), segButtons = [].slice.call(seg.querySelectorAll("button"));
+
+  function show(i) {
+    steps[at].classList.remove("on"); at = i; steps[at].classList.add("on");
+    bars.forEach(function (b, n) { b.classList.toggle("on", n <= Math.min(at, 2)); });
+    $("count").textContent = at < 3 ? "שלב " + (at + 1) + " מתוך 3" : "";
+    var first = steps[at].querySelector("input"); if (first && at < 3) first.focus();
+    scrollTo(0, 0);
+  }
+  function fail(input, text) {
+    steps[at].querySelector(".error").textContent = text;
+    input.classList.remove("bad"); void input.offsetWidth; input.classList.add("bad"); input.focus();
+    return false;
+  }
+  // Same check digit rule as the bot (app/services/signup.py): Israeli ID / עוסק number, or 5xxxxxxxx for a company.
+  function validId(digits, company) {
+    if (company) return /^5\d{8}$/.test(digits);
+    if (!/^\d{5,9}$/.test(digits)) return false;
+    var d = ("000000000" + digits).slice(-9), total = 0;
+    for (var i = 0; i < 9; i++) { var n = +d[i] * (1 + i % 2); total += n > 9 ? n - 9 : n; }
+    return total % 10 === 0;
+  }
+  function kind() { return segButtons.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0]; }
+  function clean(v) { return v.replace(/\s+/g, " ").trim(); }
+
+  segButtons.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      segButtons.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      seg.style.setProperty("--i", i);
+      $("id-label").textContent = b.dataset.id;
+    });
+  });
+
+  var checks = [
+    function () {
+      if (clean($("owner").value).length < 2) return fail($("owner"), "נשמח לדעת איך קוראים לך.");
+      if (clean($("business").value).length < 2) return fail($("business"), "חסר שם העסק.");
+      return true;
+    },
+    function () {
+      var digits = $("bid").value.replace(/\D/g, "");
+      if (!validId(digits, kind().dataset.id === "ח.פ")) return fail($("bid"), kind().dataset.id + " לא נראה תקין. שווה לבדוק שוב.");
+      return true;
+    },
+    function () {
+      var email = clean($("email").value);
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return fail($("email"), "האימייל לא נראה תקין. אפשר גם להשאיר ריק.");
+      return true;
+    }
+  ];
+
+  function fields() {
+    var rows = [["שם", clean($("owner").value)], ["עסק", clean($("business").value)], ["סוג", kind().dataset.type],
+                ["מספר", $("bid").value.replace(/\D/g, "")]];
+    if (clean($("email").value)) rows.push(["אימייל", clean($("email").value)]);
+    return rows;
+  }
+  function review() {
+    var dl = $("review"); dl.textContent = "";
+    fields().forEach(function (r) {
+      var row = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = r[0]; dd.textContent = r[1]; row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+    });
+  }
+  function link() {
+    var text = "הרשמה ל-Tovia\n" + fields().map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
+    return "https://wa.me/" + BOT_NUMBER + "?text=" + encodeURIComponent(text);
+  }
+
+  steps.slice(0, 3).forEach(function (form, i) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      form.querySelector(".error").textContent = "";
+      if (!checks[i]()) return;
+      if (i === 1) review();
+      if (i === 2) { $("wa").href = link(); window.open(link(), "_blank", "noopener"); }
+      show(i + 1);
+    });
+    form.addEventListener("input", function () { form.querySelector(".error").textContent = ""; });
+    var back = form.querySelector(".back"); if (back) back.addEventListener("click", function () { show(i - 1); });
+  });
+  $("email").addEventListener("input", review);
+  $("edit").addEventListener("click", function () { show(0); });
+</script>
+</body>
+</html>
