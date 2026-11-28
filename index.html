@@ -5,57 +5,124 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tovia · אישור תשלום ללקוח בהודעת וואטסאפ</title>
 <meta name="description" content="כותבים לבוט בוואטסאפ מי שילם, כמה ועל מה. הלקוח מקבל אישור תשלום PDF ממותג תוך שניות.">
+<meta name="theme-color" content="#F7F3EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#F7F5F0; --ink:#1C1F1D; --muted:#5B635E; --green:#14532D; --line:#E2DED5; --card:#FFFFFF; }
+  :root { --bg:#F7F3EE; --ink:#2E2E2E; --muted:#5F5F5F; --forest:#103B33; --mint:#62E6B0; --line:#E8E1D9; --card:#FFFFFF; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:Heebo,system-ui,sans-serif; line-height:1.6; }
-  main { max-width:720px; margin:0 auto; padding:32px 20px 56px; }
-  header { display:flex; align-items:center; gap:10px; font-weight:900; font-size:22px; }
-  .logo { width:34px; height:34px; border-radius:10px; background:var(--green); display:grid; place-items:center; }
-  h1 { font-size:clamp(32px,7vw,48px); line-height:1.12; letter-spacing:-.5px; margin:48px 0 14px; font-weight:900; }
-  h1 span { color:var(--green); }
-  .lead { font-size:19px; color:var(--muted); margin:0 0 28px; max-width:560px; }
-  .cta { display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:0 26px; border-radius:14px;
-         background:var(--green); color:#fff; font-weight:700; font-size:18px; text-decoration:none; }
-  .cta:hover { background:#0F3F22; } .cta:focus-visible { outline:3px solid #86B899; outline-offset:3px; }
-  .note { font-size:14px; color:var(--muted); margin-top:12px; }
-  ol { list-style:none; padding:0; margin:48px 0 0; display:grid; gap:14px; counter-reset:s; }
-  li { counter-increment:s; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px;
-       display:grid; grid-template-columns:40px 1fr; gap:14px; align-items:start; }
-  li::before { content:counter(s); width:40px; height:40px; border-radius:50%; background:#E6EFE8; color:var(--green);
-               font-weight:900; display:grid; place-items:center; }
-  li strong { display:block; font-size:17px; } li span { color:var(--muted); }
-  code { background:#EFECE4; border-radius:8px; padding:2px 8px; font-family:inherit; font-weight:500; white-space:nowrap; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Heebo,system-ui,sans-serif; line-height:1.6; overflow-wrap:break-word; }
+  .serif { font-family:"Frank Ruhl Libre",Georgia,serif; }
+  a:focus-visible { outline:2px solid var(--forest); outline-offset:3px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:16px 20px 40px; }
+
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 0 20px; }
+  .brand { display:flex; align-items:center; gap:8px; font-size:20px; font-weight:500; }
+  .logo { width:30px; height:30px; border-radius:50%; background:var(--forest); display:grid; place-items:center; flex:none; }
+  .top-link { color:var(--forest); font-size:15px; padding:10px 4px; }
+
+  .hero { display:grid; gap:28px; }
+  h1 { margin:0 0 14px; font-size:clamp(38px,10vw,68px); line-height:1.08; font-weight:500; letter-spacing:-.02em; }
+  .lead { margin:0 0 24px; font-size:clamp(16px,2.2vw,19px); color:var(--muted); max-width:520px; }
+  .cta { display:flex; align-items:center; justify-content:center; min-height:54px; padding:0 28px; border-radius:10px;
+         background:var(--mint); color:#1E2B27; font-weight:500; font-size:18px; text-decoration:none; transition:transform .2s, background .2s; }
+  .cta:hover { background:#4FDCA2; transform:translateY(-1px); }
+  .note { margin:12px 0 0; font-size:14px; color:var(--muted); }
+
+  /* landscape panel with the chat demo floating on it */
+  .scene { position:relative; overflow:hidden; border-radius:24px; min-height:400px; padding:20px 16px;
+           display:flex; flex-direction:column; justify-content:center; gap:10px; }
+  .scene svg.hills { position:absolute; top:0; left:-5%; width:110%; height:100%; animation:sway 18s ease-in-out infinite; }
+  .bubble { position:relative; max-width:88%; background:#fff; border-radius:14px; padding:12px 14px; font-size:15px; line-height:1.5;
+            box-shadow:0 8px 24px rgba(16,59,51,.14); }
+  .me { align-self:flex-start; background:#E3F1EA; animation:b1 10s ease infinite; }
+  .bot { align-self:flex-end; width:88%; display:grid; gap:2px; animation:b2 10s ease infinite; }
+  .bot span { color:var(--muted); }
+  .btns { display:flex; gap:8px; margin-top:8px; }
+  .btns b { flex:1; text-align:center; padding:8px 0; border-radius:8px; font-weight:500; background:#F3EEE8; color:var(--muted); }
+  .btns b:first-child { background:var(--mint); color:#1E2B27; }
+  .sent { align-self:flex-end; background:var(--forest); color:#fff; box-shadow:none; animation:b3 10s ease infinite; }
+
+  .steps { list-style:none; margin:56px 0 0; padding:0; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); counter-reset:s; }
+  .steps li { counter-increment:s; background:var(--card); border-radius:20px; padding:24px; }
+  .steps li::before { content:counter(s); display:block; font-family:"Frank Ruhl Libre",Georgia,serif; font-size:44px; line-height:1; color:var(--forest); margin-bottom:14px; }
+  .steps strong { display:block; font-size:20px; font-weight:500; margin-bottom:6px; }
+  .steps p { margin:0; color:var(--muted); }
+  .msg { display:block; margin-top:10px; padding:10px 12px; border-radius:12px; background:var(--bg); color:var(--ink); font-size:15px; }
+
   footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+
+  @keyframes sway { 0%,100% { transform:translateX(0) } 50% { transform:translateX(-12px) } }
+  @keyframes b1 { 0% { opacity:0; transform:translateY(10px) } 6%,92% { opacity:1; transform:none } 100% { opacity:0 } }
+  @keyframes b2 { 0%,22% { opacity:0; transform:translateY(10px) } 29%,92% { opacity:1; transform:none } 100% { opacity:0 } }
+  @keyframes b3 { 0%,56% { opacity:0; transform:translateY(10px) } 63%,92% { opacity:1; transform:none } 100% { opacity:0 } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+
+  @media (min-width:900px) {
+    .wrap { padding:24px 32px 64px; }
+    .hero { grid-template-columns:1fr 1fr; align-items:center; gap:56px; }
+    .cta { display:inline-flex; }
+    .scene { min-height:520px; padding:32px; }
+    .steps { margin-top:80px; }
+  }
 </style>
 </head>
 <body>
-<main>
+<div class="wrap">
   <header>
-    <div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
-    Tovia
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+      Tovia
+    </div>
+    <a class="top-link join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20">הרשמה</a>
   </header>
 
-  <h1>אישור תשלום ללקוח, <span>בהודעת וואטסאפ אחת.</span></h1>
-  <p class="lead">כותבים לבוט מי שילם, כמה ועל מה. אתם מאשרים בלחיצה, והלקוח מקבל אישור תשלום PDF עם שם העסק שלכם תוך שניות.</p>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>אישור תשלום ללקוח, <span class="serif">בהודעת וואטסאפ אחת.</span></h1>
+        <p class="lead">כותבים לבוט מי שילם, כמה ועל מה. אתם מאשרים בלחיצה, והלקוח מקבל אישור תשלום PDF עם שם העסק שלכם תוך שניות.</p>
+        <a class="cta join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20">הרשמה בוואטסאפ ←</a>
+        <p class="note">חינם בתקופת הבטא · 30 אישורים בחודש · בלי אפליקציה ובלי סיסמה</p>
+      </div>
 
-  <a class="cta" id="join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20">הרשמה בוואטסאפ</a>
-  <p class="note">חינם בתקופת הבטא · 30 אישורים בחודש · בלי אפליקציה ובלי סיסמה</p>
+      <div class="scene" aria-hidden="true">
+        <svg class="hills" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D8C5"/><stop offset="1" stop-color="#F9EEE2"/></linearGradient></defs>
+          <rect width="400" height="420" fill="url(#sky)"/>
+          <path d="M0 300 C70 250 140 262 210 286 S350 256 400 276 V420 H0Z" fill="#A9C7A6"/>
+          <path d="M0 340 C90 296 170 326 250 318 S360 306 400 324 V420 H0Z" fill="#5E9373"/>
+          <path d="M0 384 C100 350 190 376 280 362 S370 364 400 370 V420 H0Z" fill="#1F5A48"/>
+        </svg>
+        <div class="bubble me">אישור לדנה כהן 050-1234567 על 450 ₪ עבור ייעוץ, שולם בביט</div>
+        <div class="bubble bot">
+          <strong style="font-weight:500">אישור תשלום, לבדיקה</strong>
+          <span>לקוח: דנה כהן</span>
+          <span>סכום: ₪450.00 · ביט</span>
+          <span>עבור: ייעוץ</span>
+          <div class="btns"><b>אשר ושלח</b><b>בטל</b></div>
+        </div>
+        <div class="bubble sent">✓ נשלח לדנה כהן (050-1234567)</div>
+      </div>
+    </section>
 
-  <ol>
-    <li><div><strong>נרשמים בהודעה אחת</strong><span>שולחים לבוט של Tovia: <code>הרשמה שם העסק</code>. המספר שממנו כתבתם הוא החשבון שלכם.</span></div></li>
-    <li><div><strong>כותבים מי שילם</strong><span>למשל: <code>אישור לדנה כהן 050-1234567 על 450 ₪ עבור ייעוץ, שולם בביט</code></span></div></li>
-    <li><div><strong>מאשרים, והלקוח מקבל</strong><span>תקבלו סיכום לבדיקה. רק אחרי "אשר ושלח" נשלח ללקוח אישור PDF בוואטסאפ.</span></div></li>
-  </ol>
+    <ol class="steps">
+      <li><strong>נרשמים בהודעה אחת</strong><p>שולחים לבוט של Tovia את המילה "הרשמה" ואת שם העסק. המספר שממנו כתבתם הוא החשבון שלכם.</p><span class="msg">הרשמה סטודיו נועה</span></li>
+      <li><strong>כותבים מי שילם</strong><p>שם הלקוח, הטלפון שלו, הסכום ועל מה. בשפה חופשית.</p><span class="msg">אישור לדנה כהן 050-1234567 על 450 ₪ עבור ייעוץ, שולם בביט</span></li>
+      <li><strong>מאשרים, והלקוח מקבל</strong><p>תקבלו סיכום לבדיקה. רק אחרי "אשר ושלח" נשלח ללקוח אישור PDF בוואטסאפ.</p></li>
+    </ol>
+  </main>
 
   <footer>אישור תשלום / סיכום עסקה שמופק ב-Tovia אינו מהווה מסמך חשבונאי מוכר לצורכי מס.</footer>
-</main>
+</div>
 <script>
-  // Set the bot's WhatsApp number (digits only, e.g. 9725XXXXXXXX) and the button opens a chat with it.
+  // Set the bot's WhatsApp number (digits only, e.g. 9725XXXXXXXX) and the buttons open a chat with it.
   var BOT_NUMBER = "";
-  if (BOT_NUMBER) document.getElementById("join").href = "https://wa.me/" + BOT_NUMBER + "?text=" + encodeURIComponent("הרשמה ");
+  if (BOT_NUMBER) document.querySelectorAll(".join").forEach(function (a) {
+    a.href = "https://wa.me/" + BOT_NUMBER + "?text=" + encodeURIComponent("הרשמה ");
+  });
 </script>
 </body>
 </html>
