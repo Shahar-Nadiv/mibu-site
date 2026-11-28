@@ -98,9 +98,9 @@
     <h1>איזה עסק <span class="serif">יש לכם?</span></h1>
     <div class="label">סוג העסק
       <div class="seg" id="seg">
-        <button type="button" data-type="עוסק פטור" data-id="מספר עוסק פטור" aria-pressed="true">עוסק פטור</button>
-        <button type="button" data-type="עוסק מורשה" data-id="מספר עוסק מורשה" aria-pressed="false">עוסק מורשה</button>
-        <button type="button" data-type='חברה בע"מ' data-id="ח.פ" aria-pressed="false">חברה בע"מ</button>
+        <button type="button" data-key="exempt" data-type="עוסק פטור" data-id="מספר עוסק פטור" aria-pressed="true">עוסק פטור</button>
+        <button type="button" data-key="licensed" data-type="עוסק מורשה" data-id="מספר עוסק מורשה" aria-pressed="false">עוסק מורשה</button>
+        <button type="button" data-key="company" data-type='חברה בע"מ' data-id="ח.פ" aria-pressed="false">חברה בע"מ</button>
       </div>
     </div>
     <label><span id="id-label">מספר עוסק פטור</span><input id="bid" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="9 ספרות" dir="ltr" style="text-align:right" required></label>
@@ -109,12 +109,12 @@
   </form>
 
   <form class="step" novalidate>
-    <h1>בודקים, <span class="serif">ושולחים.</span></h1>
+    <h1>בודקים, <span class="serif">ושומרים.</span></h1>
     <label>אימייל <small>לא חובה</small><input id="email" type="email" name="email" autocomplete="email" maxlength="60" dir="ltr" style="text-align:right"></label>
     <p class="error" role="alert"></p>
     <dl class="review" id="review"></dl>
-    <p class="sub" style="margin:0;font-size:15px">הכפתור פותח וואטסאפ עם הפרטים כתובים. שולחים את ההודעה, וטוביה מאשר. ההודעה מהטלפון שלכם היא האימות, אז אין סיסמה ואין קוד.</p>
-    <div class="actions"><button type="button" class="back">חזרה</button><button class="cta">שולחים לטוביה ←</button></div>
+    <p class="sub" style="margin:0;font-size:15px">הפרטים נשמרים אצל טוביה, ואז נפתח וואטסאפ עם הודעה קצרה. שולחים אותה, והחשבון מתחבר למספר שלכם. אין סיסמה.</p>
+    <div class="actions"><button type="button" class="back">חזרה</button><button class="cta" id="save">שומרים וממשיכים ←</button></div>
   </form>
 
   <div class="step" id="done">
@@ -129,10 +129,10 @@
       </svg>
       <div class="badge"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#103B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
     </div>
-    <h1>עוד לחיצה אחת, <span class="serif">בוואטסאפ.</span></h1>
-    <p class="sub" style="margin:0">נפתח לכם צ'אט עם טוביה, וההודעה כבר כתובה. לחצו "שליחה", אשרו את הפרטים, וזהו: אפשר להוציא את האישור הראשון.</p>
+    <h1>הפרטים שמורים. <span class="serif">נשאר רק להגיד שלום.</span></h1>
+    <p class="sub" style="margin:0">שלחו לטוביה את ההודעה הקצרה שמחכה בוואטסאפ. כך הוא מזהה את המספר שלכם, מחבר אותו לעסק, ומיד אפשר להוציא את האישור הראשון.</p>
     <div class="actions" style="flex-direction:column">
-      <a class="cta" id="wa" href="#">לא נפתח? פותחים שוב ←</a>
+      <a class="cta" id="wa" href="#">פותחים וואטסאפ ←</a>
       <button type="button" class="back" id="edit">תיקון פרטים</button>
     </div>
   </div>
@@ -141,6 +141,7 @@
 <script>
   // The bot's WhatsApp number, digits only. Keep in sync with index.html.
   var BOT_NUMBER = "15551484068";
+  var API = "https://api-production-bdc3cd3d.up.railway.app";
 
   var steps = [].slice.call(document.querySelectorAll(".step")), bars = document.querySelectorAll(".progress i"), at = 0;
   var $ = function (id) { return document.getElementById(id); };
@@ -208,9 +209,13 @@
       dt.textContent = r[0]; dd.textContent = r[1]; row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
     });
   }
-  function link() {
-    var text = "הרשמה ל-Tovia\n" + fields().map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
-    return "https://wa.me/" + BOT_NUMBER + "?text=" + encodeURIComponent(text);
+  // Saves the details on the server; the code it returns rides in the first WhatsApp message and links the number.
+  function save() {
+    return fetch(API + "/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      owner_name: clean($("owner").value), business_name: clean($("business").value), business_type: kind().dataset.key,
+      business_id: $("bid").value.replace(/\D/g, ""), email: clean($("email").value) }) })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (j) { return "https://wa.me/" + BOT_NUMBER + "?text=" + encodeURIComponent("היי טוביה, נרשמתי באתר 👋 (קוד: " + j.code + ")"); });
   }
 
   steps.slice(0, 3).forEach(function (form, i) {
@@ -219,8 +224,16 @@
       form.querySelector(".error").textContent = "";
       if (!checks[i]()) return;
       if (i === 1) review();
-      if (i === 2) { $("wa").href = link(); window.open(link(), "_blank", "noopener"); }
-      show(i + 1);
+      if (i < 2) return show(i + 1);
+      var button = $("save"), label = button.textContent;
+      button.disabled = true; button.textContent = "שומרים…";
+      save().then(function (url) {
+        $("wa").href = url; show(3);
+        location.href = url;  // the button on the last screen does the same if the browser holds this back
+      }, function (status) {
+        form.querySelector(".error").textContent = status === 422 ? "אחד הפרטים לא עבר בדיקה. חזרו ובדקו את מספר העוסק והאימייל."
+          : status === 429 ? "יש עומס הרשמות כרגע. נסו שוב בעוד כמה דקות." : "לא הצלחנו לשמור. בדקו את החיבור ונסו שוב.";
+      }).then(function () { button.disabled = false; button.textContent = label; });
     });
     form.addEventListener("input", function () { form.querySelector(".error").textContent = ""; });
     var back = form.querySelector(".back"); if (back) back.addEventListener("click", function () { show(i - 1); });
