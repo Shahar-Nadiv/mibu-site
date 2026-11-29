@@ -30,7 +30,6 @@
   .sub { margin:0; color:var(--muted); font-size:clamp(16px,2vw,18px); }
   .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; margin-bottom:16px; border-radius:999px; background:var(--card);
              border:1px solid var(--line); font-size:14px; font-weight:500; color:var(--forest); }
-  .eyebrow i { width:8px; height:8px; border-radius:50%; background:#1FAF6B; box-shadow:0 0 0 4px rgba(31,175,107,.18); }
 
   /* reveal on scroll (only when JS is on, so the page never hides content without it) */
   html.js [data-r] { opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:var(--d,0s); }
@@ -197,25 +196,48 @@
            background:radial-gradient(58% 58% at 50% 50%, #fff 0%, rgba(255,255,255,0) 72%), linear-gradient(160deg,var(--mint-soft),var(--sage)); }
   .wheel { position:relative; width:min(100%,500px); aspect-ratio:1; }
   .wheel .track, .wheel .sweep { position:absolute; inset:12%; border-radius:50%; }
-  .wheel .track { border:2px dashed rgba(16,59,51,.2); }
-  .wheel .sweep { background:conic-gradient(rgba(31,175,107,0) 0deg, rgba(31,175,107,0) 190deg, #1FAF6B 360deg); animation:spin 9s linear infinite;
+  .wheel .track { border:2px dashed rgba(16,59,51,.2); animation:spin 90s linear infinite reverse; }
+  /* a glowing dot at the head of the green arc */
+  .wheel .dot { position:absolute; inset:12%; border-radius:50%; animation:spin 8s linear infinite; }
+  .wheel .dot::after { content:""; position:absolute; top:-4px; left:50%; width:12px; height:12px; margin-left:-6px; border-radius:50%;
+                       background:#1FAF6B; box-shadow:0 0 0 5px rgba(31,175,107,.2), 0 0 18px #1FAF6B; }
+  /* the logos circle Tovia; each one turns the other way, so it stays upright */
+  .ring { position:absolute; inset:0; animation:orbit 45s linear infinite; transition:scale 1.2s cubic-bezier(.34,1.56,.64,1) .25s, opacity .5s .25s; }
+  .wheel:hover .ring, .wheel:hover .node { animation-play-state:paused; }
+  html.js .orbit:not(.in) .ring { scale:.2; opacity:0; }
+  html.js .orbit:not(.in) .hub { scale:.5; opacity:0; }
+  .wheel .sweep { background:conic-gradient(rgba(31,175,107,0) 0deg, rgba(31,175,107,0) 190deg, #1FAF6B 360deg); animation:spin 8s linear infinite;
                   -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
                   mask:radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
   .hub { position:absolute; inset:32%; border-radius:50%; background:var(--forest); color:#fff; display:grid; place-content:center; justify-items:center; gap:6px;
-         font-weight:600; font-size:clamp(17px,4.8vw,26px); line-height:1.1; box-shadow:0 0 0 10px rgba(98,230,176,.25), 0 24px 50px rgba(16,59,51,.28); }
+         font-weight:600; font-size:clamp(17px,4.8vw,26px); line-height:1.1; box-shadow:0 0 0 10px rgba(98,230,176,.25), 0 24px 50px rgba(16,59,51,.28);
+         transition:scale .8s cubic-bezier(.34,1.56,.64,1), opacity .4s; }
+  .hub::before, .hub::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(31,175,107,.5); pointer-events:none;
+                              animation:ripple 3.6s cubic-bezier(.2,.6,.4,1) infinite; }
+  .hub::after { animation-delay:1.8s; }
   .hub svg { width:1.5em; height:1.5em; padding:.32em; border-radius:50%; background:rgba(98,230,176,.2); }
-  .node { position:absolute; left:var(--x); top:var(--y); width:19%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; background:var(--card);
-          display:grid; place-items:center; box-shadow:0 2px 4px rgba(16,59,51,.06), 0 14px 30px rgba(16,59,51,.15); transition:transform .35s var(--ease); }
-  .node:hover { transform:translate(-50%,-50%) scale(1.09); }
+  .node { position:absolute; left:var(--x); top:var(--y); width:19%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; background:var(--card);
+          display:grid; place-items:center; box-shadow:0 2px 4px rgba(16,59,51,.06), 0 14px 30px rgba(16,59,51,.15);
+          animation:unorbit 45s linear infinite; transition:scale .6s cubic-bezier(.34,1.56,.64,1), box-shadow .5s; }
   .node svg { width:50%; height:50%; }
   .node.wide svg { width:70%; height:70%; }
   .node.soon::after { content:"בקרוב"; position:absolute; bottom:-9px; left:50%; transform:translateX(-50%); padding:1px 8px; border-radius:999px;
                       background:#FBEBD3; color:#8A5200; font-size:11px; font-weight:500; white-space:nowrap; }
   .tools { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
   .tools li { display:flex; align-items:center; gap:14px; background:var(--card); border-radius:var(--r-lg); padding:14px 16px; box-shadow:var(--shadow);
-              transition:transform .35s var(--ease), box-shadow .35s var(--ease); }
+              transition:transform .35s var(--ease), box-shadow .5s var(--ease); }
+  /* the step being told now lights up on the wheel and in the list (the script moves data-step) */
+  [data-step="0"] .node.s0, [data-step="1"] .node.s1, [data-step="2"] .node.s2, [data-step="3"] .node.s3, [data-step="4"] .node.s4
+    { scale:1.16; box-shadow:0 0 0 4px var(--mint), 0 0 0 10px rgba(98,230,176,.25), 0 18px 36px rgba(16,59,51,.22); }
+  [data-step="0"] li.s0, [data-step="1"] li.s1, [data-step="2"] li.s2, [data-step="3"] li.s3, [data-step="4"] li.s4
+    { box-shadow:0 0 0 2px #1FAF6B, var(--shadow-up); }
+  [data-step="0"] li.s0 .chips, [data-step="1"] li.s1 .chips, [data-step="2"] li.s2 .chips, [data-step="3"] li.s3 .chips, [data-step="4"] li.s4 .chips { scale:1.12; }
+  .s1 { --i:1 } .s2 { --i:2 } .s3 { --i:3 } .s4 { --i:4 }
+  html.js .tools[data-r] { opacity:1; transform:none; }  /* the rows come in one by one instead */
+  html.js .tools:not(.in) li { opacity:0; }
+  html.js .tools.in li { animation:fade .7s var(--ease) backwards; animation-delay:calc(var(--i,0) * .1s); }
   .tools li:hover { transform:translateY(-3px); box-shadow:var(--shadow-up); }
-  .chips { display:flex; flex:none; }
+  .chips { display:flex; flex:none; transition:scale .6s cubic-bezier(.34,1.56,.64,1); }
   .chips i { width:40px; height:40px; border-radius:50%; background:var(--bg); border:2px solid var(--card); display:grid; place-items:center; }
   .chips i + i { margin-inline-start:-12px; }
   .chips svg { width:22px; height:22px; }
@@ -255,6 +277,9 @@
   @keyframes mq { to { transform:translateX(-50%) } }
   @keyframes bob { 0%,100% { translate:0 0 } 50% { translate:0 -10px } }
   @keyframes spin { to { transform:rotate(360deg) } }
+  @keyframes orbit { to { rotate:360deg } }
+  @keyframes unorbit { to { rotate:-360deg } }
+  @keyframes ripple { from { transform:scale(1); opacity:.9 } to { transform:scale(2.1); opacity:0 } }
 
   @media (prefers-reduced-motion:reduce) {
     * { animation:none !important; transition:none !important; }
@@ -315,7 +340,6 @@
   <main id="top">
     <div class="hero">
       <div>
-        <span class="eyebrow"><i aria-hidden="true"></i>בתוך וואטסאפ, בלי אפליקציה</span>
         <h1><span class="line"><span>טוביה מנהל לכם את העסק,</span></span><span class="line"><span class="serif">פגישות, תשלומים, לקוחות</span></span></h1>
         <p class="lead">כותבים או מקליטים לטוביה בוואטסאפ. הוא מכין אישורי תשלום, קובע פגישות ביומן וזוכר את הלקוחות שלכם. שום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
         <div class="btns">
@@ -429,7 +453,7 @@
       </div>
     </section>
 
-    <section id="tools">
+    <section id="tools" data-step="0">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
         <symbol id="i-wa" viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
         <symbol id="i-gcal" viewBox="0 0 24 24"><path fill="#4285F4" d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></symbol>
@@ -448,28 +472,30 @@
       <div class="fly">
         <div class="orbit" data-r aria-hidden="true">
           <div class="wheel">
-            <span class="track"></span><span class="sweep"></span>
+            <span class="track"></span><span class="sweep"></span><span class="dot"></span>
             <span class="hub"><svg viewBox="0 0 24 24" fill="none" stroke="#62E6B0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>טוביה</span>
-            <span class="node" style="--x:50%;--y:12%"><svg><use href="#i-wa"/></svg></span>
-            <span class="node" style="--x:76.9%;--y:23.1%"><svg><use href="#i-gcal"/></svg></span>
-            <span class="node soon" style="--x:88%;--y:50%"><svg><use href="#i-bit"/></svg></span>
-            <span class="node wide soon" style="--x:76.9%;--y:76.9%"><svg><use href="#i-apay"/></svg></span>
-            <span class="node wide soon" style="--x:50%;--y:88%"><svg><use href="#i-gpay"/></svg></span>
-            <span class="node" style="--x:23.1%;--y:76.9%"><svg><use href="#i-doc"/></svg></span>
-            <span class="node soon" style="--x:12%;--y:50%"><svg><use href="#i-fb"/></svg></span>
-            <span class="node soon" style="--x:23.1%;--y:23.1%"><svg><use href="#i-gads"/></svg></span>
+            <div class="ring">
+              <span class="node s0" style="--x:50%;--y:12%"><svg><use href="#i-wa"/></svg></span>
+              <span class="node s1" style="--x:76.9%;--y:23.1%"><svg><use href="#i-gcal"/></svg></span>
+              <span class="node s2 soon" style="--x:88%;--y:50%"><svg><use href="#i-bit"/></svg></span>
+              <span class="node s2 wide soon" style="--x:76.9%;--y:76.9%"><svg><use href="#i-apay"/></svg></span>
+              <span class="node s2 wide soon" style="--x:50%;--y:88%"><svg><use href="#i-gpay"/></svg></span>
+              <span class="node s3" style="--x:23.1%;--y:76.9%"><svg><use href="#i-doc"/></svg></span>
+              <span class="node s4 soon" style="--x:12%;--y:50%"><svg><use href="#i-fb"/></svg></span>
+              <span class="node s4 soon" style="--x:23.1%;--y:23.1%"><svg><use href="#i-gads"/></svg></span>
+            </div>
           </div>
         </div>
         <ul class="tools" data-r style="--d:.1s">
-          <li><span class="chips" aria-hidden="true"><i><svg><use href="#i-wa"/></svg></i></span>
+          <li class="s0"><span class="chips" aria-hidden="true"><i><svg><use href="#i-wa"/></svg></i></span>
             <div><strong>העוזר בוואטסאפ</strong><p>כאן הכול מתחיל: כותבים או מקליטים לטוביה, והוא מבצע.</p></div></li>
-          <li><span class="chips" aria-hidden="true"><i><svg><use href="#i-gcal"/></svg></i></span>
+          <li class="s1"><span class="chips" aria-hidden="true"><i><svg><use href="#i-gcal"/></svg></i></span>
             <div><strong>Google Calendar</strong><p>הלקוחות קובעים מתוך השעות הפנויות שלכם, והפגישה נרשמת ביומן.</p></div></li>
-          <li><span class="chips" aria-hidden="true"><i><svg><use href="#i-bit"/></svg></i><i class="wide"><svg><use href="#i-apay"/></svg></i><i class="wide"><svg><use href="#i-gpay"/></svg></i></span>
+          <li class="s2"><span class="chips" aria-hidden="true"><i><svg><use href="#i-bit"/></svg></i><i class="wide"><svg><use href="#i-apay"/></svg></i><i class="wide"><svg><use href="#i-gpay"/></svg></i></span>
             <div><strong>ביט, Apple Pay <span class="nb">ו-Google Pay</span> <span class="tag warm">בקרוב</span></strong><p>קישור לתשלום שהלקוח מקבל בוואטסאפ, ומשלם בלחיצה.</p></div></li>
-          <li><span class="chips" aria-hidden="true"><i><svg><use href="#i-doc"/></svg></i></span>
+          <li class="s3"><span class="chips" aria-hidden="true"><i><svg><use href="#i-doc"/></svg></i></span>
             <div><strong>אישורי תשלום</strong><p>קובץ PDF מסודר שנשלח ללקוח אחרי כל תשלום.</p></div></li>
-          <li><span class="chips" aria-hidden="true"><i><svg><use href="#i-fb"/></svg></i><i><svg><use href="#i-gads"/></svg></i></span>
+          <li class="s4"><span class="chips" aria-hidden="true"><i><svg><use href="#i-fb"/></svg></i><i><svg><use href="#i-gads"/></svg></i></span>
             <div><strong>קמפיינים <span class="nb">ב-Facebook</span> <span class="nb">וב-Google</span> <span class="tag warm">בקרוב</span></strong><p>מודעות שמביאות לקוחות חדשים, והגלגל מסתובב שוב.</p></div></li>
         </ul>
       </div>
@@ -554,6 +580,8 @@
   }
 
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var tools = document.getElementById("tools");
+    setInterval(function () { tools.dataset.step = (+tools.dataset.step + 1) % 5; }, 2400);
     var hills = document.querySelector(".hills"), ticking = false;
     addEventListener("scroll", function () {  // hill layers slide at different speeds
       if (ticking) return; ticking = true;
