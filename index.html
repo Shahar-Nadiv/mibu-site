@@ -3,155 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>טוביה · עוזר אישי לעצמאיים</title>
-<meta name="description" content="טוביה מנהל לכם את העסק: פגישות, תשלומים, לקוחות. הכול בוואטסאפ.">
-<meta name="theme-color" content="#D3E4F7">
+<title>מיבו · עוזר אישי לעצמאיים</title>
+<meta name="description" content="מיבו מנהל לכם את העסק: פגישות, תשלומים, לקוחות. הכול בוואטסאפ.">
+<meta name="theme-color" content="#BFD9F4">
 <script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
 <style>
-  /* Layout: a soft sky-to-mint gradient opens the page; below it, white, with big rounded cards split into words and a picture. */
-  :root { --ink:#12251F; --muted:#55655F; --bg:#FFFFFF; --soft:#EEF5FC; --line:#DCE8F2; --sky:#CFE2F7; --mint:#BDF0D5; --lime:#E6F5A8;
-          --wa-out:#D9FDD3; --wa-bg:#F1ECE4; --ok:#0E7A55; --r:40px;
-          --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* Layout: a full-screen sky gradient with a lime corner opens the page; below it, white, with big rounded cards split into words and a picture. */
+  :root { --ink:#12251F; --muted:#55655F; --bg:#FFFFFF; --soft:#EAF2FB; --line:#DCE8F2; --sky:#BFD9F4; --deep:#A3C6F1; --mint:#A8EDCB; --lime:#E2F27C;
+          --out:#D9FDD3; --ok:#0E7A55; --r:40px;
+          --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; scroll-padding-top:90px; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:Heebo,system-ui,"Segoe UI",Arial,sans-serif; font-size:17px; line-height:1.6; overflow-wrap:break-word; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Heebo,system-ui,"Segoe UI",Arial,sans-serif; font-size:17px; line-height:1.6; overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
   h1, h2, h3, p { margin:0; }
-  h1, h2, h3 { font-weight:500; letter-spacing:-.03em; line-height:1.08; text-wrap:balance; }
-  h2 { font-size:clamp(30px, 3.6vw, 44px); }
+  h1, h2, h3 { font-weight:600; letter-spacing:-.035em; line-height:1.06; text-wrap:balance; }
+  h2 { font-size:clamp(30px, 3.5vw, 46px); }
   :focus-visible { outline:2px solid var(--ink); outline-offset:3px; border-radius:6px; }
   .wrap { max-width:1180px; margin:0 auto; padding-inline:max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
-  .pill { display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:#FDFCFA; text-decoration:none; font-weight:500; font-size:16px; padding:13px 24px; border-radius:999px; transition:transform .15s; }
-  .pill:hover { transform:translateY(-1px); }
-  .pill.small { font-size:15px; padding:9px 18px; }
-  .eyebrow { font-size:12px; font-weight:600; letter-spacing:.08em; color:var(--muted); }
-  .muted { color:var(--muted); }
-  .soon { font-size:11px; font-weight:600; background:var(--lime); color:var(--ink); border-radius:999px; padding:2px 9px; white-space:nowrap; }
+  .pill { display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:#FDFCFA; text-decoration:none; font-weight:600; font-size:16px; padding:14px 26px; border-radius:999px; box-shadow:0 6px 18px rgba(18,37,31,.18); transition:transform .15s, box-shadow .15s; }
+  .pill:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(18,37,31,.22); }
+  .pill.small { font-size:15px; padding:9px 18px; box-shadow:none; }
+  .eyebrow { font-size:12px; font-weight:600; letter-spacing:.1em; color:var(--muted); }
+  .soon { font-size:11px; font-weight:600; font-style:normal; background:var(--lime); color:var(--ink); border-radius:999px; padding:2px 9px; white-space:nowrap; }
   .lg { width:22px; height:22px; flex:none; }
-  .grad { background:radial-gradient(90% 80% at 0% 0%, var(--lime) 0%, transparent 60%), radial-gradient(90% 90% at 100% 100%, var(--sky) 0%, transparent 65%), linear-gradient(160deg, var(--mint), var(--sky)); position:relative; }
-  .grad::after { content:""; position:absolute; inset:0; background-image:var(--grain); opacity:.22; mix-blend-mode:soft-light; pointer-events:none; border-radius:inherit; }
+  .grainy { position:relative; }
+  .grainy::before { content:""; position:absolute; inset:0; background-image:var(--grain); opacity:.5; mix-blend-mode:overlay; pointer-events:none; border-radius:inherit; z-index:0; }
 
-  /* top bar */
-  header { position:sticky; top:0; z-index:20; background:rgba(234,242,251,.78); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
-  header .wrap { display:flex; align-items:center; gap:28px; height:68px; }
-  .brand { font-family:"Frank Ruhl Libre",Georgia,serif; font-size:27px; font-weight:500; text-decoration:none; letter-spacing:-.01em; }
-  header nav { display:flex; gap:24px; font-size:15px; font-weight:500; }
+  /* Mibu, the character */
+  .tov { width:1em; height:1em; flex:none; overflow:visible; }
+  .eye { transform-box:fill-box; transform-origin:center; animation:blink 5.5s infinite; }
+  @keyframes blink { 0%, 93%, 100% { transform:scaleY(1); } 96.5% { transform:scaleY(.1); } }
+  @keyframes bob { 0%, 100% { transform:translateY(0) rotate(var(--tilt, -8deg)); } 50% { transform:translateY(-7px) rotate(calc(var(--tilt, -8deg) + 5deg)); } }
+
+  /* top bar: clear over the gradient, frosted once the page scrolls */
+  header { position:sticky; top:0; z-index:20; transition:background .25s; }
+  header.on { background:rgba(234,242,251,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  header .wrap { display:flex; align-items:center; gap:30px; height:68px; }
+  .brand { font-family:"Frank Ruhl Libre",Georgia,serif; font-size:28px; font-weight:500; text-decoration:none; letter-spacing:-.01em; }
+  header nav { display:flex; gap:26px; font-size:15px; font-weight:500; }
   header nav a { text-decoration:none; }
   header nav a:hover { text-decoration:underline; text-underline-offset:4px; }
   header .pill { margin-inline-start:auto; }
 
   /* hero */
-  .hero { margin-top:-68px; padding:calc(68px + clamp(70px, 14vh, 150px)) 0 40px; text-align:center; position:relative;
-          background:radial-gradient(70% 70% at 12% 0%, var(--lime) 0%, transparent 60%), radial-gradient(80% 90% at 60% 30%, var(--mint) 0%, transparent 70%), var(--sky); }
-  .hero::before { content:""; position:absolute; inset:0; background-image:var(--grain); opacity:.25; mix-blend-mode:soft-light; pointer-events:none; }
-  .hero::after { content:""; position:absolute; inset:auto 0 0; height:45%; background:linear-gradient(to bottom, transparent, var(--bg)); pointer-events:none; }
-  .hero .wrap { position:relative; z-index:1; display:grid; justify-items:center; gap:22px; }
-  h1 { font-size:clamp(40px, 6.2vw, 78px); max-width:15em; }
-  .mark { display:inline-grid; place-items:center; width:.82em; height:.82em; border-radius:.26em; background:var(--ink); vertical-align:-.06em; margin-inline:.08em; }
-  .mark svg { width:58%; height:58%; }
-  .hero .sub { font-size:clamp(17px, 1.6vw, 20px); max-width:34em; line-height:1.5; }
+  .hero { margin-top:-68px; min-height:100vh; min-height:100svh; padding-top:68px; display:grid; grid-template-rows:1fr auto; text-align:center;
+          background:radial-gradient(55% 62% at 0% 0%, var(--lime) 0%, rgba(226,242,124,0) 72%), radial-gradient(55% 55% at 100% 45%, var(--mint) 0%, rgba(168,237,203,0) 72%), var(--sky); }
+  .hero::after { content:""; position:absolute; inset:auto 0 0; height:36%; background:linear-gradient(to bottom, rgba(255,255,255,0), var(--bg)); pointer-events:none; }
+  .hero .wrap { position:relative; z-index:1; display:grid; justify-items:center; align-content:center; gap:24px; padding-block:40px; }
+  h1 { font-size:clamp(42px, 6.3vw, 86px); max-width:13em; }
+  /* the 3D robot floats over the headline (following the mouse on a computer); the text under it stays still */
+  .stage-h { position:relative; }
+  .hbot { position:absolute; left:0; top:0; z-index:2; width:4em; height:4em; font-size:clamp(42px, 6.3vw, 86px); pointer-events:none; opacity:0; transition:opacity 1s; }
+  .hbot.on { opacity:1; }
+  /* the scene is seen through a soft round window around the robot, so only the robot shows, not the rest of its canvas */
+  .hbot iframe { display:block; width:100%; height:100%; border:0; background:transparent; pointer-events:none;
+                 -webkit-mask-image:radial-gradient(circle 1.25em at 50% 50%, #000 80%, transparent 100%); mask-image:radial-gradient(circle 1.25em at 50% 50%, #000 80%, transparent 100%); }
+  @media (prefers-reduced-motion:reduce) { .hbot { display:none; } }
+  .hero .sub { font-size:clamp(17px, 1.55vw, 21px); max-width:31em; line-height:1.5; }
   .hero .note { font-size:14px; color:var(--muted); }
-  .hero .more { margin-top:clamp(40px, 9vh, 110px); font-size:15px; font-weight:500; text-decoration:none; }
+  .hero .more { position:relative; z-index:1; padding:0 0 34px; font-size:16px; font-weight:600; text-decoration:none; }
 
-  /* who it's for */
-  .who { overflow:hidden; padding:26px 0 10px; -webkit-mask-image:linear-gradient(to left, transparent, #000 12%, #000 88%, transparent); mask-image:linear-gradient(to left, transparent, #000 12%, #000 88%, transparent); }
-  .who ul { display:flex; gap:10px; width:max-content; margin:0; padding:0; list-style:none; animation:slide 40s linear infinite; }
-  .who li { border:1px solid var(--line); border-radius:999px; padding:7px 16px; font-size:15px; white-space:nowrap; color:var(--muted); }
-  @keyframes slide { to { transform:translateX(50%); } }
+  /* the feature cards: two side by side, one full width, then a slim banner. Each card is a picture on top and words below */
+  .stack { padding-block:60px 30px; }
+  .stack > h2 { font-size:clamp(34px, 4.6vw, 62px); max-width:11em; margin-bottom:46px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card { display:flex; flex-direction:column; min-width:0; background:var(--bg); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 12px 32px rgba(18,37,31,.06); overflow:hidden; }
+  .card.full, .banner { grid-column:1 / -1; }
+  .card .pic { height:480px; display:grid; place-items:center; min-width:0; overflow:hidden; border-radius:0;
+               background:radial-gradient(70% 65% at var(--lx, 0%) var(--ly, 0%), var(--lime) 0%, rgba(226,242,124,0) 68%), radial-gradient(80% 70% at var(--mx, 100%) var(--my, 100%), var(--deep) 0%, rgba(163,198,241,0) 72%), linear-gradient(200deg, #C9E2F5, #B2D0F3); }
+  .card.full .pic { height:340px; }
+  .card .pic > * { position:relative; z-index:1; }
+  .card .txt { padding:28px 34px 34px; display:grid; gap:12px; align-content:start; flex:1; }
+  .card h3 { font-size:clamp(24px, 2.3vw, 31px); line-height:1.12; }
+  .card .txt p { color:var(--muted); font-size:17px; line-height:1.55; max-width:36em; }
+  .card .go { justify-self:start; margin-top:8px; font-weight:600; text-decoration:none; }
+  .card .go:hover { text-decoration:underline; text-underline-offset:4px; }
+  .banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px 32px; background:var(--ink); color:#fff; border-radius:30px; padding:30px 34px; }
+  .banner div { display:grid; gap:8px; max-width:40em; }
+  .banner .eyebrow { color:var(--lime); }
+  .banner h3 { font-size:clamp(21px, 2vw, 26px); line-height:1.2; }
+  .banner p { color:rgba(255,255,255,.72); font-size:16px; }
+  .banner .pill { background:#fff; color:var(--ink); box-shadow:none; }
+  /* things inside a picture arrive one after another once it is on screen */
+  .js [data-seq]:not(.in) > [style] { opacity:0; transform:translateY(14px); }
+  [data-seq] > [style] { transition:opacity .5s, transform .5s; transition-delay:calc(var(--n, 0) * .5s + .15s); }
 
-  /* the three stacked cards */
-  .stack { padding-block:50px 30px; }
-  .card { --i:0; position:sticky; top:calc(84px + var(--i) * 46px); display:grid; grid-template-columns:1fr 1fr; min-height:560px; margin-bottom:110px;
-          background:var(--bg); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 12px 32px rgba(18,37,31,.05); overflow:hidden; }
-  .card:last-child { margin-bottom:0; }
-  .card .txt { padding:16px 40px 44px; display:flex; flex-direction:column; min-width:0; }
-  .card .txt > div { margin-block:auto; display:grid; gap:16px; max-width:24em; }
-  .card .txt p { color:var(--muted); }
-  .card .pic { display:grid; place-items:center; min-width:0; overflow:hidden; border-radius:0; }
-
-  /* card 1: what Tovia did, tool by tool */
-  .feed { height:560px; width:min(360px, 86%); overflow:hidden; -webkit-mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); position:relative; z-index:1; }
-  .feed ul { margin:0; padding:0; list-style:none; display:grid; gap:14px; animation:rise 26s linear infinite; }
-  @keyframes rise { to { transform:translateY(calc(-50% - 7px)); } }
-  .feed li { background:rgba(255,255,255,.92); border:1px solid rgba(255,255,255,.9); border-radius:22px; padding:14px 16px; box-shadow:0 8px 24px rgba(18,37,31,.08); display:grid; gap:4px; }
-  .feed b { display:flex; align-items:center; gap:9px; font-weight:600; font-size:15px; }
-  .feed span { font-size:14.5px; color:var(--muted); line-height:1.45; }
+  /* card 1: the tools, each with what Mibu did there */
+  .tools { width:min(980px, 90%); display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; }
+  .next { grid-column:1 / -1; }
+  .tool { background:#fff; border-radius:24px; padding:16px 18px; display:flex; gap:14px; align-items:center; box-shadow:0 0 0 7px rgba(255,255,255,.42), 0 12px 30px rgba(18,37,31,.08); }
+  .tool .lg { width:42px; height:42px; padding:9px; border:1px solid var(--line); border-radius:13px; background:#fff; }
+  .tool b { display:block; font-weight:600; font-size:15.5px; line-height:1.3; }
+  .tool span { display:block; font-size:14.5px; color:var(--muted); line-height:1.4; }
+  .tools .tov { position:absolute; top:-26px; inset-inline-end:-18px; width:50px; height:50px; animation:bob 4.5s ease-in-out infinite; --tilt:10deg; z-index:2; filter:drop-shadow(0 6px 10px rgba(18,37,31,.2)); }
+  .next { display:flex; align-items:center; justify-content:center; gap:11px; background:rgba(255,255,255,.55); border-radius:999px; padding:9px 16px; justify-self:center; }
+  .next .lg { width:20px; height:20px; }
 
   /* phones */
-  .phone { width:300px; max-width:86%; align-self:end; margin-top:44px; background:#fff; border:8px solid #fff; border-bottom:0; border-radius:44px 44px 0 0; box-shadow:0 20px 50px rgba(18,37,31,.14); position:relative; z-index:1; overflow:hidden; }
-  .phone .bar { display:flex; justify-content:space-between; padding:10px 22px 4px; font-size:13px; font-weight:600; direction:ltr; }
-  .phone .head { display:flex; align-items:center; gap:10px; padding:8px 16px 12px; border-bottom:1px solid var(--line); font-weight:600; font-size:15px; }
-  .phone .head .mark { width:30px; height:30px; border-radius:50%; margin:0; }
+  .phone { width:300px; max-width:82%; height:calc(100% - 46px); align-self:end; display:flex; flex-direction:column; background:#fff; border-radius:46px 46px 0 0; box-shadow:0 0 0 9px rgba(255,255,255,.42), 0 24px 60px rgba(18,37,31,.12); overflow:hidden; }
+  .phone .bar { display:flex; justify-content:space-between; align-items:center; padding:16px 26px 6px; font-size:14px; font-weight:600; direction:ltr; }
+  .phone .bar svg { width:56px; height:12px; }
+  .phone .head { display:flex; align-items:center; gap:10px; padding:8px 20px 12px; border-bottom:1px solid #EEF2F5; font-weight:600; font-size:15px; line-height:1.25; }
+  .phone .head .tov { width:34px; height:34px; padding:6px; border-radius:50%; background:var(--soft); }
   .phone .head small { display:block; font-weight:400; font-size:12px; color:var(--ok); }
-  .chat { background:var(--wa-bg); padding:14px 12px 18px; display:grid; gap:9px; min-height:430px; align-content:start; font-size:14px; line-height:1.45; }
-  .b { max-width:86%; padding:8px 11px; border-radius:14px; background:#fff; box-shadow:0 1px 1px rgba(0,0,0,.06); justify-self:start; }
-  .b.me { background:var(--wa-out); justify-self:end; }
+  .chat { padding:16px 14px; display:grid; gap:10px; align-content:start; font-size:14px; line-height:1.45; flex:1; }
+  .b { max-width:88%; padding:9px 12px; border-radius:18px; background:#F1F4F6; justify-self:start; }
+  .b.me { background:var(--out); justify-self:end; }
   .b time { display:block; font-size:11px; color:var(--muted); text-align:end; margin-top:2px; }
-  .b .wave { display:flex; align-items:center; gap:3px; height:22px; direction:ltr; }
-  .b .wave i { width:3px; border-radius:2px; background:var(--ok); opacity:.7; }
+  .wave { display:flex; align-items:center; gap:3px; height:22px; direction:ltr; }
+  .wave i { width:3px; border-radius:2px; background:var(--ok); opacity:.7; }
+  .b.sum { background:#fff; border:1px solid var(--line); box-shadow:0 6px 18px rgba(18,37,31,.06); }
   .b dl { margin:6px 0 0; display:grid; gap:2px; }
   .b dl div { display:flex; gap:6px; } .b dt { color:var(--muted); } .b dd { margin:0; font-weight:500; }
-  .btns { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px; }
-  .btns span { text-align:center; padding:7px; border-radius:10px; background:var(--soft); font-weight:500; font-size:13.5px; }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px; }
+  .btns span { text-align:center; padding:8px; border-radius:12px; background:var(--soft); font-weight:600; font-size:13.5px; }
   .btns .go { background:var(--ink); color:#fff; }
-  .b.done { color:var(--ok); font-weight:500; }
-  .b.work { background:transparent; box-shadow:none; color:var(--muted); font-size:13px; padding:0 6px; display:flex; gap:8px; align-items:center; }
-  .chips { display:flex; gap:6px; flex-wrap:wrap; padding:10px 12px 0; background:#fff; }
-  .chips span { border:1px solid var(--line); border-radius:999px; padding:5px 11px; font-size:12.5px; }
-  .compose { background:#fff; padding:10px 12px 14px; }
-  .compose div { border:1px solid var(--line); border-radius:999px; padding:9px 14px; font-size:13.5px; color:var(--muted); }
-  /* chat messages arrive one after another when the card scrolls into view */
-  .js .card:not(.in) .chat > * { opacity:0; transform:translateY(10px); }
-  .card .chat > * { transition:opacity .45s, transform .45s; transition-delay:calc(var(--n, 0) * .55s + .2s); }
+  .b.done { background:transparent; color:var(--ok); font-weight:600; padding-inline:4px; }
+  /* card 3: an empty chat, Mibu waiting, and a request being typed */
+  .idle { flex:1; display:grid; place-content:center; justify-items:center; gap:10px; color:var(--muted); font-size:14px; }
+  .idle .tov { width:58px; height:58px; animation:bob 5s ease-in-out infinite; --tilt:-6deg; }
+  .chips { display:flex; gap:7px; justify-content:center; padding:0 12px 10px; }
+  .chips span { display:inline-flex; align-items:center; gap:6px; background:var(--soft); border-radius:999px; padding:6px 12px; font-size:12.500px; font-weight:500; white-space:nowrap; }
+  .chips .lg { width:15px; height:15px; }
+  .compose { margin:0 12px 14px; border:1px solid var(--line); border-radius:22px; padding:11px 14px; display:flex; gap:10px; align-items:flex-end; font-size:14px; line-height:1.45; min-height:66px; box-shadow:0 6px 18px rgba(18,37,31,.06); }
+  .compose p { flex:1; font-weight:500; }
+  .compose p::after { content:""; display:inline-block; width:1.5px; height:1.05em; background:var(--ink); vertical-align:-.15em; margin-inline-start:2px; animation:caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity:0; } }
+  .send { width:30px; height:30px; border-radius:50%; background:var(--ink); display:grid; place-items:center; flex:none; }
+  .send svg { width:14px; height:14px; }
 
   /* use cases */
-  .work-sec { padding-block:120px 40px; text-align:center; }
-  .tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:28px 0 26px; }
-  .tabs button { font:inherit; font-size:15px; font-weight:500; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:9px 18px; cursor:pointer; display:inline-flex; gap:8px; align-items:center; }
-  .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .stage { border-radius:var(--r); padding:clamp(28px, 5vw, 64px) clamp(18px, 5vw, 64px); display:grid; justify-items:center; gap:26px; min-height:400px; align-content:center; }
-  .stage > div { position:relative; z-index:1; display:grid; justify-items:center; gap:22px; }
+  .work-sec { padding-block:130px 30px; text-align:center; }
+  .tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:30px 0 10px; }
+  .tabs button { font:inherit; font-size:15px; font-weight:500; color:var(--ink); background:#fff; border:0; border-radius:999px; padding:10px 19px; cursor:pointer; display:inline-flex; gap:8px; align-items:center; box-shadow:0 2px 12px rgba(18,37,31,.09); transition:transform .15s; }
+  .tabs button:hover { transform:translateY(-1px); }
+  .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .stage { padding:56px 0 10px; background:radial-gradient(48% 62% at 50% 38%, #E3ECF8 0%, rgba(227,236,248,0) 76%); }
+  .stage > div { display:grid; justify-items:center; gap:34px; }
   .stage > div[hidden] { display:none; }
-  .log { background:rgba(255,255,255,.94); border-radius:24px; box-shadow:0 10px 30px rgba(18,37,31,.08); padding:8px 20px; width:min(460px, 100%); text-align:start; }
-  .log p { display:flex; gap:12px; align-items:baseline; padding:11px 0; font-size:15.5px; border-bottom:1px solid var(--line); }
-  .log p:last-child { border-bottom:0; }
-  .log time { font-size:13px; color:var(--muted); flex:none; min-width:3.2em; font-variant-numeric:tabular-nums; }
-  .stage .say { font-size:clamp(17px, 1.6vw, 20px); max-width:34em; line-height:1.5; }
+  .mini { position:relative; background:#fff; border-radius:34px; box-shadow:0 14px 40px rgba(18,37,31,.09); padding:20px 24px 14px; width:min(430px, 100%); min-height:206px; text-align:start; }
+  .mini small { display:block; text-align:center; font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .mini p { display:flex; gap:12px; align-items:center; padding:11px 0; font-size:15.5px; line-height:1.4; border-bottom:1px solid #EEF2F5; animation:pop .5s both; animation-delay:calc(var(--n, 0) * .45s + .2s); }
+  .mini p:last-child { border-bottom:0; }
+  @keyframes pop { from { opacity:0; transform:translateY(10px); } }
+  .mini .tick { width:22px; height:22px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; font-size:12px; flex:none; }
+  .mini .tov { position:absolute; top:-24px; inset-inline-end:-20px; width:48px; height:48px; animation:bob 4.5s ease-in-out infinite; --tilt:12deg; filter:drop-shadow(0 6px 10px rgba(18,37,31,.2)); }
+  .say { font-size:clamp(17px, 1.5vw, 19px); max-width:33em; line-height:1.55; color:var(--muted); }
+  .say b { color:var(--ink); font-weight:600; }
+
+  /* who it's for */
+  .who-sec { padding-block:110px 0; text-align:center; }
+  .who { overflow:hidden; margin-top:34px; -webkit-mask-image:linear-gradient(to left, transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(to left, transparent, #000 14%, #000 86%, transparent); }
+  .who ul { display:flex; gap:12px; width:max-content; margin:0; padding:0; list-style:none; animation:slide 44s linear infinite; }
+  .who li { background:var(--soft); border-radius:999px; padding:11px 22px; font-size:17px; font-weight:500; white-space:nowrap; }
+  @keyframes slide { to { transform:translateX(50%); } }
 
   /* you decide */
-  .charge { padding-block:110px 30px; text-align:center; }
-  .shield { width:54px; height:54px; margin:0 auto 18px; display:block; }
-  .charge .lead { color:var(--muted); font-size:19px; margin-top:12px; }
-  .three { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-top:44px; text-align:start; }
-  .three > * { border:1px solid var(--line); border-radius:28px; padding:28px; display:grid; gap:10px; align-content:start; }
-  .three h3 { font-size:21px; line-height:1.25; }
+  .charge { padding-block:130px 30px; text-align:center; }
+  .shield { width:60px; height:60px; margin:0 auto 20px; display:block; filter:drop-shadow(0 8px 14px rgba(18,37,31,.18)); }
+  .charge .lead { color:var(--muted); font-size:20px; margin-top:14px; }
+  .three { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-top:46px; text-align:start; }
+  .three > * { background:var(--soft); border-radius:30px; padding:30px; display:grid; gap:10px; align-content:start; }
+  .three svg { width:26px; height:26px; margin-bottom:6px; }
+  .three h3 { font-size:21px; line-height:1.25; letter-spacing:-.02em; }
   .three p { color:var(--muted); font-size:16px; }
 
   /* steps */
-  .how { padding-block:110px 30px; text-align:center; }
-  .how .three > * { background:var(--soft); border-color:transparent; }
-  .num { width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; font-weight:600; font-size:15px; }
-  .quote { background:#fff; border-radius:14px; padding:9px 13px; font-size:14.5px; justify-self:start; box-shadow:0 1px 2px rgba(18,37,31,.06); }
+  .how { padding-block:130px 30px; text-align:center; }
+  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:34px; margin-top:50px; text-align:start; }
+  .steps > * { border-top:1px solid var(--ink); padding-top:22px; display:grid; gap:10px; align-content:start; }
+  .steps h3 { font-size:22px; line-height:1.25; letter-spacing:-.02em; }
+  .steps p { color:var(--muted); font-size:16px; }
+  .num { font-size:13px; font-weight:600; letter-spacing:.1em; color:var(--muted); }
+  .quote { background:var(--out); border-radius:16px 16px 16px 4px; padding:9px 14px; font-size:14.5px; justify-self:start; margin-top:6px; }
 
   /* questions */
-  .faq { padding-block:110px 40px; display:grid; grid-template-columns:1fr 1.5fr; gap:40px; align-items:start; }
-  .faq .sub { color:var(--muted); margin-top:14px; }
+  .faq { padding-block:130px 40px; }
+  .faq h2 { text-align:center; }
+  .faq .sub { color:var(--muted); margin-top:14px; text-align:center; }
+  .faq .list { max-width:760px; margin:44px auto 0; border-top:1px solid var(--line); }
   .faq details { border-bottom:1px solid var(--line); }
-  .faq summary { cursor:pointer; list-style:none; padding:20px 0; font-size:19px; font-weight:500; display:flex; justify-content:space-between; gap:16px; align-items:center; }
+  .faq summary { cursor:pointer; list-style:none; padding:22px 0; font-size:19px; font-weight:500; display:flex; justify-content:space-between; gap:16px; align-items:center; }
   .faq summary::-webkit-details-marker { display:none; }
   .faq summary::after { content:"+"; font-size:26px; font-weight:400; line-height:1; transition:transform .2s; }
   .faq details[open] summary::after { transform:rotate(45deg); }
-  .faq details p { color:var(--muted); padding:0 0 22px; max-width:38em; }
+  .faq details p { color:var(--muted); padding:0 0 24px; max-width:38em; }
 
   /* closing */
-  .end { margin-top:60px; padding:110px 0 120px; text-align:center; position:relative; background:linear-gradient(to bottom, var(--bg), var(--sky) 55%, var(--mint)); }
-  .end::before { content:""; position:absolute; inset:0; background-image:var(--grain); opacity:.2; mix-blend-mode:soft-light; pointer-events:none; }
-  .end .wrap { position:relative; display:grid; justify-items:center; gap:20px; }
-  footer { background:var(--mint); font-size:13.5px; color:var(--muted); }
-  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; padding-block:18px 26px; }
+  .end { margin-top:70px; padding:120px 0 130px; text-align:center; overflow:hidden; background:linear-gradient(to bottom, var(--bg), var(--sky) 38%, var(--sky) 55%, var(--lime) 100%); }
+  .end .wrap { position:relative; z-index:1; display:grid; justify-items:center; gap:22px; }
+  .end h2 { font-size:clamp(32px, 4.2vw, 56px); }
+  footer { position:relative; z-index:2; font-size:13.5px; color:var(--ink); background:var(--lime); }
+  footer .wrap { border-top:1px solid rgba(18,37,31,.16); display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; padding-block:18px 26px; }
 
   .js [data-r] { opacity:0; transform:translateY(18px); }
   [data-r] { transition:opacity .6s, transform .6s; }
@@ -159,19 +206,20 @@
 
   @media (max-width:860px) {
     header nav { display:none; }
-    .card { position:static; grid-template-columns:1fr; margin-bottom:22px; min-height:0; --r:28px; }
-    .card .txt { padding:22px 24px 28px; gap:26px; }
-    .card .pic { height:auto; }
-    .feed { height:440px; }
-    .three, .faq { grid-template-columns:1fr; }
-    .work-sec, .charge, .how, .faq { padding-top:76px; }
-    .stage { --r:28px; }
+    .grid { grid-template-columns:1fr; gap:18px; }
+    .card { --r:28px; }
+    .card .txt { padding:22px 24px 28px; }
+    .card .pic { height:470px; }
+    .card.full .pic { height:auto; padding:52px 0 36px; }
+    .tools { grid-template-columns:1fr; width:min(390px, 86%); }
+    .banner { padding:24px; border-radius:26px; }
+    .three, .steps { grid-template-columns:1fr; }
+    .work-sec, .charge, .how, .faq { padding-top:84px; }
+    .who-sec { padding-top:70px; }
   }
-  @media (max-height:780px) { .card { position:static; margin-bottom:26px; } }
   @media (prefers-reduced-motion:reduce) {
     html { scroll-behavior:auto; }
-    .who ul, .feed ul { animation:none; }
-    [data-r], .card .chat > * { transition:none; }
+    *, *::before, *::after { animation:none !important; transition:none !important; }
   }
 </style>
 </head>
@@ -185,15 +233,17 @@
         <symbol id="i-gads" viewBox="0 0 24 24"><path fill="#34A853" d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998z"/><path fill="#4285F4" d="M23.4641 16.9287L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644z"/><path fill="#FBBC04" d="M7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z"/></symbol>
         <symbol id="i-bit" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#0FA3B1"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="11.5" fill="#fff">bit</text></symbol>
         <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="#103B33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <defs><linearGradient id="g-mibu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2F27C"/><stop offset=".5" stop-color="#A8EDCB"/><stop offset="1" stop-color="#7FAEEA"/></linearGradient></defs>
+  <symbol id="i-tov" viewBox="0 0 48 48"><path fill="url(#g-mibu)" stroke="#fff" stroke-width="1.5" d="M24 5c11.6 0 20 7.4 20 17.2 0 9.8-8.4 17.2-20 17.2-2.2 0-4.3-.3-6.3-.8L9.500 43.500c-1.300.7-2.800-.5-2.400-1.900l1.900-6.600C5.900 31.800 4 27.300 4 22.200 4 12.400 12.400 5 24 5z"/><ellipse class="eye" cx="18.5" cy="21.500" rx="2.700" ry="4.300" fill="#12251F"/><ellipse class="eye" cx="29.500" cy="21.500" rx="2.700" ry="4.300" fill="#12251F"/></symbol>
+  <symbol id="i-status" viewBox="0 0 56 12"><g fill="#12251F"><rect y="8" width="3" height="4" rx="1"/><rect x="4.500" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.500" width="3" height="8.500" rx="1"/><rect x="13.500" y="1" width="3" height="11" rx="1"/><path d="M27 3.200c2.300 0 4.400.9 6 2.400l-1.300 1.400A6.800 6.800 0 0027 5.100c-1.800 0-3.500.7-4.700 1.900L21 5.600a8.700 8.700 0 016-2.400zm0 3.800c1.300 0 2.500.5 3.400 1.300L27 11.800l-3.400-3.500c.9-.8 2.100-1.300 3.400-1.300z"/><rect x="38" y="1.500" width="15" height="9" rx="2.800"/><rect x="54" y="4.500" width="1.500" height="3" rx=".7"/></g></symbol>
 </svg>
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top">טוביה</a>
+    <a class="brand" href="#top">מיבו</a>
     <nav aria-label="ניווט בעמוד">
       <a href="#tools">חיבורים</a>
-      <a href="#features">מה טוביה עושה</a>
+      <a href="#features">מה מיבו עושה</a>
       <a href="#how">איך זה עובד</a>
       <a href="#faq">שאלות</a>
     </nav>
@@ -202,101 +252,92 @@
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero grainy">
     <div class="wrap">
-      <h1>טוביה<span class="mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>, העוזר האישי של העסק שלכם בוואטסאפ</h1>
-      <p class="sub">אישורי תשלום, פגישות, לקוחות ותזכורות. טוביה עושה את כל מה שמסביב לעבודה, ושום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
+      <div class="stage-h">
+        <h1 id="headline">מיבו העוזר האישי של העסק שלכם בוואטסאפ</h1>
+        <div class="hbot" aria-hidden="true"><iframe src="https://my.spline.design/r4xbot-2Fx57a9aL5nYkUQTsfieXK10/" title="רובוט תלת-ממדי" tabindex="-1"></iframe></div>
+      </div>
+      <p class="sub">אישורי תשלום, פגישות, לקוחות ותזכורות. מיבו עושה את כל מה שמסביב לעבודה, ושום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
       <a class="pill" href="signup.html">נרשמים בדקה</a>
-      <p class="note">חינם בתקופת הבטא · עד 30 מסמכים בחודש · <a class="join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20">או נרשמים בצ'אט עם טוביה</a></p>
-      <a class="more" href="#tools">איך זה נראה ↓</a>
+      <p class="note">חינם בתקופת הבטא · עד 30 מסמכים בחודש · <a class="join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20">או נרשמים בצ'אט עם מיבו</a></p>
+    </div>
+    <a class="more" href="#tools">איך זה נראה ↓</a>
+  </section>
+
+  <section class="stack wrap" id="tools">
+    <h2 data-r>פחות ניהול. יותר עבודה.</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="pic grainy" style="--lx:100%; --ly:100%; --mx:0%; --my:0%">
+          <div class="phone" aria-label="דוגמה לשיחה עם מיבו בוואטסאפ">
+            <div class="bar" aria-hidden="true"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+            <div class="head"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><span>מיבו<small>מחובר</small></span></div>
+            <div class="chat" data-seq>
+              <div class="b me" style="--n:0"><span class="wave" aria-hidden="true"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:12px"></i></span>"אישור לדנה כהן, 450 שקל על ייעוץ, שולם בביט"<time>09:12</time></div>
+              <div class="b sum" style="--n:2"><b>אישור תשלום, לבדיקה</b>
+                <dl><div><dt>לקוח:</dt><dd>דנה כהן</dd></div><div><dt>סכום:</dt><dd>₪450.00 · ביט</dd></div><div><dt>עבור:</dt><dd>ייעוץ</dd></div></dl>
+                <div class="btns"><span class="go">אשר ושלח</span><span>בטל</span></div></div>
+              <div class="b done" style="--n:4">✓ נשלח לדנה כהן</div>
+            </div>
+          </div>
+        </div>
+        <div class="txt">
+          <span class="eyebrow">בוואטסאפ</span>
+          <h3>מדברים איתו כמו עם עוזר</h3>
+          <p>בלי אפליקציה ובלי מסכים. כותבים או מקליטים למיבו מי שילם, כמה ועל מה, והוא מכין את האישור ומחכה ללחיצה שלכם.</p>
+          <a class="go" href="#how">איך זה עובד ←</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic grainy" style="--lx:0%; --ly:100%; --mx:100%; --my:0%">
+          <div class="phone" aria-label="דוגמה לבקשה ממיבו">
+            <div class="bar" aria-hidden="true"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+            <div class="idle"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><span>במה לעזור היום?</span></div>
+            <div class="chips" aria-hidden="true"><span><svg class="lg"><use href="#i-gcal"/></svg>מה יש לי היום?</span><span><svg class="lg"><use href="#i-doc"/></svg>אישור תשלום</span></div>
+            <div class="compose"><p data-type>תזכיר למי שלא הגיע מזמן לקבוע תור</p><span class="send" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </div>
+        </div>
+        <div class="txt">
+          <span class="eyebrow">במילים שלכם</span>
+          <h3>מבקשים. מיבו מכין. אתם מאשרים.</h3>
+          <p>אומרים למיבו מה צריך בעברית רגילה, מ"מה יש לי היום" ועד "תזכיר למי שלא הגיע מזמן". הוא בודק ביומן וברשימת הלקוחות, ומראה לכם מה הוא עומד לשלוח.</p>
+          <a class="go" href="#features">מה עוד אפשר לבקש ←</a>
+        </div>
+      </article>
+
+      <article class="card full">
+        <div class="pic grainy">
+          <div class="tools" data-seq>
+            <svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg>
+            <div class="tool" style="--n:0"><svg class="lg"><use href="#i-wa"/></svg><div><b>WhatsApp</b><span>הקלטתם הודעה, ומיבו הכין אישור תשלום לדנה.</span></div></div>
+            <div class="tool" style="--n:1"><svg class="lg"><use href="#i-gcal"/></svg><div><b>Google Calendar</b><span>הפגישה עם דנה נרשמה ליום שלישי ב-11:00.</span></div></div>
+            <div class="tool" style="--n:2"><svg class="lg"><use href="#i-doc"/></svg><div><b>אישורי תשלום</b><span>אישור מספר 128 נשלח ללקוחה, אחרי שאישרתם.</span></div></div>
+            <div class="next" style="--n:3" role="img" aria-label="בקרוב: ביט, Apple Pay, Google Pay וקמפיינים ב-Facebook וב-Google"><i class="soon">בקרוב</i><svg class="lg"><use href="#i-bit"/></svg><svg class="lg"><use href="#i-apay"/></svg><svg class="lg"><use href="#i-gpay"/></svg><svg class="lg"><use href="#i-fb"/></svg><svg class="lg"><use href="#i-gads"/></svg></div>
+          </div>
+        </div>
+        <div class="txt">
+          <span class="eyebrow">בלי תוכנה חדשה</span>
+          <h3>מתחבר לכלים שכבר יש לכם</h3>
+          <p>מיבו עובד בתוך וואטסאפ ומתחבר ל-Google Calendar שלכם. אין אפליקציה להתקין ואין מערכת ללמוד, ואתם בוחרים למה לחבר אותו.</p>
+          <a class="go" href="#faq">לאילו כלים מיבו מתחבר ←</a>
+        </div>
+      </article>
+
+      <aside class="banner">
+        <div>
+          <span class="eyebrow">בטא</span>
+          <h3>חינם בתקופת הבטא, עד 30 מסמכים בחודש</h3>
+          <p>ההרשמה לוקחת דקה, בלי אפליקציה ובלי סיסמה.</p>
+        </div>
+        <a class="pill" href="signup.html">נרשמים בדקה</a>
+      </aside>
     </div>
   </section>
 
-  <div class="who" aria-label="למי טוביה מתאים">
-    <ul>
-      <li>מאמנות כושר</li><li>מורים פרטיים</li><li>צלמות</li><li>מעצבים</li><li>קוסמטיקאיות</li><li>הנדימנים</li><li>מטפלות</li><li>דיג'ייז</li><li>מדריכי טיולים</li><li>קונדיטוריות</li>
-      <li aria-hidden="true">מאמנות כושר</li><li aria-hidden="true">מורים פרטיים</li><li aria-hidden="true">צלמות</li><li aria-hidden="true">מעצבים</li><li aria-hidden="true">קוסמטיקאיות</li><li aria-hidden="true">הנדימנים</li><li aria-hidden="true">מטפלות</li><li aria-hidden="true">דיג'ייז</li><li aria-hidden="true">מדריכי טיולים</li><li aria-hidden="true">קונדיטוריות</li>
-    </ul>
-  </div>
-
-  <section class="stack wrap" id="tools">
-    <article class="card" style="--i:0" data-c>
-      <div class="txt">
-        <span class="eyebrow">בלי תוכנה חדשה</span>
-        <div>
-          <h2>מתחבר לכלים שכבר יש לכם</h2>
-          <p>טוביה עובד בתוך וואטסאפ ומתחבר ל-Google Calendar שלכם. אין אפליקציה להתקין ואין מערכת ללמוד, ואתם בוחרים למה לחבר אותו.</p>
-        </div>
-      </div>
-      <div class="pic grad">
-        <div class="feed">
-          <ul>
-            <li><b><svg class="lg"><use href="#i-wa"/></svg>WhatsApp</b><span>הקלטתם הודעה קולית, וטוביה הכין אישור תשלום לדנה כהן.</span></li>
-            <li><b><svg class="lg"><use href="#i-gcal"/></svg>Google Calendar</b><span>הפגישה עם דנה נקבעה ליום שלישי ב-11:00 ונרשמה ביומן.</span></li>
-            <li><b><svg class="lg"><use href="#i-doc"/></svg>אישורי תשלום</b><span>אישור מספר 128 נשלח ללקוחה כקובץ PDF, אחרי שאישרתם.</span></li>
-            <li><b><svg class="lg"><use href="#i-bit"/></svg>ביט, Apple Pay ו-Google Pay <i class="soon">בקרוב</i></b><span>קישור לתשלום שהלקוח מקבל בוואטסאפ ומשלם בלחיצה.</span></li>
-            <li><b><svg class="lg"><use href="#i-fb"/></svg><svg class="lg"><use href="#i-gads"/></svg>קמפיינים <i class="soon">בקרוב</i></b><span>מודעות ב-Facebook וב-Google שמביאות לקוחות חדשים.</span></li>
-            <li aria-hidden="true"><b><svg class="lg"><use href="#i-wa"/></svg>WhatsApp</b><span>הקלטתם הודעה קולית, וטוביה הכין אישור תשלום לדנה כהן.</span></li>
-            <li aria-hidden="true"><b><svg class="lg"><use href="#i-gcal"/></svg>Google Calendar</b><span>הפגישה עם דנה נקבעה ליום שלישי ב-11:00 ונרשמה ביומן.</span></li>
-            <li aria-hidden="true"><b><svg class="lg"><use href="#i-doc"/></svg>אישורי תשלום</b><span>אישור מספר 128 נשלח ללקוחה כקובץ PDF, אחרי שאישרתם.</span></li>
-            <li aria-hidden="true"><b><svg class="lg"><use href="#i-bit"/></svg>ביט, Apple Pay ו-Google Pay <i class="soon">בקרוב</i></b><span>קישור לתשלום שהלקוח מקבל בוואטסאפ ומשלם בלחיצה.</span></li>
-            <li aria-hidden="true"><b><svg class="lg"><use href="#i-fb"/></svg><svg class="lg"><use href="#i-gads"/></svg>קמפיינים <i class="soon">בקרוב</i></b><span>מודעות ב-Facebook וב-Google שמביאות לקוחות חדשים.</span></li>
-          </ul>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" style="--i:1" data-c>
-      <div class="txt">
-        <span class="eyebrow">בוואטסאפ</span>
-        <div>
-          <h2>מדברים איתו כמו עם עוזר</h2>
-          <p>בלי אפליקציה ובלי מסכים. כותבים או מקליטים לטוביה מי שילם, כמה ועל מה, והוא מכין את האישור ומחכה ללחיצה שלכם.</p>
-        </div>
-      </div>
-      <div class="pic grad">
-        <div class="phone" aria-label="דוגמה לשיחה עם טוביה בוואטסאפ">
-          <div class="bar" aria-hidden="true"><span>9:41</span><span>●●●</span></div>
-          <div class="head"><span class="mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span>טוביה<small>מחובר</small></span></div>
-          <div class="chat">
-            <div class="b me" style="--n:0"><span class="wave" aria-hidden="true"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:12px"></i></span>"אישור לדנה כהן, 450 שקל על ייעוץ, שולם בביט"<time>09:12</time></div>
-            <div class="b" style="--n:1"><b>אישור תשלום, לבדיקה</b>
-              <dl><div><dt>לקוח:</dt><dd>דנה כהן</dd></div><div><dt>סכום:</dt><dd>₪450.00 · ביט</dd></div><div><dt>עבור:</dt><dd>ייעוץ</dd></div></dl>
-              <div class="btns"><span class="go">אשר ושלח</span><span>בטל</span></div><time>09:12</time></div>
-            <div class="b done" style="--n:3">✓ נשלח לדנה כהן (050-1234567)<time>09:13</time></div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" style="--i:2" data-c>
-      <div class="txt">
-        <span class="eyebrow">במילים שלכם</span>
-        <div>
-          <h2>מבקשים. טוביה מכין. אתם מאשרים.</h2>
-          <p>אומרים לטוביה מה צריך בעברית רגילה, מ"מה יש לי היום" ועד "תזכיר למי שלא הגיע מזמן". הוא בודק ביומן וברשימת הלקוחות, ומראה לכם מה הוא עומד לשלוח.</p>
-        </div>
-      </div>
-      <div class="pic grad">
-        <div class="phone" aria-label="דוגמה לבקשה מטוביה">
-          <div class="bar" aria-hidden="true"><span>9:41</span><span>●●●</span></div>
-          <div class="head"><span class="mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span>טוביה<small>מחובר</small></span></div>
-          <div class="chat" style="min-height:330px">
-            <div class="b me" style="--n:0">תזכיר למי שלא הגיע מזמן לקבוע תור<time>14:02</time></div>
-            <div class="b work" style="--n:1"><svg class="lg" style="width:16px;height:16px"><use href="#i-gcal"/></svg>בודק ביומן מי לא הגיע מעל 30 יום…</div>
-            <div class="b" style="--n:2"><b>תזכורת ל-12 לקוחות</b> · רק מי שהסכים
-              <p style="margin-top:6px">שלום מיקה, הודעה מסטודיו נועה: התגעגענו! קבעו שיעור השבוע.</p>
-              <div class="btns"><span class="go">שליחה ל-12</span><span>בטל</span></div><time>14:02</time></div>
-          </div>
-          <div class="chips" aria-hidden="true"><span>מה יש לי היום?</span><span>אישור תשלום</span><span>תזכורת ללקוחות</span></div>
-          <div class="compose" aria-hidden="true"><div>הודעה</div></div>
-        </div>
-      </div>
-    </article>
-  </section>
-
   <section class="work-sec wrap" id="features">
-    <h2 data-r>טוביה בעבודה</h2>
+    <h2 data-r>מיבו בעבודה</h2>
     <div class="tabs" data-r>
       <button type="button" aria-pressed="true" aria-controls="t-pay">אישורי תשלום</button>
       <button type="button" aria-pressed="false" aria-controls="t-meet">פגישות ויומן</button>
@@ -305,80 +346,106 @@
       <button type="button" aria-pressed="false" aria-controls="t-cancel">ביטולים</button>
       <button type="button" aria-pressed="false" aria-controls="t-link">תשלום בקישור <i class="soon">בקרוב</i></button>
     </div>
-    <div class="stage grad" data-r>
+    <div class="stage" data-r>
       <div id="t-pay">
-        <div class="log"><p><time>09:12</time>הכין אישור תשלום לדנה כהן, ₪450 על ייעוץ</p><p><time>09:13</time>אישרתם, והקובץ נשלח לדנה בוואטסאפ</p></div>
-        <p class="say">כותבים או מקליטים מי שילם, כמה ועל מה. טוביה מכין קובץ PDF מסודר עם שם העסק ומספר רץ, ואחרי האישור שלכם הלקוח מקבל אותו בוואטסאפ.</p>
+        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 09:12</small>
+          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>הקלטתם: דנה כהן שילמה 450 ₪ על ייעוץ</p>
+          <p style="--n:1"><svg class="lg"><use href="#i-doc"/></svg>אישור תשלום מוכן ומחכה ללחיצה שלכם</p>
+          <p style="--n:2"><span class="tick">✓</span>אישרתם, והקובץ נשלח לדנה בוואטסאפ</p></div>
+        <p class="say"><b>אישור תשלום בהודעה אחת.</b> כותבים או מקליטים מי שילם, כמה ועל מה. מיבו מכין קובץ PDF מסודר עם שם העסק ומספר רץ, ואחרי האישור שלכם הלקוח מקבל אותו בוואטסאפ.</p>
       </div>
       <div id="t-meet" hidden>
-        <div class="log"><p><time>10:40</time>דנה בחרה שעה פנויה: יום שלישי, 11:00</p><p><time>10:41</time>אישרתם, והפגישה נרשמה ב-Google Calendar</p></div>
-        <p class="say">הלקוחות קובעים בעצמם מתוך השעות הפנויות שלכם, והפגישה נרשמת ב-Google Calendar. אפשר גם לבקש: "תקבע עם דנה ביום שלישי ב-11".</p>
+        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 10:40</small>
+          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>דנה בחרה שעה פנויה: יום שלישי, 11:00</p>
+          <p style="--n:1"><span class="tick">✓</span>אישרתם את הפגישה</p>
+          <p style="--n:2"><svg class="lg"><use href="#i-gcal"/></svg>הפגישה נרשמה ב-Google Calendar</p></div>
+        <p class="say"><b>היומן מתמלא בלי טלפונים.</b> הלקוחות קובעים בעצמם מתוך השעות הפנויות שלכם, והפגישה נרשמת ב-Google Calendar. אפשר גם לבקש: "תקבע עם דנה ביום שלישי ב-11".</p>
       </div>
       <div id="t-clients" hidden>
-        <div class="log"><p><time>מיקה לוי</time>כל 30 יום · פילאטיס · הגיע הזמן</p><p><time>דנה כהן</time>כל שבועיים · יוגה · קבועה</p></div>
-        <p class="say">מעבירים לטוביה איש קשר, והוא נשמר כלקוח. טוביה זוכר כל כמה זמן כל לקוח מגיע, בשביל מה, ומי מזמן לא היה.</p>
+        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>הלקוחות שלכם</small>
+          <p style="--n:0"><span class="tick">מ</span>מיקה לוי · פילאטיס · כל 30 יום</p>
+          <p style="--n:1"><span class="tick">ד</span>דנה כהן · יוגה · כל שבועיים</p>
+          <p style="--n:2"><svg class="lg"><use href="#i-wa"/></svg>מיקה לא הגיעה מעל 30 יום</p></div>
+        <p class="say"><b>מיבו זוכר את הלקוחות.</b> מעבירים למיבו איש קשר, והוא נשמר כלקוח. מיבו זוכר כל כמה זמן כל לקוח מגיע, בשביל מה, ומי מזמן לא היה.</p>
       </div>
       <div id="t-remind" hidden>
-        <div class="log"><p><time>14:02</time>מצא 12 לקוחות שלא הגיעו מעל 30 יום</p><p><time>14:03</time>אישרתם, וההודעה נשלחה ל-12, רק למי שהסכים</p></div>
-        <p class="say">מבקשים "תזכיר למי שלא הגיע מזמן לקבוע תור", רואים את ההודעה ואת רשימת הנמענים, ושולחים בלחיצה. רק ללקוחות שהסכימו לקבל הודעות.</p>
+        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 14:02</small>
+          <p style="--n:0"><svg class="lg"><use href="#i-gcal"/></svg>מצא 12 לקוחות שלא הגיעו מעל 30 יום</p>
+          <p style="--n:1"><svg class="lg"><use href="#i-doc"/></svg>הציג לכם את ההודעה ואת רשימת הנמענים</p>
+          <p style="--n:2"><span class="tick">✓</span>אישרתם, וההודעה נשלחה ל-12</p></div>
+        <p class="say"><b>לקוחות חוזרים בהודעה אחת.</b> מבקשים "תזכיר למי שלא הגיע מזמן לקבוע תור", רואים את ההודעה ואת רשימת הנמענים, ושולחים בלחיצה. רק ללקוחות שהסכימו לקבל הודעות.</p>
       </div>
       <div id="t-cancel" hidden>
-        <div class="log"><p><time>07:30</time>מצא 4 פגישות מחר והציג לכם אותן</p><p><time>07:31</time>אישרתם, וכל לקוח קיבל הודעה עם קישור למועד חדש</p></div>
-        <p class="say">חולים או נתקעתם? מבקשים "תבטל לי את מחר", רואים את רשימת הפגישות, ומאשרים בלחיצה. כל לקוח מקבל הודעה וקישור לקביעת מועד חדש.</p>
+        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 07:30</small>
+          <p style="--n:0"><svg class="lg"><use href="#i-gcal"/></svg>מצא 4 פגישות מחר והציג לכם אותן</p>
+          <p style="--n:1"><span class="tick">✓</span>אישרתם את הביטול</p>
+          <p style="--n:2"><svg class="lg"><use href="#i-wa"/></svg>כל לקוח קיבל הודעה וקישור למועד חדש</p></div>
+        <p class="say"><b>יום שהתבטל, בלי בלגן.</b> חולים או נתקעתם? מבקשים "תבטל לי את מחר", רואים את רשימת הפגישות ומאשרים בלחיצה. כל לקוח מקבל הודעה וקישור לקביעת מועד חדש.</p>
       </div>
       <div id="t-link" hidden>
-        <div class="log"><p><time>בקרוב</time>קישור לתשלום נשלח ללקוח בוואטסאפ</p><p><time>בקרוב</time>הלקוח שילם, ואישור התשלום יצא אליו</p></div>
-        <p class="say">קישור לתשלום בביט, ב-Apple Pay או ב-Google Pay, שהלקוח מקבל בוואטסאפ ומשלם בלחיצה. עדיין לא זמין.</p>
+        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>בקרוב</small>
+          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>קישור לתשלום נשלח ללקוח בוואטסאפ</p>
+          <p style="--n:1"><svg class="lg"><use href="#i-bit"/></svg>הלקוח שילם בלחיצה</p>
+          <p style="--n:2"><svg class="lg"><use href="#i-doc"/></svg>אישור התשלום יצא אליו</p></div>
+        <p class="say"><b>תשלום בקישור, בקרוב.</b> קישור לתשלום בביט, ב-Apple Pay או ב-Google Pay, שהלקוח מקבל בוואטסאפ ומשלם בלחיצה. עדיין לא זמין.</p>
       </div>
     </div>
   </section>
 
+  <section class="who-sec">
+    <h2 class="wrap" data-r>לכל מי שעובד עם לקוחות ותורים</h2>
+    <div class="who" aria-label="למי מיבו מתאים">
+      <ul>
+        <li>מאמנות כושר</li><li>מורים פרטיים</li><li>צלמות</li><li>מעצבים</li><li>קוסמטיקאיות</li><li>הנדימנים</li><li>מטפלות</li><li>דיג'ייז</li><li>מדריכי טיולים</li><li>קונדיטוריות</li>
+        <li aria-hidden="true">מאמנות כושר</li><li aria-hidden="true">מורים פרטיים</li><li aria-hidden="true">צלמות</li><li aria-hidden="true">מעצבים</li><li aria-hidden="true">קוסמטיקאיות</li><li aria-hidden="true">הנדימנים</li><li aria-hidden="true">מטפלות</li><li aria-hidden="true">דיג'ייז</li><li aria-hidden="true">מדריכי טיולים</li><li aria-hidden="true">קונדיטוריות</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="charge wrap">
-    <svg class="shield" viewBox="0 0 24 24" aria-hidden="true" data-r><path d="M12 2.5l8 3v6.2c0 4.7-3.2 8.4-8 9.8-4.8-1.4-8-5.1-8-9.8V5.500z" fill="#12251F"/><path d="M8.300 12.200l2.700 2.700 4.900-5.400" fill="none" stroke="#BDF0D5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="shield" viewBox="0 0 24 24" aria-hidden="true" data-r><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA9D9"/><stop offset=".55" stop-color="#12251F"/></linearGradient></defs><path d="M12 2.500l8 3v6.200c0 4.700-3.200 8.400-8 9.800-4.800-1.400-8-5.100-8-9.800V5.500z" fill="url(#sh)"/><path d="M8.300 12.200l2.700 2.700 4.900-5.400" fill="none" stroke="#E2F27C" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2 data-r>ההחלטות נשארות אצלכם</h2>
-    <p class="lead" data-r>טוביה עושה את העבודה. אתם מאשרים.</p>
+    <p class="lead" data-r>מיבו עושה את העבודה. אתם מאשרים.</p>
     <div class="three" data-r>
-      <div><h3>שום דבר לא יוצא בלי אישור</h3><p>אישור תשלום, פגישה, ביטול או הודעה ללקוחות: טוביה מציג לכם סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p></div>
-      <div><h3>רק ללקוחות שהסכימו</h3><p>תזכורות והצעות נשלחות רק למי שהסכים לקבל הודעות, וכל לקוח יכול להשיב "הסר" ולצאת מהרשימה.</p></div>
-      <div><h3>אתם בוחרים למה לחבר אותו</h3><p>מחברים את Google Calendar רק אם רוצים, ואפשר לנתק בכל רגע. טוביה לא נוגע במה שלא חיברתם.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.500 12.300l2.400 2.400 4.600-5"/></svg><h3>שום דבר לא יוצא בלי אישור</h3><p>אישור תשלום, פגישה, ביטול או הודעה ללקוחות: מיבו מציג לכם סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.500A2.500 2.500 0 017.500 4h9A2.500 2.500 0 0119 6.500v6a2.500 2.500 0 01-2.500 2.500H11l-4 3.500V15a2.500 2.500 0 01-2-2.500z"/></svg><h3>רק ללקוחות שהסכימו</h3><p>תזכורות והצעות נשלחות רק למי שהסכים לקבל הודעות, וכל לקוח יכול להשיב "הסר" ולצאת מהרשימה.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l2.600-2.600a4 4 0 00-5.700-5.700l-.9.9"/><path d="M14 10a4 4 0 00-5.700 0l-2.600 2.600a4 4 0 005.700 5.700l.9-.9"/></svg><h3>אתם בוחרים למה לחבר אותו</h3><p>מחברים את Google Calendar רק אם רוצים, ואפשר לנתק בכל רגע. מיבו לא נוגע במה שלא חיברתם.</p></div>
     </div>
   </section>
 
   <section class="how wrap" id="how">
     <h2 data-r>שלושה צעדים, ואתם בפנים</h2>
-    <div class="three" data-r>
-      <div><span class="num">1</span><h3>נרשמים באתר</h3><p>ממלאים שם, שם העסק ומספר עוסק. אחר כך שולחים לטוביה הודעה אחת בוואטסאפ, וזה מחבר את המספר שלכם לעסק.</p><span class="quote">היי טוביה, נרשמתי באתר 👋</span></div>
-      <div><span class="num">2</span><h3>מקליטים או כותבים</h3><p>שם הלקוח, הטלפון שלו, הסכום ועל מה. בהודעה קולית או בטקסט, בעברית רגילה.</p><span class="quote">דנה כהן 050-1234567 שילמה 450 ₪ על ייעוץ, בביט</span></div>
-      <div><span class="num">3</span><h3>מאשרים, והלקוח מקבל</h3><p>טוביה מציג לכם סיכום לבדיקה. אחרי שלחצתם "אשר ושלח", המסמך נשלח ללקוח בוואטסאפ.</p><span class="quote">✓ נשלח לדנה כהן</span></div>
+    <div class="steps" data-r>
+      <div><span class="num">01</span><h3>נרשמים באתר</h3><p>ממלאים שם, שם העסק ומספר עוסק. אחר כך שולחים למיבו הודעה אחת בוואטסאפ, וזה מחבר את המספר שלכם לעסק.</p><span class="quote">היי מיבו, נרשמתי באתר 👋</span></div>
+      <div><span class="num">02</span><h3>מקליטים או כותבים</h3><p>שם הלקוח, הטלפון שלו, הסכום ועל מה. בהודעה קולית או בטקסט, בעברית רגילה.</p><span class="quote">דנה כהן 050-1234567 שילמה 450 ₪ על ייעוץ, בביט</span></div>
+      <div><span class="num">03</span><h3>מאשרים, והלקוח מקבל</h3><p>מיבו מציג לכם סיכום לבדיקה. אחרי שלחצתם "אשר ושלח", המסמך נשלח ללקוח בוואטסאפ.</p><span class="quote">✓ נשלח לדנה כהן</span></div>
     </div>
   </section>
 
   <section class="faq wrap" id="faq">
-    <div data-r>
-      <h2>שאלות שבעלי עסקים שואלים</h2>
-      <p class="sub">לא מצאתם תשובה? <a class="join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20">כתבו לטוביה בוואטסאפ</a>.</p>
-    </div>
-    <div data-r>
-      <details open><summary>צריך להתקין משהו?</summary><p>לא. טוביה עובד בתוך וואטסאפ, בלי אפליקציה ובלי סיסמה.</p></details>
-      <details><summary>טוביה שולח הודעות ללקוחות שלי בלי לשאול?</summary><p>לא. כל אישור תשלום, כל פגישה, כל ביטול וכל הודעה ללקוח מחכים ללחיצה שלכם.</p></details>
-      <details><summary>ומה אם טעיתי בסכום?</summary><p>שום דבר לא יוצא ללקוח בלי אישור שלכם. טוביה מציג סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p></details>
-      <details><summary>לאילו כלים טוביה מתחבר?</summary><p>לוואטסאפ ול-Google Calendar כבר היום. תשלום בביט, ב-Apple Pay וב-Google Pay וקמפיינים ב-Facebook וב-Google נמצאים בדרך.</p></details>
+    <h2 data-r>שאלות שבעלי עסקים שואלים</h2>
+    <p class="sub" data-r>לא מצאתם תשובה? <a class="join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20">כתבו למיבו בוואטסאפ</a>.</p>
+    <div class="list" data-r>
+      <details open><summary>צריך להתקין משהו?</summary><p>לא. מיבו עובד בתוך וואטסאפ, בלי אפליקציה ובלי סיסמה.</p></details>
+      <details><summary>מיבו שולח הודעות ללקוחות שלי בלי לשאול?</summary><p>לא. כל אישור תשלום, כל פגישה, כל ביטול וכל הודעה ללקוח מחכים ללחיצה שלכם.</p></details>
+      <details><summary>ומה אם טעיתי בסכום?</summary><p>שום דבר לא יוצא ללקוח בלי אישור שלכם. מיבו מציג סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p></details>
+      <details><summary>לאילו כלים מיבו מתחבר?</summary><p>לוואטסאפ ול-Google Calendar כבר היום. תשלום בביט, ב-Apple Pay וב-Google Pay וקמפיינים ב-Facebook וב-Google נמצאים בדרך.</p></details>
       <details><summary>הלקוח צריך לעשות משהו?</summary><p>רק שיהיה לו וואטסאפ. המסמך מגיע אליו כקובץ PDF רגיל.</p></details>
       <details><summary>לאילו עסקים זה מתאים?</summary><p>לעצמאיים ולעסקים קטנים שעובדים עם לקוחות ותורים: מאמנות, מורים פרטיים, מטפלות, קוסמטיקאיות, צלמים ועוד.</p></details>
       <details><summary>כמה זה עולה?</summary><p>בתקופת הבטא זה חינם, עד 30 מסמכים בחודש.</p></details>
     </div>
   </section>
 
-  <section class="end">
+  <section class="end grainy">
     <div class="wrap">
-      <h2>רוצים לנסות? טוביה מחכה לכם.</h2>
+      <h2>רוצים לנסות? מיבו מחכה לכם.</h2>
       <p>ההרשמה לוקחת דקה, והכול קורה בוואטסאפ שכבר יש לכם.</p>
       <a class="pill" href="signup.html">נרשמים בדקה</a>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>אישור תשלום / סיכום עסקה שמופק בטוביה אינו מהווה מסמך חשבונאי מוכר לצורכי מס.</span><a href="privacy.html">מדיניות פרטיות</a></div></footer>
+<footer><div class="wrap"><span>אישור תשלום / סיכום עסקה שמופק במיבו אינו מהווה מסמך חשבונאי מוכר לצורכי מס.</span><a href="privacy.html">מדיניות פרטיות</a></div></footer>
 
 <script>
   // Set the bot's WhatsApp number (digits only, e.g. 9725XXXXXXXX) and the buttons open a chat with it.
@@ -387,15 +454,73 @@
     a.href = "https://wa.me/" + BOT_NUMBER + "?text=" + encodeURIComponent("הרשמה ");
   });
 
-  var marked = document.querySelectorAll("[data-r], [data-c]");
-  if ("IntersectionObserver" in window) {
-    var reveal = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    marked.forEach(function (el) { reveal.observe(el); });
-  } else {
-    marked.forEach(function (el) { el.classList.add("in"); });
+  var bar = document.querySelector("header");
+  function frost() { bar.classList.toggle("on", scrollY > 30); }
+  addEventListener("scroll", frost, { passive: true });
+  frost();
+
+  // the request in the last phone types itself once it is fully on screen
+  var typed = document.querySelector("[data-type]"), full = typed.textContent;
+  function type() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var i = 0;
+    typed.textContent = "";
+    var t = setInterval(function () { typed.textContent = full.slice(0, ++i); if (i >= full.length) clearInterval(t); }, 60);
   }
+
+  function watch(selector, threshold, then) {
+    var els = document.querySelectorAll(selector);
+    if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+        if (then) then();
+      });
+    }, { threshold: threshold });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  watch("[data-r]", 0.12);
+  watch("[data-seq]", 0.5);
+  watch(".compose", 1, type);
+
+  // The robot floats over the headline: it follows the mouse on a computer and drifts slowly otherwise. The text stays still.
+  (function () {
+    var h1 = document.getElementById("headline"), bot = document.querySelector(".hbot"), stage = h1.parentNode;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var robot = { x: 0, y: 0 }, mouse = null, lastMove = -1e9, started = false, t0 = performance.now();
+    if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", function (e) {
+      var s = stage.getBoundingClientRect();
+      mouse = { x: e.clientX - s.left, y: e.clientY - s.top };
+      lastMove = performance.now();
+    }, { passive: true });
+
+    function start() {
+      if (started) return;
+      started = true;
+      robot.x = stage.offsetWidth / 2; robot.y = stage.offsetHeight / 2;
+      bot.classList.add("on");
+      requestAnimationFrame(frame);
+    }
+    function frame(now) {
+      var w = stage.offsetWidth, h = stage.offsetHeight, em = parseFloat(getComputedStyle(h1).fontSize), t = (now - t0) / 1000;
+      var tx, ty;
+      if (mouse && now - lastMove < 2500 && mouse.y > -2 * em && mouse.y < h + 2 * em) {
+        tx = mouse.x; ty = mouse.y;  // follow the mouse while it moves near the headline
+      } else {
+        tx = w / 2 + w * 0.42 * Math.sin(t * 0.31); ty = h / 2 + h * 0.38 * Math.sin(t * 0.53 + 1);  // a slow figure-eight over the words
+      }
+      tx = Math.max(0, Math.min(w, tx)); ty = Math.max(0, Math.min(h, ty));
+      var nx = robot.x + (tx - robot.x) * 0.05, tilt = Math.max(-14, Math.min(14, (nx - robot.x) * 1.4));
+      robot.x = nx; robot.y += (ty - robot.y) * 0.05;
+      bot.style.transform = "translate(" + (robot.x - 2 * em) + "px," + (robot.y + Math.sin(t * 2.2) * em * 0.06 - 2 * em) + "px) rotate(" + tilt + "deg)";
+      requestAnimationFrame(frame);
+    }
+    // the 3D scene draws a few seconds after its page loads; show and move it only then
+    bot.querySelector("iframe").addEventListener("load", function () { setTimeout(start, 3000); });
+    setTimeout(start, 12000);
+  })();
 
   // use-case buttons: show the one picked
   var tabs = document.querySelectorAll(".tabs button");
