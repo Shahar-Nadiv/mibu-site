@@ -60,12 +60,11 @@
      the text under it stays still. To change it, edit the values in the next rule. */
   .hbot { --size:1.3em;                                        /* how big the robot is, relative to the headline's letters */
           --shell:#ECEEF1; --shell-dark:#C2C7CE;                /* the helmet and the ears */
-          --eye:#DAD7FF;                                        /* the outline of the eyes */
-          --a1:#6456E2; --a2:#8C7EF6; --a3:#7DE9EC;             /* face colour 1: centre, middle, glowing rim (violet with a cyan rim) */
-          --b1:#17BFD6; --b2:#56E3E0; --b3:#C9FFF3;             /* face colour 2 (cyan) */
-          --c1:#B4E51E; --c2:#D8F568; --c3:#F6FFC4;             /* face colour 3 (lime) */
-          --cycle:18s;                                          /* how long one round through the three colours takes */
-          --blink:5s; }                                         /* how often it blinks */
+          --eye:#12251F;                                        /* the eyes: solid ovals, like the Mibu icon */
+          --antenna:#6456E2;                                    /* the ball on top of the antenna */
+          /* the face has the Mibu icon's own colours: the gradient with id g-mibu, further down this page */
+          --blink:5s;                                           /* how often it blinks */
+          --wobble:2.4s; }                                      /* how fast the antenna sways */
   .stage-h { position:relative; }
   .hbot { position:absolute; left:0; top:0; z-index:2; width:var(--size); height:var(--size); font-size:clamp(42px, 6.3vw, 86px); pointer-events:none; }
   .robot { display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 .12em .16em rgba(18,37,31,.22)); }
@@ -74,13 +73,11 @@
   .rb-face { transform:translate(calc(var(--lx, 0) * 4px), calc(var(--ly, 0) * 3px)); }
   .rb-eyes { transform:translate(calc(var(--lx, 0) * 7px), calc(var(--ly, 0) * 5px)); }
   .rb-ears { transform:translate(calc(var(--lx, 0) * -3px), 0); }
+  .rb-ant { transform-origin:60px 7px; transform:rotate(calc(var(--lx, 0) * -24deg)); }
+  .rb-sway { transform-origin:60px 7px; animation:rb-sway var(--wobble) ease-in-out infinite; }
+  @keyframes rb-sway { 0%, 100% { transform:rotate(-8deg); } 50% { transform:rotate(8deg); } }
   .rb-eye { transform-box:fill-box; transform-origin:center; animation:rb-blink var(--blink) infinite; }
-  /* the colours go 1, 2, 3, 2, 1: colour 3 only ever fades in over colour 2, so two far-apart colours never mix into grey */
-  .rb-b { opacity:0; animation:rb-tint-b var(--cycle) ease-in-out infinite; }
-  .rb-c { opacity:0; animation:rb-tint-c var(--cycle) ease-in-out infinite; }
   @keyframes rb-blink { 0%, 92%, 100% { transform:scaleY(1); } 96% { transform:scaleY(.08); } }
-  @keyframes rb-tint-b { 0%, 34%, 100% { opacity:0; } 46%, 76% { opacity:1; } 90% { opacity:0; } }
-  @keyframes rb-tint-c { 0%, 52%, 100% { opacity:0; } 60%, 66% { opacity:1; } 74% { opacity:0; } }
   @media (prefers-reduced-motion:reduce) { .hbot { display:none; } }
   .hero .sub { font-size:clamp(17px, 1.55vw, 21px); max-width:31em; line-height:1.5; }
   .hero .note { font-size:14px; color:var(--muted); }
@@ -96,6 +93,10 @@
                background:radial-gradient(70% 65% at var(--lx, 0%) var(--ly, 0%), var(--lime) 0%, rgba(226,242,124,0) 68%), radial-gradient(80% 70% at var(--mx, 100%) var(--my, 100%), var(--deep) 0%, rgba(163,198,241,0) 72%), linear-gradient(200deg, #C9E2F5, #B2D0F3); }
   .card.full .pic { height:340px; }
   .card .pic > * { position:relative; z-index:1; }
+  /* the two phone cards can be tried: their own arrow over the picture, and a lime dot over what can be tapped */
+  .card:not(.full) .pic { cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M5 3l17 8.5-7.2 2.3L12.5 21z' fill='%2312251F' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto; }
+  .phone button { font:inherit; color:inherit; border:0; margin:0; cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23E2F27C' stroke='%2312251F' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2312251F'/%3E%3C/svg%3E") 16 16, pointer; }
+  [hidden] { display:none !important; }
   .card .txt { padding:28px 34px 34px; display:grid; gap:12px; align-content:start; flex:1; }
   .card h3 { font-size:clamp(24px, 2.3vw, 31px); line-height:1.12; }
   .card .txt p { color:var(--muted); font-size:17px; line-height:1.55; max-width:36em; }
@@ -139,20 +140,30 @@
   .b dl { margin:6px 0 0; display:grid; gap:2px; }
   .b dl div { display:flex; gap:6px; } .b dt { color:var(--muted); } .b dd { margin:0; font-weight:500; }
   .btns { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px; }
-  .btns span { text-align:center; padding:8px; border-radius:12px; background:var(--soft); font-weight:600; font-size:13.5px; }
+  .btns button { text-align:center; padding:8px; border-radius:12px; background:var(--soft); font-weight:600; font-size:13.5px; }
   .btns .go { background:var(--ink); color:#fff; }
   .b.done { background:transparent; color:var(--ok); font-weight:600; padding-inline:4px; }
+  .js .b.done:not(.on) { visibility:hidden; }  /* the answer shows once a button is tapped */
+  .b.done.no { color:var(--muted); }
+  .b.reply { white-space:pre-line; }
+  .b.dots { display:flex; gap:4px; padding:13px 14px; }
+  .dots i { width:6px; height:6px; border-radius:50%; background:var(--muted); animation:dot 1s infinite; }
+  .dots i:nth-child(2) { animation-delay:.15s; } .dots i:nth-child(3) { animation-delay:.3s; }
+  @keyframes dot { 0%, 60%, 100% { opacity:.3; } 30% { opacity:1; } }
+  /* a soft ring on the button to try first; it stops after the first tap */
+  @media (prefers-reduced-motion:no-preference) { .phone .hint { animation:ring 2.2s infinite; } }
+  @keyframes ring { 0% { box-shadow:0 0 0 0 rgba(18,37,31,.4); } 70%, 100% { box-shadow:0 0 0 10px rgba(18,37,31,0); } }
   /* card 3: an empty chat, Mibu waiting, and a request being typed */
   .idle { flex:1; display:grid; place-content:center; justify-items:center; gap:10px; color:var(--muted); font-size:14px; }
   .idle .tov { width:58px; height:58px; animation:bob 5s ease-in-out infinite; --tilt:-6deg; }
   .chips { display:flex; gap:7px; justify-content:center; padding:0 12px 10px; }
-  .chips span { display:inline-flex; align-items:center; gap:6px; background:var(--soft); border-radius:999px; padding:6px 12px; font-size:12.500px; font-weight:500; white-space:nowrap; }
+  .chips button { display:inline-flex; align-items:center; gap:6px; background:var(--soft); border-radius:999px; padding:6px 12px; font-size:12.500px; font-weight:500; white-space:nowrap; }
   .chips .lg { width:15px; height:15px; }
   .compose { margin:0 12px 14px; border:1px solid var(--line); border-radius:22px; padding:11px 14px; display:flex; gap:10px; align-items:flex-end; font-size:14px; line-height:1.45; min-height:66px; box-shadow:0 6px 18px rgba(18,37,31,.06); }
   .compose p { flex:1; font-weight:500; }
   .compose p::after { content:""; display:inline-block; width:1.5px; height:1.05em; background:var(--ink); vertical-align:-.15em; margin-inline-start:2px; animation:caret 1s steps(1) infinite; }
   @keyframes caret { 50% { opacity:0; } }
-  .send { width:30px; height:30px; border-radius:50%; background:var(--ink); display:grid; place-items:center; flex:none; }
+  .send { width:30px; height:30px; padding:0; border-radius:50%; background:var(--ink); display:grid; place-items:center; flex:none; }
   .send svg { width:14px; height:14px; }
 
   /* use cases */
@@ -275,7 +286,7 @@
     <div class="wrap">
       <div class="stage-h">
         <h1 id="headline">מיבו העוזר האישי של העסק שלכם בוואטסאפ</h1>
-        <div class="hbot" aria-hidden="true"><svg class="robot" viewBox="0 0 120 120"><defs><radialGradient id="rb-shell" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" style="stop-color:var(--shell)"/><stop offset="1" style="stop-color:var(--shell-dark)"/></radialGradient><radialGradient id="rb-ga" cx=".5" cy=".52" r=".5"><stop offset="0" style="stop-color:var(--a1)"/><stop offset=".6" style="stop-color:var(--a2)"/><stop offset=".9" style="stop-color:var(--a3)"/><stop offset="1" stop-color="#F3FFFE"/></radialGradient><radialGradient id="rb-gb" cx=".5" cy=".52" r=".5"><stop offset="0" style="stop-color:var(--b1)"/><stop offset=".6" style="stop-color:var(--b2)"/><stop offset=".9" style="stop-color:var(--b3)"/><stop offset="1" stop-color="#F3FFFE"/></radialGradient><radialGradient id="rb-gc" cx=".5" cy=".52" r=".5"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".6" style="stop-color:var(--c2)"/><stop offset=".9" style="stop-color:var(--c3)"/><stop offset="1" stop-color="#F3FFFE"/></radialGradient></defs><g class="rb-ears" style="fill:var(--shell-dark)"><rect x="0" y="46" width="8" height="28" rx="4"/><rect x="112" y="46" width="8" height="28" rx="4"/></g><circle cx="60" cy="61" r="56" fill="url(#rb-shell)"/><g fill="#AEB5BE" opacity=".55"><circle cx="19" cy="88" r=".9"/><circle cx="33" cy="104" r=".8"/><circle cx="58" cy="113" r=".9"/><circle cx="84" cy="107" r=".8"/><circle cx="101" cy="91" r=".9"/><circle cx="108" cy="72" r=".7"/><circle cx="12" cy="70" r=".7"/></g><g class="rb-face"><circle cx="60" cy="60" r="47" fill="url(#rb-ga)"/><circle class="rb-b" cx="60" cy="60" r="47" fill="url(#rb-gb)"/><circle class="rb-c" cx="60" cy="60" r="47" fill="url(#rb-gc)"/><circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-width="2.4"/><g class="rb-eyes" fill="none" style="stroke:var(--eye)" stroke-width="2"><rect class="rb-eye" x="42" y="41" width="13" height="18" rx="6.5"/><rect class="rb-eye" x="65" y="41" width="13" height="18" rx="6.5"/></g></g></svg></div>
+        <div class="hbot" aria-hidden="true"><svg class="robot" viewBox="0 0 120 120"><defs><radialGradient id="rb-shell" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" style="stop-color:var(--shell)"/><stop offset="1" style="stop-color:var(--shell-dark)"/></radialGradient></defs><g class="rb-ears" style="fill:var(--shell-dark)"><rect x="0" y="46" width="8" height="28" rx="4"/><rect x="112" y="46" width="8" height="28" rx="4"/></g><g class="rb-ant"><g class="rb-sway"><path d="M60 7q-5-4 0-7q5-3 0-7q-5-3 0-6" fill="none" style="stroke:var(--shell-dark)" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="-18" r="5.5" style="fill:var(--antenna)"/><circle cx="58.2" cy="-19.9" r="1.6" fill="#fff" opacity=".7"/></g></g><circle cx="60" cy="61" r="56" fill="url(#rb-shell)"/><ellipse cx="60" cy="6.5" rx="7" ry="2.4" style="fill:var(--shell-dark)"/><g fill="#AEB5BE" opacity=".55"><circle cx="19" cy="88" r=".9"/><circle cx="33" cy="104" r=".8"/><circle cx="58" cy="113" r=".9"/><circle cx="84" cy="107" r=".8"/><circle cx="101" cy="91" r=".9"/><circle cx="108" cy="72" r=".7"/><circle cx="12" cy="70" r=".7"/></g><g class="rb-face"><circle cx="60" cy="60" r="47" fill="url(#g-mibu)"/><circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-width="2.4"/><g class="rb-eyes" style="fill:var(--eye)"><ellipse class="rb-eye" cx="47" cy="50" rx="6.3" ry="10"/><ellipse class="rb-eye" cx="73" cy="50" rx="6.3" ry="10"/></g></g></svg></div>
       </div>
       <p class="sub">אישורי תשלום, פגישות, לקוחות ותזכורות. מיבו עושה את כל מה שמסביב לעבודה, ושום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
       <a class="pill" href="signup.html">נרשמים בדקה</a>
@@ -296,8 +307,8 @@
               <div class="b me" style="--n:0"><span class="wave" aria-hidden="true"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:12px"></i></span>"אישור לדנה כהן, 450 שקל על ייעוץ, שולם בביט"<time>09:12</time></div>
               <div class="b sum" style="--n:2"><b>אישור תשלום, לבדיקה</b>
                 <dl><div><dt>לקוח:</dt><dd>דנה כהן</dd></div><div><dt>סכום:</dt><dd>₪450.00 · ביט</dd></div><div><dt>עבור:</dt><dd>ייעוץ</dd></div></dl>
-                <div class="btns"><span class="go">אשר ושלח</span><span>בטל</span></div></div>
-              <div class="b done" style="--n:4">✓ נשלח לדנה כהן</div>
+                <div class="btns"><button type="button" class="go hint" data-reply="✓ נשלח לדנה כהן">אשר ושלח</button><button type="button" data-reply="בוטל. שום דבר לא נשלח.">בטל</button></div></div>
+              <div class="b done" style="--n:4" role="status">✓ נשלח לדנה כהן</div>
             </div>
           </div>
         </div>
@@ -314,8 +325,9 @@
           <div class="phone" aria-label="דוגמה לבקשה ממיבו">
             <div class="bar" aria-hidden="true"><span>9:41</span><svg><use href="#i-status"/></svg></div>
             <div class="idle"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><span>במה לעזור היום?</span></div>
-            <div class="chips" aria-hidden="true"><span><svg class="lg"><use href="#i-gcal"/></svg>מה יש לי היום?</span><span><svg class="lg"><use href="#i-doc"/></svg>אישור תשלום</span></div>
-            <div class="compose"><p data-type>תזכיר למי שלא הגיע מזמן לקבוע תור</p><span class="send" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="chat" aria-live="polite" hidden></div>
+            <div class="chips"><button type="button" data-reply="היום יש לכם 3 פגישות:&#10;09:30 דנה כהן&#10;12:00 יואב לוי&#10;16:30 מיכל אברהם"><svg class="lg" aria-hidden="true"><use href="#i-gcal"/></svg>מה יש לי היום?</button><button type="button" data-reply="בשמחה. כתבו או הקליטו מי שילם, כמה ועל מה, ואכין אישור לבדיקה שלכם."><svg class="lg" aria-hidden="true"><use href="#i-doc"/></svg>אישור תשלום</button></div>
+            <div class="compose"><p data-type>תזכיר למי שלא הגיע מזמן לקבוע תור</p><button type="button" class="send hint" aria-label="שליחה" data-reply="מצאתי 4 לקוחות שלא הגיעו יותר משלושה חודשים. הכנתי להם תזכורת, והיא מחכה לאישור שלכם."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           </div>
         </div>
         <div class="txt">
@@ -504,14 +516,42 @@
   watch("[data-seq]", 0.5);
   watch(".compose", 1, type);
 
+  // The phone demos answer taps with ready-made replies (each button's data-reply). Nothing is sent anywhere.
+  document.querySelectorAll(".phone").forEach(function (phone) {
+    var chat = phone.querySelector(".chat"), idle = phone.querySelector(".idle"), done = phone.querySelector(".done"), timer;
+    function bubble(cls, text) { var b = document.createElement("div"); b.className = "b " + cls; b.textContent = text; return chat.appendChild(b); }
+    phone.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      phone.querySelectorAll(".hint").forEach(function (h) { h.classList.remove("hint"); });
+      if (done) {  // the payment card: the line under the buttons says what happened
+        done.textContent = btn.dataset.reply;
+        done.className = "b done on" + (btn.classList.contains("go") ? "" : " no");
+        return;
+      }
+      clearTimeout(timer);
+      idle.hidden = true; chat.hidden = false; chat.textContent = "";
+      bubble("me", btn.textContent.trim() || full);  // the send button sends what is typed in the box
+      var dots = bubble("dots", ""); dots.innerHTML = "<i></i><i></i><i></i>";
+      timer = setTimeout(function () { dots.remove(); bubble("reply", btn.dataset.reply); }, 800);
+    });
+  });
+
   // The robot floats over the headline: it follows the mouse on a computer and drifts slowly otherwise. The text stays still.
   (function () {
     var h1 = document.getElementById("headline"), bot = document.querySelector(".hbot"), stage = h1.parentNode;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var robot = { x: stage.offsetWidth / 2, y: stage.offsetHeight / 2 }, look = { x: 0, y: 0 }, mouse = null, lastMove = -1e9, t0 = performance.now();
+    var SPIN = 700, spinAt = -1e9, spinWay = 1, nextSpin = t0 + 3500;  // a spin lasts SPIN ms
+    function spin(now) {
+      if (now - spinAt < 2500) return;  // not twice in a row
+      spinAt = now; spinWay = Math.random() < 0.5 ? -1 : 1;
+      nextSpin = now + 6000 + Math.random() * 8000;  // the next one on its own comes 6 to 14 seconds later
+    }
     if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", function (e) {
       var s = stage.getBoundingClientRect();
       mouse = { x: e.clientX - s.left, y: e.clientY - s.top };
+      if (performance.now() - lastMove > 2500) spin(performance.now());  // a hello spin when the mouse comes back
       lastMove = performance.now();
     }, { passive: true });
 
@@ -531,7 +571,11 @@
       look.y += (Math.max(-1, Math.min(1, vy / (em * 0.03))) - look.y) * 0.08;
       bot.style.setProperty("--lx", look.x.toFixed(3));
       bot.style.setProperty("--ly", look.y.toFixed(3));
-      bot.style.transform = "translate(" + (robot.x - half) + "px," + (robot.y + Math.sin(t * 2.2) * em * 0.06 - half) + "px) rotate(" + Math.max(-14, Math.min(14, vx * 1.4)) + "deg)";
+      if (now > nextSpin) spin(now);
+      // during a spin it turns once round with a little overshoot, hops and swells, then settles
+      var k = (now - spinAt) / SPIN, turn = 0, hop = 0, swell = 1;
+      if (k < 1) { var q = k - 1; turn = spinWay * 360 * (1 + 2.70158 * q * q * q + 1.70158 * q * q); hop = Math.sin(k * Math.PI) * em * 0.28; swell = 1 + Math.sin(k * Math.PI) * 0.14; }
+      bot.style.transform = "translate(" + (robot.x - half) + "px," + (robot.y + Math.sin(t * 2.2) * em * 0.06 - hop - half) + "px) rotate(" + (Math.max(-14, Math.min(14, vx * 1.4)) + turn) + "deg) scale(" + swell + ")";
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
