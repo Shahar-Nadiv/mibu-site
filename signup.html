@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מיבו · הרשמה</title>
 <meta name="description" content="נרשמים למיבו בדקה: שם, עסק ומספר עוסק, ושולחים בוואטסאפ.">
-<meta name="theme-color" content="#BFD9F4">
+<meta name="theme-color" content="#C5EBD6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
 <style>
   /* Layout: the landing page's sky gradient fills the screen; the form sits on one white card in the middle. */
-  :root { --ink:#12251F; --muted:#55655F; --soft:#EAF2FB; --line:#DCE8F2; --sky:#BFD9F4; --deep:#A3C6F1; --mint:#A8EDCB; --lime:#E2F27C; --err:#A33B2A;
+  :root { --ink:#12251F; --muted:#55655F; --soft:#EAF6EF; --line:#D8EADF; --sky:#C5EBD6; --deep:#97D9B6; --mint:#A8EDCB; --lime:#E2F27C; --green:#0C7F5B; --err:#A33B2A;
           --ease:cubic-bezier(.2,.8,.2,1);
           --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   * { box-sizing:border-box; }
@@ -53,13 +53,13 @@
   .seg button[aria-pressed=true] { color:#fff; font-weight:500; }
 
   .review { margin:0; padding:6px 18px; border-radius:20px; background:var(--soft); }
-  .review div { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #D9E5F3; }
+  .review div { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #D5E9DD; }
   .review div:last-child { border:0; }
   .review dt { color:var(--muted); } .review dd { margin:0; font-weight:500; text-align:left; overflow-wrap:anywhere; }
 
   .actions { margin-top:auto; padding-top:20px; display:flex; gap:10px; }
   .cta { flex:1; display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 24px; border:0; border-radius:999px;
-         background:var(--ink); color:#FDFCFA; font:inherit; font-weight:600; font-size:17px; text-decoration:none; cursor:pointer; box-shadow:0 6px 18px rgba(18,37,31,.18);
+         background:var(--green); color:#FDFCFA; font:inherit; font-weight:600; font-size:17px; text-decoration:none; cursor:pointer; box-shadow:0 6px 18px rgba(18,37,31,.18);
          transition:transform .25s var(--ease), box-shadow .25s; }
   .cta:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(18,37,31,.22); }
   .cta:active { transform:scale(.98); }
@@ -71,7 +71,7 @@
   h1 .mibu { width:.95em; height:.95em; vertical-align:-.16em; margin-inline-end:.18em; animation:bob 5s ease-in-out infinite; }
   .eye { transform-box:fill-box; transform-origin:center; animation:blink 5.5s infinite; }
   .scene { position:relative; overflow:hidden; height:200px; border-radius:26px; display:grid; place-items:center;
-           background:radial-gradient(70% 70% at 0% 0%, var(--lime) 0%, rgba(226,242,124,0) 68%), radial-gradient(80% 80% at 100% 100%, var(--deep) 0%, rgba(163,198,241,0) 72%), linear-gradient(200deg, #C9E2F5, #B2D0F3); }
+           background:radial-gradient(70% 70% at 0% 0%, var(--lime) 0%, rgba(226,242,124,0) 68%), radial-gradient(80% 80% at 100% 100%, var(--deep) 0%, rgba(151,217,182,0) 72%), linear-gradient(200deg, #CDEEDD, #A9E0C3); }
   .scene::before { content:""; position:absolute; inset:0; background-image:var(--grain); opacity:.5; mix-blend-mode:overlay; }
   .scene .mibu { position:relative; width:104px; height:104px; animation:pop .7s var(--ease) both, bob 5s ease-in-out .7s infinite; filter:drop-shadow(0 12px 18px rgba(18,37,31,.22)); }
   .badge { position:absolute; top:calc(50% - 62px); inset-inline-start:calc(50% + 26px); width:34px; height:34px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 6px 14px rgba(18,37,31,.18); animation:pop .5s var(--ease) .5s both; }
@@ -88,7 +88,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g-mibu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2F27C"/><stop offset=".5" stop-color="#A8EDCB"/><stop offset="1" stop-color="#7FAEEA"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g-mibu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2F27C"/><stop offset=".5" stop-color="#A8EDCB"/><stop offset="1" stop-color="#45C48F"/></linearGradient></defs></svg>
 <header>
   <a class="brand" href="./">מיבו</a>
   <span class="count" id="count" aria-live="polite">שלב 1 מתוך 3</span>
