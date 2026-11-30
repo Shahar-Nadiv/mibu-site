@@ -9,6 +9,8 @@
 <script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://my.spline.design">
+<link rel="preconnect" href="https://cdn.spline.design" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
 <style>
   /* Layout: a full-screen sky gradient with a lime corner opens the page; below it, white, with big rounded cards split into words and a picture. */
@@ -57,13 +59,16 @@
   h1 { font-size:clamp(42px, 6.3vw, 86px); max-width:13em; }
   /* the 3D robot floats over the headline (following the mouse on a computer); the text under it stays still */
   .stage-h { position:relative; }
-  .hbot { position:absolute; left:0; top:0; z-index:2; width:4em; height:4em; font-size:clamp(42px, 6.3vw, 86px); pointer-events:none; opacity:0; transition:opacity 1s; }
-  .hbot.on { opacity:1; }
+  .hbot { position:absolute; left:0; top:0; z-index:2; width:4em; height:4em; font-size:clamp(42px, 6.3vw, 86px); pointer-events:none; transition:opacity 1s; }
+  /* a drawn stand-in, the same size and place as the 3D robot, shown until the scene has had time to draw */
+  .hbot .still { position:absolute; left:34.5%; top:34.5%; width:31%; height:31%; z-index:1; transition:opacity .9s; }
+  .hbot.ready .still { opacity:0; }
   /* the scene is seen through a soft round window around the robot, so only the robot shows, not the rest of its canvas */
   /* The scene is always drawn 420px square and then scaled to the slot. Its badge has a fixed size, so in a small
-     frame it would reach the middle; at 420px it stays in the corner, outside the round window. */
-  .hbot iframe { position:absolute; left:0; top:0; width:420px; height:420px; transform-origin:0 0; transform:scale(.4); border:0; background:transparent; pointer-events:none;
-                 -webkit-mask-image:radial-gradient(circle 140px at 50% 50%, #000 82%, transparent 100%); mask-image:radial-gradient(circle 140px at 50% 50%, #000 82%, transparent 100%); }
+     frame it would reach the middle; at 420px it stays in the corner, outside the round window.
+     The robot sits right of and below the scene's centre (at 61% 57%), so the frame is shifted to put it in the middle of the slot. */
+  .hbot iframe { position:absolute; left:-11%; top:-6.7%; width:420px; height:420px; transform-origin:0 0; transform:scale(.4); border:0; background:transparent; pointer-events:none;
+                 -webkit-mask-image:radial-gradient(circle 140px at 61% 57%, #000 82%, transparent 100%); mask-image:radial-gradient(circle 140px at 61% 57%, #000 82%, transparent 100%); }
   @media (prefers-reduced-motion:reduce) { .hbot { display:none; } }
   .hero .sub { font-size:clamp(17px, 1.55vw, 21px); max-width:31em; line-height:1.5; }
   .hero .note { font-size:14px; color:var(--muted); }
@@ -258,7 +263,7 @@
     <div class="wrap">
       <div class="stage-h">
         <h1 id="headline">מיבו העוזר האישי של העסק שלכם בוואטסאפ</h1>
-        <div class="hbot" aria-hidden="true"><iframe src="https://my.spline.design/r4xbot-2Fx57a9aL5nYkUQTsfieXK10/" title="רובוט תלת-ממדי" tabindex="-1"></iframe></div>
+        <div class="hbot" aria-hidden="true"><svg class="still" viewBox="0 0 100 100"><defs><radialGradient id="st-ring" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#E9EEF4"/><stop offset="1" stop-color="#C9D3DE"/></radialGradient><radialGradient id="st-orb" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#9FE9FF"/><stop offset=".45" stop-color="#6C8CF5"/><stop offset="1" stop-color="#7A4BE6"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#st-ring)"/><circle cx="50" cy="50" r="40" fill="url(#st-orb)"/><ellipse cx="41" cy="48" rx="4.6" ry="6.4" fill="none" stroke="#DDE6FF" stroke-width="2"/><ellipse cx="59" cy="48" rx="4.6" ry="6.4" fill="none" stroke="#DDE6FF" stroke-width="2"/><ellipse cx="38" cy="30" rx="14" ry="6" fill="#fff" opacity=".35"/></svg><iframe src="https://my.spline.design/r4xbot-2Fx57a9aL5nYkUQTsfieXK10/" title="רובוט תלת-ממדי" tabindex="-1"></iframe></div>
       </div>
       <p class="sub">אישורי תשלום, פגישות, לקוחות ותזכורות. מיבו עושה את כל מה שמסביב לעבודה, ושום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
       <a class="pill" href="signup.html">נרשמים בדקה</a>
@@ -503,7 +508,6 @@
       if (started) return;
       started = true;
       robot.x = stage.offsetWidth / 2; robot.y = stage.offsetHeight / 2;
-      bot.classList.add("on");
       requestAnimationFrame(frame);
     }
     function frame(now) {
@@ -522,8 +526,10 @@
       requestAnimationFrame(frame);
     }
     // the 3D scene draws a few seconds after its page loads; show and move it only then
-    bot.querySelector("iframe").addEventListener("load", function () { setTimeout(start, 3000); });
-    setTimeout(start, 12000);
+    start();
+    function ready() { bot.classList.add("ready"); }
+    bot.querySelector("iframe").addEventListener("load", function () { setTimeout(ready, 2000); });
+    setTimeout(ready, 9000);  // if the load event never comes
   })();
 
   // use-case buttons: show the one picked
