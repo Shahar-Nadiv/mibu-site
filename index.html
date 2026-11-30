@@ -9,8 +9,6 @@
 <script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://my.spline.design">
-<link rel="preconnect" href="https://cdn.spline.design" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
 <style>
   /* Layout: a full-screen sky gradient with a lime corner opens the page; below it, white, with big rounded cards split into words and a picture. */
@@ -57,18 +55,32 @@
   .hero::after { content:""; position:absolute; inset:auto 0 0; height:36%; background:linear-gradient(to bottom, rgba(255,255,255,0), var(--bg)); pointer-events:none; }
   .hero .wrap { position:relative; z-index:1; display:grid; justify-items:center; align-content:center; gap:24px; padding-block:40px; }
   h1 { font-size:clamp(42px, 6.3vw, 86px); max-width:13em; }
-  /* the 3D robot floats over the headline (following the mouse on a computer); the text under it stays still */
+  /* ---- The robot ----
+     Drawn in this page (an SVG, no outside files). It floats over the headline, following the mouse on a computer;
+     the text under it stays still. To change it, edit the values in the next rule. */
+  .hbot { --size:1.3em;                                        /* how big the robot is, relative to the headline's letters */
+          --shell:#ECEEF1; --shell-dark:#C2C7CE;                /* the helmet and the ears */
+          --eye:#DAD7FF;                                        /* the outline of the eyes */
+          --a1:#6456E2; --a2:#8C7EF6; --a3:#7DE9EC;             /* face colour 1: centre, middle, glowing rim (violet with a cyan rim) */
+          --b1:#17BFD6; --b2:#56E3E0; --b3:#C9FFF3;             /* face colour 2 (cyan) */
+          --c1:#B4E51E; --c2:#D8F568; --c3:#F6FFC4;             /* face colour 3 (lime) */
+          --cycle:18s;                                          /* how long one round through the three colours takes */
+          --blink:5s; }                                         /* how often it blinks */
   .stage-h { position:relative; }
-  .hbot { position:absolute; left:0; top:0; z-index:2; width:4em; height:4em; font-size:clamp(42px, 6.3vw, 86px); pointer-events:none; transition:opacity 1s; }
-  /* a drawn stand-in, the same size and place as the 3D robot, shown until the scene has had time to draw */
-  .hbot .still { position:absolute; left:34.5%; top:34.5%; width:31%; height:31%; z-index:1; transition:opacity .9s; }
-  .hbot.ready .still { opacity:0; }
-  /* the scene is seen through a soft round window around the robot, so only the robot shows, not the rest of its canvas */
-  /* The scene is always drawn 420px square and then scaled to the slot. Its badge has a fixed size, so in a small
-     frame it would reach the middle; at 420px it stays in the corner, outside the round window.
-     The robot sits right of and below the scene's centre (at 61% 57%), so the frame is shifted to put it in the middle of the slot. */
-  .hbot iframe { position:absolute; left:-11%; top:-6.7%; width:420px; height:420px; transform-origin:0 0; transform:scale(.4); border:0; background:transparent; pointer-events:none;
-                 -webkit-mask-image:radial-gradient(circle 140px at 61% 57%, #000 82%, transparent 100%); mask-image:radial-gradient(circle 140px at 61% 57%, #000 82%, transparent 100%); }
+  .hbot { position:absolute; left:0; top:0; z-index:2; width:var(--size); height:var(--size); font-size:clamp(42px, 6.3vw, 86px); pointer-events:none; }
+  .robot { display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 .12em .16em rgba(18,37,31,.22)); }
+  /* --lx and --ly run from -1 to 1 and say where the robot is heading; the face, eyes and ears shift by different
+     amounts, which reads as the head turning that way */
+  .rb-face { transform:translate(calc(var(--lx, 0) * 4px), calc(var(--ly, 0) * 3px)); }
+  .rb-eyes { transform:translate(calc(var(--lx, 0) * 7px), calc(var(--ly, 0) * 5px)); }
+  .rb-ears { transform:translate(calc(var(--lx, 0) * -3px), 0); }
+  .rb-eye { transform-box:fill-box; transform-origin:center; animation:rb-blink var(--blink) infinite; }
+  /* the colours go 1, 2, 3, 2, 1: colour 3 only ever fades in over colour 2, so two far-apart colours never mix into grey */
+  .rb-b { opacity:0; animation:rb-tint-b var(--cycle) ease-in-out infinite; }
+  .rb-c { opacity:0; animation:rb-tint-c var(--cycle) ease-in-out infinite; }
+  @keyframes rb-blink { 0%, 92%, 100% { transform:scaleY(1); } 96% { transform:scaleY(.08); } }
+  @keyframes rb-tint-b { 0%, 34%, 100% { opacity:0; } 46%, 76% { opacity:1; } 90% { opacity:0; } }
+  @keyframes rb-tint-c { 0%, 52%, 100% { opacity:0; } 60%, 66% { opacity:1; } 74% { opacity:0; } }
   @media (prefers-reduced-motion:reduce) { .hbot { display:none; } }
   .hero .sub { font-size:clamp(17px, 1.55vw, 21px); max-width:31em; line-height:1.5; }
   .hero .note { font-size:14px; color:var(--muted); }
@@ -263,7 +275,7 @@
     <div class="wrap">
       <div class="stage-h">
         <h1 id="headline">מיבו העוזר האישי של העסק שלכם בוואטסאפ</h1>
-        <div class="hbot" aria-hidden="true"><svg class="still" viewBox="0 0 100 100"><defs><radialGradient id="st-ring" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#E9EEF4"/><stop offset="1" stop-color="#C9D3DE"/></radialGradient><radialGradient id="st-orb" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#9FE9FF"/><stop offset=".45" stop-color="#6C8CF5"/><stop offset="1" stop-color="#7A4BE6"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#st-ring)"/><circle cx="50" cy="50" r="40" fill="url(#st-orb)"/><ellipse cx="41" cy="48" rx="4.6" ry="6.4" fill="none" stroke="#DDE6FF" stroke-width="2"/><ellipse cx="59" cy="48" rx="4.6" ry="6.4" fill="none" stroke="#DDE6FF" stroke-width="2"/><ellipse cx="38" cy="30" rx="14" ry="6" fill="#fff" opacity=".35"/></svg><iframe src="https://my.spline.design/r4xbot-2Fx57a9aL5nYkUQTsfieXK10/" title="רובוט תלת-ממדי" tabindex="-1"></iframe></div>
+        <div class="hbot" aria-hidden="true"><svg class="robot" viewBox="0 0 120 120"><defs><radialGradient id="rb-shell" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" style="stop-color:var(--shell)"/><stop offset="1" style="stop-color:var(--shell-dark)"/></radialGradient><radialGradient id="rb-ga" cx=".5" cy=".52" r=".5"><stop offset="0" style="stop-color:var(--a1)"/><stop offset=".6" style="stop-color:var(--a2)"/><stop offset=".9" style="stop-color:var(--a3)"/><stop offset="1" stop-color="#F3FFFE"/></radialGradient><radialGradient id="rb-gb" cx=".5" cy=".52" r=".5"><stop offset="0" style="stop-color:var(--b1)"/><stop offset=".6" style="stop-color:var(--b2)"/><stop offset=".9" style="stop-color:var(--b3)"/><stop offset="1" stop-color="#F3FFFE"/></radialGradient><radialGradient id="rb-gc" cx=".5" cy=".52" r=".5"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".6" style="stop-color:var(--c2)"/><stop offset=".9" style="stop-color:var(--c3)"/><stop offset="1" stop-color="#F3FFFE"/></radialGradient></defs><g class="rb-ears" style="fill:var(--shell-dark)"><rect x="0" y="46" width="8" height="28" rx="4"/><rect x="112" y="46" width="8" height="28" rx="4"/></g><circle cx="60" cy="61" r="56" fill="url(#rb-shell)"/><g fill="#AEB5BE" opacity=".55"><circle cx="19" cy="88" r=".9"/><circle cx="33" cy="104" r=".8"/><circle cx="58" cy="113" r=".9"/><circle cx="84" cy="107" r=".8"/><circle cx="101" cy="91" r=".9"/><circle cx="108" cy="72" r=".7"/><circle cx="12" cy="70" r=".7"/></g><g class="rb-face"><circle cx="60" cy="60" r="47" fill="url(#rb-ga)"/><circle class="rb-b" cx="60" cy="60" r="47" fill="url(#rb-gb)"/><circle class="rb-c" cx="60" cy="60" r="47" fill="url(#rb-gc)"/><circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-width="2.4"/><g class="rb-eyes" fill="none" style="stroke:var(--eye)" stroke-width="2"><rect class="rb-eye" x="42" y="41" width="13" height="18" rx="6.5"/><rect class="rb-eye" x="65" y="41" width="13" height="18" rx="6.5"/></g></g></svg></div>
       </div>
       <p class="sub">אישורי תשלום, פגישות, לקוחות ותזכורות. מיבו עושה את כל מה שמסביב לעבודה, ושום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
       <a class="pill" href="signup.html">נרשמים בדקה</a>
@@ -496,23 +508,15 @@
   (function () {
     var h1 = document.getElementById("headline"), bot = document.querySelector(".hbot"), stage = h1.parentNode;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var robot = { x: 0, y: 0 }, mouse = null, lastMove = -1e9, started = false, t0 = performance.now();
-    var scene = bot.querySelector("iframe"), size = 0;
+    var robot = { x: stage.offsetWidth / 2, y: stage.offsetHeight / 2 }, look = { x: 0, y: 0 }, mouse = null, lastMove = -1e9, t0 = performance.now();
     if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", function (e) {
       var s = stage.getBoundingClientRect();
       mouse = { x: e.clientX - s.left, y: e.clientY - s.top };
       lastMove = performance.now();
     }, { passive: true });
 
-    function start() {
-      if (started) return;
-      started = true;
-      robot.x = stage.offsetWidth / 2; robot.y = stage.offsetHeight / 2;
-      requestAnimationFrame(frame);
-    }
     function frame(now) {
-      var w = stage.offsetWidth, h = stage.offsetHeight, em = parseFloat(getComputedStyle(h1).fontSize), t = (now - t0) / 1000;
-      if (em !== size) { size = em; scene.style.transform = "scale(" + em / 105 + ")"; }  // 4em wide slot / 420px scene
+      var w = stage.offsetWidth, h = stage.offsetHeight, em = parseFloat(getComputedStyle(h1).fontSize), half = bot.offsetWidth / 2, t = (now - t0) / 1000;
       var tx, ty;
       if (mouse && now - lastMove < 2500 && mouse.y > -2 * em && mouse.y < h + 2 * em) {
         tx = mouse.x; ty = mouse.y;  // follow the mouse while it moves near the headline
@@ -520,16 +524,17 @@
         tx = w / 2 + w * 0.42 * Math.sin(t * 0.31); ty = h / 2 + h * 0.38 * Math.sin(t * 0.53 + 1);  // a slow figure-eight over the words
       }
       tx = Math.max(0, Math.min(w, tx)); ty = Math.max(0, Math.min(h, ty));
-      var nx = robot.x + (tx - robot.x) * 0.05, tilt = Math.max(-14, Math.min(14, (nx - robot.x) * 1.4));
-      robot.x = nx; robot.y += (ty - robot.y) * 0.05;
-      bot.style.transform = "translate(" + (robot.x - 2 * em) + "px," + (robot.y + Math.sin(t * 2.2) * em * 0.06 - 2 * em) + "px) rotate(" + tilt + "deg)";
+      var vx = (tx - robot.x) * 0.05, vy = (ty - robot.y) * 0.05;
+      robot.x += vx; robot.y += vy;
+      // it looks where it is going: the speed, as a share of the headline's letter size, eased so the head turns smoothly
+      look.x += (Math.max(-1, Math.min(1, vx / (em * 0.03))) - look.x) * 0.08;
+      look.y += (Math.max(-1, Math.min(1, vy / (em * 0.03))) - look.y) * 0.08;
+      bot.style.setProperty("--lx", look.x.toFixed(3));
+      bot.style.setProperty("--ly", look.y.toFixed(3));
+      bot.style.transform = "translate(" + (robot.x - half) + "px," + (robot.y + Math.sin(t * 2.2) * em * 0.06 - half) + "px) rotate(" + Math.max(-14, Math.min(14, vx * 1.4)) + "deg)";
       requestAnimationFrame(frame);
     }
-    // the 3D scene draws a few seconds after its page loads; show and move it only then
-    start();
-    function ready() { bot.classList.add("ready"); }
-    bot.querySelector("iframe").addEventListener("load", function () { setTimeout(ready, 2000); });
-    setTimeout(ready, 9000);  // if the load event never comes
+    requestAnimationFrame(frame);
   })();
 
   // use-case buttons: show the one picked
