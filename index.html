@@ -9,12 +9,11 @@
 <script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* Layout: a full-screen sky gradient with a lime corner opens the page; below it, white, with big rounded cards split into words and a picture. */
-  :root { --ink:#12251F; --muted:#55655F; --bg:#FFFFFF; --soft:#EAF6EF; --line:#D8EADF; --sky:#C5EBD6; --deep:#97D9B6; --mint:#A8EDCB; --lime:#E2F27C; --green:#0C7F5B;
-          --out:#D9FDD3; --ok:#0E7A55; --r:40px;
-          --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  :root { --ink:#123B36; --muted:#55655F; --bg:#FFFFFF; --soft:#EAF6EF; --line:#D8EADF; --mint:#A8EDCB; --lime:#E2F27C; --green:#0C7F5B;
+          --out:#D9FDD3; --ok:#0E7A55; --r:20px; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; scroll-padding-top:90px; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:Heebo,system-ui,"Segoe UI",Arial,sans-serif; font-size:17px; line-height:1.6; overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
@@ -24,14 +23,13 @@
   h2 { font-size:clamp(30px, 3.5vw, 46px); }
   :focus-visible { outline:2px solid var(--ink); outline-offset:3px; border-radius:6px; }
   .wrap { max-width:1180px; margin:0 auto; padding-inline:max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
-  .pill { display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#FDFCFA; text-decoration:none; font-weight:600; font-size:16px; padding:14px 26px; border-radius:999px; box-shadow:0 6px 18px rgba(18,37,31,.18); transition:transform .15s, box-shadow .15s; }
+  .pill { display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#FDFCFA; text-decoration:none; font-weight:600; font-size:16px; padding:14px 26px; border-radius:12px; transition:transform .15s, box-shadow .15s; }
   .pill:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(18,37,31,.22); }
-  .pill.small { font-size:15px; padding:9px 18px; box-shadow:none; }
+  .pill.small { font-size:15px; padding:9px 18px; }
   .eyebrow { font-size:12px; font-weight:600; letter-spacing:.1em; color:var(--muted); }
   .soon { font-size:11px; font-weight:600; font-style:normal; background:var(--lime); color:var(--ink); border-radius:999px; padding:2px 9px; white-space:nowrap; }
   .lg { width:22px; height:22px; flex:none; }
-  .grainy { position:relative; }
-  .grainy::before { content:""; position:absolute; inset:0; background-image:var(--grain); opacity:.5; mix-blend-mode:overlay; pointer-events:none; border-radius:inherit; z-index:0; }
+  .rel { position:relative; }
 
   /* Mibu, the character */
   .tov { width:1em; height:1em; flex:none; overflow:visible; }
@@ -39,22 +37,20 @@
   @keyframes blink { 0%, 93%, 100% { transform:scaleY(1); } 96.5% { transform:scaleY(.1); } }
   @keyframes bob { 0%, 100% { transform:translateY(0) rotate(var(--tilt, -8deg)); } 50% { transform:translateY(-7px) rotate(calc(var(--tilt, -8deg) + 5deg)); } }
 
-  /* top bar: clear over the gradient, frosted once the page scrolls */
-  header { position:sticky; top:0; z-index:20; transition:background .25s; }
-  header.on { background:rgba(234,246,239,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  /* top bar: a plain white bar that stays at the top */
+  header { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line); }
   header .wrap { display:flex; align-items:center; gap:30px; height:68px; }
-  .brand { font-family:"Frank Ruhl Libre",Georgia,serif; font-size:28px; font-weight:500; text-decoration:none; letter-spacing:-.01em; }
+  .brand { font-size:26px; font-weight:800; text-decoration:none; letter-spacing:-.02em; display:inline-flex; align-items:center; gap:8px; }
+  .brand .tov { width:30px; height:30px; }
   header nav { display:flex; gap:26px; font-size:15px; font-weight:500; }
   header nav a { text-decoration:none; }
   header nav a:hover { text-decoration:underline; text-underline-offset:4px; }
   header .pill { margin-inline-start:auto; }
 
   /* hero */
-  .hero { overflow:hidden; margin-top:-68px; min-height:100vh; min-height:100svh; padding-top:68px; display:grid; grid-template-rows:1fr auto; text-align:center;
-          background:radial-gradient(55% 62% at 0% 0%, var(--lime) 0%, rgba(226,242,124,0) 72%), radial-gradient(55% 55% at 100% 45%, var(--mint) 0%, rgba(168,237,203,0) 72%), var(--sky); }
-  .hero::after { content:""; position:absolute; inset:auto 0 0; height:36%; background:linear-gradient(to bottom, rgba(255,255,255,0), var(--bg)); pointer-events:none; }
+  .hero { overflow:hidden; min-height:min(76vh, 700px); display:grid; grid-template-rows:1fr auto; text-align:center; background:var(--soft); }
   .hero .wrap { position:relative; z-index:1; display:grid; justify-items:center; align-content:center; gap:24px; padding-block:40px; }
-  h1 { font-size:clamp(42px, 6.3vw, 86px); max-width:13em; }
+  h1 { font-size:clamp(38px, 5.2vw, 70px); font-weight:700; letter-spacing:-.025em; max-width:13em; }
   /* ---- The robot ----
      Drawn in this page (an SVG, no outside files). It floats over the headline, following the mouse on a computer;
      the text under it stays still. To change it, edit the values in the next rule. */
@@ -84,13 +80,13 @@
   .hero .more { position:relative; z-index:1; padding:0 0 34px; font-size:16px; font-weight:600; text-decoration:none; }
 
   /* the feature cards: two side by side, one full width, then a slim banner. Each card is a picture on top and words below */
-  .stack { padding-block:60px 30px; }
-  .stack > h2 { font-size:clamp(34px, 4.6vw, 62px); max-width:11em; margin-bottom:46px; }
+  /* a full-width emerald band; the shadow carries the colour out to the edges of the screen */
+  .stack { padding-block:84px; background:var(--green); box-shadow:0 0 0 100vmax var(--green); clip-path:inset(0 -100vmax); }
+  .stack > h2 { font-size:clamp(32px, 4vw, 52px); max-width:11em; margin-bottom:42px; color:#fff; }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-  .card { display:flex; flex-direction:column; min-width:0; background:var(--bg); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 12px 32px rgba(18,37,31,.06); overflow:hidden; }
+  .card { display:flex; flex-direction:column; min-width:0; background:var(--bg); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; }
   .card.full, .banner { grid-column:1 / -1; }
-  .card .pic { height:480px; display:grid; place-items:center; min-width:0; overflow:hidden; border-radius:0;
-               background:radial-gradient(70% 65% at var(--lx, 0%) var(--ly, 0%), var(--lime) 0%, rgba(226,242,124,0) 68%), radial-gradient(80% 70% at var(--mx, 100%) var(--my, 100%), var(--deep) 0%, rgba(151,217,182,0) 72%), linear-gradient(200deg, #CDEEDD, #A9E0C3); }
+  .card .pic { height:480px; display:grid; place-items:center; min-width:0; overflow:hidden; border-radius:0; background:var(--soft); }
   .card.full .pic { height:340px; }
   .card .pic > * { position:relative; z-index:1; }
   /* the two phone cards can be tried: their own arrow over the picture, and a lime dot over what can be tapped */
@@ -203,7 +199,7 @@
   .three p { color:var(--muted); font-size:16px; }
 
   /* steps */
-  .how { padding-block:130px 30px; text-align:center; }
+  .how { padding-block:96px; text-align:center; }
   .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:34px; margin-top:50px; text-align:start; }
   .steps > * { border-top:1px solid var(--ink); padding-top:22px; display:grid; gap:10px; align-content:start; }
   .steps h3 { font-size:22px; line-height:1.25; letter-spacing:-.02em; }
@@ -224,10 +220,11 @@
   .faq details p { color:var(--muted); padding:0 0 24px; max-width:38em; }
 
   /* closing */
-  .end { margin-top:70px; padding:120px 0 130px; text-align:center; overflow:hidden; background:linear-gradient(to bottom, var(--bg), var(--sky) 38%, var(--sky) 55%, var(--lime) 100%); }
+  .end { margin-top:70px; padding:96px 0 104px; text-align:center; background:var(--ink); color:#fff; }
+  .end .pill { background:#fff; color:var(--ink); }
   .end .wrap { position:relative; z-index:1; display:grid; justify-items:center; gap:22px; }
   .end h2 { font-size:clamp(32px, 4.2vw, 56px); }
-  footer { position:relative; z-index:2; font-size:13.5px; color:var(--ink); background:var(--lime); }
+  footer { font-size:13.5px; color:var(--ink); background:#fff; }
   footer .wrap { border-top:1px solid rgba(18,37,31,.16); display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; padding-block:18px 26px; }
 
   .js [data-r] { opacity:0; transform:translateY(18px); }
@@ -270,7 +267,7 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top">מיבו</a>
+    <a class="brand" href="#top"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg>מיבו</a>
     <nav aria-label="ניווט בעמוד">
       <a href="#tools">חיבורים</a>
       <a href="#features">מה מיבו עושה</a>
@@ -282,24 +279,33 @@
 </header>
 
 <main id="top">
-  <section class="hero grainy">
+  <section class="hero rel">
     <div class="wrap">
       <div class="stage-h">
-        <h1 id="headline">מיבו העוזר האישי של העסק שלכם בוואטסאפ</h1>
+        <h1 id="headline">מנהלים את העסק מהוואטסאפ</h1>
         <div class="hbot" aria-hidden="true"><svg class="robot" viewBox="0 0 120 120"><defs><radialGradient id="rb-shell" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" style="stop-color:var(--shell)"/><stop offset="1" style="stop-color:var(--shell-dark)"/></radialGradient></defs><g class="rb-ears" style="fill:var(--shell-dark)"><rect x="0" y="46" width="8" height="28" rx="4"/><rect x="112" y="46" width="8" height="28" rx="4"/></g><g class="rb-ant"><g class="rb-sway"><path d="M60 7q-5-4 0-7q5-3 0-7q-5-3 0-6" fill="none" style="stroke:var(--shell-dark)" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="-18" r="5.5" style="fill:var(--antenna)"/><circle cx="58.2" cy="-19.9" r="1.6" fill="#fff" opacity=".7"/></g></g><circle cx="60" cy="61" r="56" fill="url(#rb-shell)"/><ellipse cx="60" cy="6.5" rx="7" ry="2.4" style="fill:var(--shell-dark)"/><g fill="#AEB5BE" opacity=".55"><circle cx="19" cy="88" r=".9"/><circle cx="33" cy="104" r=".8"/><circle cx="58" cy="113" r=".9"/><circle cx="84" cy="107" r=".8"/><circle cx="101" cy="91" r=".9"/><circle cx="108" cy="72" r=".7"/><circle cx="12" cy="70" r=".7"/></g><g class="rb-face"><circle cx="60" cy="60" r="47" fill="url(#g-mibu)"/><circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-width="2.4"/><g class="rb-eyes" style="fill:var(--eye)"><ellipse class="rb-eye" cx="47" cy="50" rx="6.3" ry="10"/><ellipse class="rb-eye" cx="73" cy="50" rx="6.3" ry="10"/></g></g></svg></div>
       </div>
-      <p class="sub">אישורי תשלום, פגישות, לקוחות ותזכורות. מיבו עושה את כל מה שמסביב לעבודה, ושום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
+      <p class="sub">מיבו הוא עוזר אישי לעצמאיים: מכין אישורי תשלום, קובע פגישות ומזכיר ללקוחות. שום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
       <a class="pill" href="signup.html">נרשמים בדקה</a>
       <p class="note">חינם בתקופת הבטא · עד 30 מסמכים בחודש · <a class="join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20">או נרשמים בצ'אט עם מיבו</a></p>
     </div>
-    <a class="more" href="#tools">איך זה נראה ↓</a>
+    <a class="more" href="#how">איך מתחילים ↓</a>
+  </section>
+
+  <section class="how wrap" id="how">
+    <h2 data-r>שלושה צעדים, ואתם בפנים</h2>
+    <div class="steps" data-r>
+      <div><span class="num">01</span><h3>נרשמים באתר</h3><p>ממלאים שם, שם העסק ומספר עוסק. אחר כך שולחים למיבו הודעה אחת בוואטסאפ, וזה מחבר את המספר שלכם לעסק.</p><span class="quote">היי מיבו, נרשמתי באתר 👋</span></div>
+      <div><span class="num">02</span><h3>מקליטים או כותבים</h3><p>שם הלקוח, הטלפון שלו, הסכום ועל מה. בהודעה קולית או בטקסט, בעברית רגילה.</p><span class="quote">דנה כהן 050-1234567 שילמה 450 ₪ על ייעוץ, בביט</span></div>
+      <div><span class="num">03</span><h3>מאשרים, והלקוח מקבל</h3><p>מיבו מציג לכם סיכום לבדיקה. אחרי שלחצתם "אשר ושלח", המסמך נשלח ללקוח בוואטסאפ.</p><span class="quote">✓ נשלח לדנה כהן</span></div>
+    </div>
   </section>
 
   <section class="stack wrap" id="tools">
-    <h2 data-r>פחות ניהול. יותר עבודה.</h2>
+    <h2 data-r>נסו בעצמכם: ככה זה נראה בוואטסאפ</h2>
     <div class="grid">
       <article class="card">
-        <div class="pic grainy" style="--lx:100%; --ly:100%; --mx:0%; --my:0%">
+        <div class="pic rel" style="--lx:100%; --ly:100%; --mx:0%; --my:0%">
           <div class="phone" aria-label="דוגמה לשיחה עם מיבו בוואטסאפ">
             <div class="bar" aria-hidden="true"><span>9:41</span><svg><use href="#i-status"/></svg></div>
             <div class="head"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><span>מיבו<small>מחובר</small></span></div>
@@ -314,14 +320,14 @@
         </div>
         <div class="txt">
           <span class="eyebrow">בוואטסאפ</span>
-          <h3>מדברים איתו כמו עם עוזר</h3>
+          <h3>כותבים או מקליטים, כמו לכל איש קשר</h3>
           <p>בלי אפליקציה ובלי מסכים. כותבים או מקליטים למיבו מי שילם, כמה ועל מה, והוא מכין את האישור ומחכה ללחיצה שלכם.</p>
           <a class="go" href="#how">איך זה עובד ←</a>
         </div>
       </article>
 
       <article class="card">
-        <div class="pic grainy" style="--lx:0%; --ly:100%; --mx:100%; --my:0%">
+        <div class="pic rel" style="--lx:0%; --ly:100%; --mx:100%; --my:0%">
           <div class="phone" aria-label="דוגמה לבקשה ממיבו">
             <div class="bar" aria-hidden="true"><span>9:41</span><svg><use href="#i-status"/></svg></div>
             <div class="idle"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><span>במה לעזור היום?</span></div>
@@ -339,7 +345,7 @@
       </article>
 
       <article class="card full">
-        <div class="pic grainy">
+        <div class="pic rel">
           <div class="tools" data-seq>
             <svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg>
             <div class="tool" style="--n:0"><svg class="lg"><use href="#i-wa"/></svg><div><b>WhatsApp</b><span>הקלטתם הודעה, ומיבו הכין אישור תשלום לדנה.</span></div></div>
@@ -349,8 +355,8 @@
           </div>
         </div>
         <div class="txt">
-          <span class="eyebrow">בלי תוכנה חדשה</span>
-          <h3>מתחבר לכלים שכבר יש לכם</h3>
+          <span class="eyebrow">חיבורים</span>
+          <h3>עובד עם וואטסאפ ועם היומן שלכם</h3>
           <p>מיבו עובד בתוך וואטסאפ ומתחבר ל-Google Calendar שלכם. אין אפליקציה להתקין ואין מערכת ללמוד, ואתם בוחרים למה לחבר אותו.</p>
           <a class="go" href="#faq">לאילו כלים מיבו מתחבר ←</a>
         </div>
@@ -367,8 +373,19 @@
     </div>
   </section>
 
+  <section class="charge wrap">
+    <svg class="shield" viewBox="0 0 24 24" aria-hidden="true" data-r><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FBF95"/><stop offset=".55" stop-color="#12251F"/></linearGradient></defs><path d="M12 2.500l8 3v6.200c0 4.700-3.200 8.400-8 9.800-4.800-1.400-8-5.100-8-9.800V5.500z" fill="url(#sh)"/><path d="M8.300 12.200l2.700 2.700 4.900-5.400" fill="none" stroke="#E2F27C" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 data-r>שום דבר לא נשלח בלי אישור שלכם</h2>
+    <p class="lead" data-r>מיבו עושה את העבודה. אתם מאשרים.</p>
+    <div class="three" data-r>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.500 12.300l2.400 2.400 4.600-5"/></svg><h3>שום דבר לא יוצא בלי אישור</h3><p>אישור תשלום, פגישה, ביטול או הודעה ללקוחות: מיבו מציג לכם סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.500A2.500 2.500 0 017.500 4h9A2.500 2.500 0 0119 6.500v6a2.500 2.500 0 01-2.500 2.500H11l-4 3.500V15a2.500 2.500 0 01-2-2.500z"/></svg><h3>רק ללקוחות שהסכימו</h3><p>תזכורות והצעות נשלחות רק למי שהסכים לקבל הודעות, וכל לקוח יכול להשיב "הסר" ולצאת מהרשימה.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l2.600-2.600a4 4 0 00-5.700-5.700l-.9.9"/><path d="M14 10a4 4 0 00-5.700 0l-2.600 2.600a4 4 0 005.700 5.700l.9-.9"/></svg><h3>אתם בוחרים למה לחבר אותו</h3><p>מחברים את Google Calendar רק אם רוצים, ואפשר לנתק בכל רגע. מיבו לא נוגע במה שלא חיברתם.</p></div>
+    </div>
+  </section>
+
   <section class="work-sec wrap" id="features">
-    <h2 data-r>מיבו בעבודה</h2>
+    <h2 data-r>מה אפשר לבקש ממיבו</h2>
     <div class="tabs" data-r>
       <button type="button" aria-pressed="true" aria-controls="t-pay">אישורי תשלום</button>
       <button type="button" aria-pressed="false" aria-controls="t-meet">פגישות ויומן</button>
@@ -433,28 +450,8 @@
     </div>
   </section>
 
-  <section class="charge wrap">
-    <svg class="shield" viewBox="0 0 24 24" aria-hidden="true" data-r><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FBF95"/><stop offset=".55" stop-color="#12251F"/></linearGradient></defs><path d="M12 2.500l8 3v6.200c0 4.700-3.200 8.400-8 9.800-4.800-1.400-8-5.100-8-9.800V5.500z" fill="url(#sh)"/><path d="M8.300 12.200l2.700 2.700 4.900-5.400" fill="none" stroke="#E2F27C" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h2 data-r>ההחלטות נשארות אצלכם</h2>
-    <p class="lead" data-r>מיבו עושה את העבודה. אתם מאשרים.</p>
-    <div class="three" data-r>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.500 12.300l2.400 2.400 4.600-5"/></svg><h3>שום דבר לא יוצא בלי אישור</h3><p>אישור תשלום, פגישה, ביטול או הודעה ללקוחות: מיבו מציג לכם סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.500A2.500 2.500 0 017.500 4h9A2.500 2.500 0 0119 6.500v6a2.500 2.500 0 01-2.500 2.500H11l-4 3.500V15a2.500 2.500 0 01-2-2.500z"/></svg><h3>רק ללקוחות שהסכימו</h3><p>תזכורות והצעות נשלחות רק למי שהסכים לקבל הודעות, וכל לקוח יכול להשיב "הסר" ולצאת מהרשימה.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l2.600-2.600a4 4 0 00-5.700-5.700l-.9.9"/><path d="M14 10a4 4 0 00-5.700 0l-2.600 2.600a4 4 0 005.700 5.700l.9-.9"/></svg><h3>אתם בוחרים למה לחבר אותו</h3><p>מחברים את Google Calendar רק אם רוצים, ואפשר לנתק בכל רגע. מיבו לא נוגע במה שלא חיברתם.</p></div>
-    </div>
-  </section>
-
-  <section class="how wrap" id="how">
-    <h2 data-r>שלושה צעדים, ואתם בפנים</h2>
-    <div class="steps" data-r>
-      <div><span class="num">01</span><h3>נרשמים באתר</h3><p>ממלאים שם, שם העסק ומספר עוסק. אחר כך שולחים למיבו הודעה אחת בוואטסאפ, וזה מחבר את המספר שלכם לעסק.</p><span class="quote">היי מיבו, נרשמתי באתר 👋</span></div>
-      <div><span class="num">02</span><h3>מקליטים או כותבים</h3><p>שם הלקוח, הטלפון שלו, הסכום ועל מה. בהודעה קולית או בטקסט, בעברית רגילה.</p><span class="quote">דנה כהן 050-1234567 שילמה 450 ₪ על ייעוץ, בביט</span></div>
-      <div><span class="num">03</span><h3>מאשרים, והלקוח מקבל</h3><p>מיבו מציג לכם סיכום לבדיקה. אחרי שלחצתם "אשר ושלח", המסמך נשלח ללקוח בוואטסאפ.</p><span class="quote">✓ נשלח לדנה כהן</span></div>
-    </div>
-  </section>
-
   <section class="faq wrap" id="faq">
-    <h2 data-r>שאלות שבעלי עסקים שואלים</h2>
+    <h2 data-r>שאלות נפוצות</h2>
     <p class="sub" data-r>לא מצאתם תשובה? <a class="join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20">כתבו למיבו בוואטסאפ</a>.</p>
     <div class="list" data-r>
       <details open><summary>צריך להתקין משהו?</summary><p>לא. מיבו עובד בתוך וואטסאפ, בלי אפליקציה ובלי סיסמה.</p></details>
@@ -467,7 +464,7 @@
     </div>
   </section>
 
-  <section class="end grainy">
+  <section class="end rel">
     <div class="wrap">
       <h2>רוצים לנסות? מיבו מחכה לכם.</h2>
       <p>ההרשמה לוקחת דקה, והכול קורה בוואטסאפ שכבר יש לכם.</p>
@@ -485,10 +482,6 @@
     a.href = "https://wa.me/" + BOT_NUMBER + "?text=" + encodeURIComponent("הרשמה ");
   });
 
-  var bar = document.querySelector("header");
-  function frost() { bar.classList.toggle("on", scrollY > 30); }
-  addEventListener("scroll", frost, { passive: true });
-  frost();
 
   // the request in the last phone types itself once it is fully on screen
   var typed = document.querySelector("[data-type]"), full = typed.textContent;
