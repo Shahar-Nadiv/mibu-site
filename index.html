@@ -62,7 +62,7 @@
   header .pill { margin-inline-start:auto; }
 
   /* hero */
-  .hero { overflow:hidden; min-height:min(76vh, 700px); display:grid; grid-template-rows:1fr auto; text-align:center; background:linear-gradient(#fff 0%, #FAFAFB 60%, var(--soft) 100%); }
+  .hero { overflow:hidden; min-height:min(76vh, 700px); margin-bottom:-44px; padding-bottom:44px; display:grid; grid-template-rows:1fr auto; text-align:center; background:linear-gradient(#fff 0%, #FAFAFB 60%, var(--soft) 100%); }
   .hero .wrap { position:relative; z-index:1; display:grid; justify-items:center; align-content:center; gap:24px; padding-block:64px 40px; }
   h1 { font-size:clamp(44px, 7.4vw, 92px); letter-spacing:-.045em; line-height:1; max-width:11em; }
   /* ---- The robot ----
@@ -104,7 +104,7 @@
 
   /* ---- the mock under the hero: your chat with Mibu inside a glowing ring, and your client's phone beside it.
      On a computer it stays in place while you scroll, and the scroll plays the conversation. ---- */
-  .hs-sec { background:linear-gradient(var(--soft), #fff 70%); overflow-x:clip; padding-top:56px; }
+  .hs-sec { background:linear-gradient(var(--soft), #fff 70%); overflow-x:clip; margin-top:-44px; padding-top:124px; }
   .hs { position:relative; z-index:1; display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:40px 0; max-width:1160px; margin:0 auto; padding:0 20px 110px; }
   .cap { font-size:11.5px; letter-spacing:.08em; color:#6E6E78; }
   .owner { margin:0; position:relative; flex:none; width:min(100%, 420px); display:flex; flex-direction:column; align-items:center; gap:14px; }
@@ -316,7 +316,7 @@
   /* ---- the voice agent: a dark band. Pick a kind of business and press the green button on the phone: it rings, and the call
      plays with sound and captions. One card beside it lists what Mibu knows about that business; the other shows how you
      change it from WhatsApp, and gets Mibu's summary once the call ends. ---- */
-  .voice { position:relative; margin-top:clamp(96px, 12vw, 170px); background:var(--night); color:#F5F5F7; border-radius:44px; padding-block:clamp(96px, 12vw, 150px); overflow:hidden; }
+  .voice { position:relative; background:var(--night); color:#F5F5F7; border-radius:44px; padding-block:clamp(96px, 12vw, 150px); overflow:hidden; }
   .vtabs { position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:2px; padding:3px; border-radius:26px; background:rgba(255,255,255,.08); margin:40px auto 0; width:fit-content; max-width:calc(100% - 40px); }
   .vtabs button { font:inherit; font-size:14px; font-weight:500; height:38px; padding:0 18px; border:0; border-radius:999px; background:transparent; color:#A1A1AA; cursor:pointer; transition:background .3s var(--ease), color .3s; }
   .vtabs button[aria-pressed="true"] { background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(11,11,15,.08), 0 4px 12px -4px rgba(11,11,15,.4); }
@@ -495,6 +495,64 @@
     <a class="more" href="#how">איך מתחילים ↓</a>
   </section>
 
+  <section class="voice night" id="voice">
+    <div class="mods-glow"></div>
+    <div class="mods-head wrap" data-r>
+      <span class="eyebrow">סוכן קולי · בקרוב</span>
+      <h2>עונה לטלפון בשבילכם.</h2>
+      <p>כשאתם באמצע עבודה, מיבו עונה לשיחות. הוא מכיר את השעות, המחירים והיומן של העסק שלכם, קובע ללקוחות ושולח לכם סיכום. בחרו עסק, והתקשרו אליו.</p>
+    </div>
+    <div class="vtabs" id="vtabs" role="group" aria-label="סוג העסק"><button type="button" aria-pressed="true" aria-controls="v-0">מספרה</button><button type="button" aria-pressed="false" aria-controls="v-1">מסעדה</button><button type="button" aria-pressed="false" aria-controls="v-2">סטודיו</button><button type="button" aria-pressed="false" aria-controls="v-3">בעל מקצוע</button></div>
+      <div class="vscene wrap" id="v-0">
+        <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: תורים</span><ul><li><span>שעות פתיחה</span><b>א׳–ה׳, 9:00–19:00</b></li><li><span>תספורת</span><b>₪80</b></li><li><span>תספורת וזקן</span><b>₪110</b></li><li><span>התור הפנוי הבא</span><b>היום, 16:30</b></li></ul></div>
+        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
+          <span class="notch"></span>
+          <div class="vp-top"><span class="avatar">יו</span><b>מספרת יוסי</b><span class="vp-status" data-idle="03-555-0142">03-555-0142</span></div>
+          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
+          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>מספרת יוסי, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>היי, יש תור לתספורת היום?</p><p class="a"><small>מיבו</small>כן, יש תורים פנויים בארבע וחצי ובשש בערב.</p><p class="c"><small>אתם</small>ארבע וחצי מעולה.</p><p class="a"><small>מיבו</small>בסדר גמור, קבעתי לך תור היום בארבע וחצי. תקבל הודעת אישור בוואטסאפ.</p></div>
+          <span class="vout" hidden>✓ התור נרשם ביומן</span>
+          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל מספרת יוסי"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
+        </div></div>
+        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">מחר אני סוגר ב-15:00</div><div class="i">עודכן. מי שיתקשר מחר ישמע שסוגרים ב-15:00.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוח התקשר וקבע תספורת להיום ב-16:30. הוספתי ליומן.</div></div></div></div>
+      </div>
+      <div class="vscene wrap" id="v-1" hidden>
+        <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: תפריט</span><ul><li><span>שעות פתיחה</span><b>כל יום עד 23:00</b></li><li><span>חומוס מלא</span><b>₪38</b></li><li><span>שקשוקה</span><b>₪46</b></li><li><span>משלוחים</span><b>עד 5 ק״מ</b></li></ul></div>
+        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
+          <span class="notch"></span>
+          <div class="vp-top"><span class="avatar">מה</span><b>מסעדת השוק</b><span class="vp-status" data-idle="03-555-0178">03-555-0178</span></div>
+          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
+          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>מסעדת השוק, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>היי, יש לכם מנות טבעוניות?</p><p class="a"><small>מיבו</small>כן, יש לנו חומוס מלא, סלט קצוץ ומג'דרה. תרצי לשמור שולחן להערב?</p><p class="c"><small>אתם</small>כן, לשניים בשמונה בערב.</p><p class="a"><small>מיבו</small>בסדר גמור, שמרתי לכם שולחן לשניים בשמונה בערב. תקבלו הודעת אישור בוואטסאפ.</p></div>
+          <span class="vout" hidden>✓ ההזמנה נרשמה ביומן</span>
+          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל מסעדת השוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
+        </div></div>
+        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">נגמרה השקשוקה להיום</div><div class="i">עודכן. לא אציע שקשוקה עד מחר.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוחה התקשרה ושמרה שולחן לשניים, היום ב-20:00.</div></div></div></div>
+      </div>
+      <div class="vscene wrap" id="v-2" hidden>
+        <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: שיעורים</span><ul><li><span>פילאטיס</span><b>א׳ וג׳, 18:00</b></li><li><span>יוגה</span><b>ב׳ וד׳, 19:30</b></li><li><span>שיעור ניסיון</span><b>₪50</b></li><li><span>מקומות ביום ג׳</span><b>נשארו 3</b></li></ul></div>
+        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
+          <span class="notch"></span>
+          <div class="vp-top"><span class="avatar">סנ</span><b>סטודיו נועה</b><span class="vp-status" data-idle="03-555-0116">03-555-0116</span></div>
+          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
+          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>סטודיו נועה, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>היי, מתי יש פילאטיס למתחילות?</p><p class="a"><small>מיבו</small>יש לנו בימי ראשון ושלישי בשעה שש בערב.</p><p class="c"><small>אתם</small>מעולה, תרשמי אותי ליום שלישי.</p><p class="a"><small>מיבו</small>בטח, נרשמת לשיעור ביום שלישי בשש יש מקום.</p></div>
+          <span class="vout" hidden>✓ ההרשמה נשמרה ביומן</span>
+          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל סטודיו נועה"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
+        </div></div>
+        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">תוסיף יוגה ביום שישי ב-9:00</div><div class="i">נוסף. אציע אותו למי שמתקשר.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוחה חדשה נרשמה לשיעור ניסיון בפילאטיס, יום שלישי ב-18:00.</div></div></div></div>
+      </div>
+      <div class="vscene wrap" id="v-3" hidden>
+        <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: מחירון</span><ul><li><span>תליית טלוויזיה</span><b>₪250</b></li><li><span>החלפת ברז</span><b>₪180</b></li><li><span>ביקור והצעת מחיר</span><b>חינם</b></li><li><span>אזור שירות</span><b>השרון</b></li></ul></div>
+        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
+          <span class="notch"></span>
+          <div class="vp-top"><span class="avatar">אה</span><b>אבי הנדימן</b><span class="vp-status" data-idle="03-555-0193">03-555-0193</span></div>
+          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
+          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>אבי הנדימן, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>שלום, כמה עולה לתלות טלוויזיה?</p><p class="a"><small>מיבו</small>תליית טלוויזיה עולה 250 שקלים כולל חומרים. מתי נוח שנגיע?</p><p class="c"><small>אתם</small>יום חמישי בבוקר.</p><p class="a"><small>מיבו</small>יום חמישי בתשע בבוקר זה מצוין. אושר, נתראה אז!</p></div>
+          <span class="vout" hidden>✓ העבודה נרשמה ביומן</span>
+          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל אבי הנדימן"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
+        </div></div>
+        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">תעלה את תליית הטלוויזיה ל-280</div><div class="i">עודכן. המחיר החדש: ₪280.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוח קבע תליית טלוויזיה ליום חמישי ב-9:00, ₪250.</div></div></div></div>
+      </div>
+  </section>
+
   <section class="hs-sec" aria-label="כך זה נראה">
     <div class="hs-pin" id="hsPin">
       <div class="hs" id="hs">
@@ -627,64 +685,6 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="voice night" id="voice">
-    <div class="mods-glow"></div>
-    <div class="mods-head wrap" data-r>
-      <span class="eyebrow">סוכן קולי · בקרוב</span>
-      <h2>עונה לטלפון בשבילכם.</h2>
-      <p>כשאתם באמצע עבודה, מיבו עונה לשיחות. הוא מכיר את השעות, המחירים והיומן של העסק שלכם, קובע ללקוחות ושולח לכם סיכום. בחרו עסק, והתקשרו אליו.</p>
-    </div>
-    <div class="vtabs" id="vtabs" role="group" aria-label="סוג העסק"><button type="button" aria-pressed="true" aria-controls="v-0">מספרה</button><button type="button" aria-pressed="false" aria-controls="v-1">מסעדה</button><button type="button" aria-pressed="false" aria-controls="v-2">סטודיו</button><button type="button" aria-pressed="false" aria-controls="v-3">בעל מקצוע</button></div>
-      <div class="vscene wrap" id="v-0">
-        <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: תורים</span><ul><li><span>שעות פתיחה</span><b>א׳–ה׳, 9:00–19:00</b></li><li><span>תספורת</span><b>₪80</b></li><li><span>תספורת וזקן</span><b>₪110</b></li><li><span>התור הפנוי הבא</span><b>היום, 16:30</b></li></ul></div>
-        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
-          <span class="notch"></span>
-          <div class="vp-top"><span class="avatar">יו</span><b>מספרת יוסי</b><span class="vp-status" data-idle="03-555-0142">03-555-0142</span></div>
-          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
-          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>מספרת יוסי, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>היי, יש תור לתספורת היום?</p><p class="a"><small>מיבו</small>כן, יש תורים פנויים בארבע וחצי ובשש בערב.</p><p class="c"><small>אתם</small>ארבע וחצי מעולה.</p><p class="a"><small>מיבו</small>בסדר גמור, קבעתי לך תור היום בארבע וחצי. תקבל הודעת אישור בוואטסאפ.</p></div>
-          <span class="vout" hidden>✓ התור נרשם ביומן</span>
-          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל מספרת יוסי"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
-        </div></div>
-        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">מחר אני סוגר ב-15:00</div><div class="i">עודכן. מי שיתקשר מחר ישמע שסוגרים ב-15:00.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוח התקשר וקבע תספורת להיום ב-16:30. הוספתי ליומן.</div></div></div></div>
-      </div>
-      <div class="vscene wrap" id="v-1" hidden>
-        <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: תפריט</span><ul><li><span>שעות פתיחה</span><b>כל יום עד 23:00</b></li><li><span>חומוס מלא</span><b>₪38</b></li><li><span>שקשוקה</span><b>₪46</b></li><li><span>משלוחים</span><b>עד 5 ק״מ</b></li></ul></div>
-        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
-          <span class="notch"></span>
-          <div class="vp-top"><span class="avatar">מה</span><b>מסעדת השוק</b><span class="vp-status" data-idle="03-555-0178">03-555-0178</span></div>
-          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
-          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>מסעדת השוק, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>היי, יש לכם מנות טבעוניות?</p><p class="a"><small>מיבו</small>כן, יש לנו חומוס מלא, סלט קצוץ ומג'דרה. תרצי לשמור שולחן להערב?</p><p class="c"><small>אתם</small>כן, לשניים בשמונה בערב.</p><p class="a"><small>מיבו</small>בסדר גמור, שמרתי לכם שולחן לשניים בשמונה בערב. תקבלו הודעת אישור בוואטסאפ.</p></div>
-          <span class="vout" hidden>✓ ההזמנה נרשמה ביומן</span>
-          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל מסעדת השוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
-        </div></div>
-        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">נגמרה השקשוקה להיום</div><div class="i">עודכן. לא אציע שקשוקה עד מחר.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוחה התקשרה ושמרה שולחן לשניים, היום ב-20:00.</div></div></div></div>
-      </div>
-      <div class="vscene wrap" id="v-2" hidden>
-        <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: שיעורים</span><ul><li><span>פילאטיס</span><b>א׳ וג׳, 18:00</b></li><li><span>יוגה</span><b>ב׳ וד׳, 19:30</b></li><li><span>שיעור ניסיון</span><b>₪50</b></li><li><span>מקומות ביום ג׳</span><b>נשארו 3</b></li></ul></div>
-        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
-          <span class="notch"></span>
-          <div class="vp-top"><span class="avatar">סנ</span><b>סטודיו נועה</b><span class="vp-status" data-idle="03-555-0116">03-555-0116</span></div>
-          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
-          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>סטודיו נועה, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>היי, מתי יש פילאטיס למתחילות?</p><p class="a"><small>מיבו</small>יש לנו בימי ראשון ושלישי בשעה שש בערב.</p><p class="c"><small>אתם</small>מעולה, תרשמי אותי ליום שלישי.</p><p class="a"><small>מיבו</small>בטח, נרשמת לשיעור ביום שלישי בשש יש מקום.</p></div>
-          <span class="vout" hidden>✓ ההרשמה נשמרה ביומן</span>
-          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל סטודיו נועה"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
-        </div></div>
-        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">תוסיף יוגה ביום שישי ב-9:00</div><div class="i">נוסף. אציע אותו למי שמתקשר.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוחה חדשה נרשמה לשיעור ניסיון בפילאטיס, יום שלישי ב-18:00.</div></div></div></div>
-      </div>
-      <div class="vscene wrap" id="v-3" hidden>
-        <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: מחירון</span><ul><li><span>תליית טלוויזיה</span><b>₪250</b></li><li><span>החלפת ברז</span><b>₪180</b></li><li><span>ביקור והצעת מחיר</span><b>חינם</b></li><li><span>אזור שירות</span><b>השרון</b></li></ul></div>
-        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
-          <span class="notch"></span>
-          <div class="vp-top"><span class="avatar">אה</span><b>אבי הנדימן</b><span class="vp-status" data-idle="03-555-0193">03-555-0193</span></div>
-          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
-          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>אבי הנדימן, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>שלום, כמה עולה לתלות טלוויזיה?</p><p class="a"><small>מיבו</small>תליית טלוויזיה עולה 250 שקלים כולל חומרים. מתי נוח שנגיע?</p><p class="c"><small>אתם</small>יום חמישי בבוקר.</p><p class="a"><small>מיבו</small>יום חמישי בתשע בבוקר זה מצוין. אושר, נתראה אז!</p></div>
-          <span class="vout" hidden>✓ העבודה נרשמה ביומן</span>
-          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל אבי הנדימן"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
-        </div></div>
-        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">תעלה את תליית הטלוויזיה ל-280</div><div class="i">עודכן. המחיר החדש: ₪280.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוח קבע תליית טלוויזיה ליום חמישי ב-9:00, ₪250.</div></div></div></div>
-      </div>
   </section>
 
   <section class="stack wrap" id="try">
