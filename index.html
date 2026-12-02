@@ -921,7 +921,8 @@
     }
     function call(k) {
       stop(k, "idle"); setState(k, "ringing"); ring();
-      new Audio("audio/v" + k + "-0.mp3?v=3").preload = "auto";
+      // load the whole call while it rings, so no line waits for its download
+      for (var n = 0; n < 5; n++) new Audio("audio/v" + k + "-" + n + ".mp3?v=3").preload = "auto";
       later(function () {
         setState(k, "live");
         var t0 = Date.now(), status = part(k, ".vp-status");
