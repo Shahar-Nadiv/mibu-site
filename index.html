@@ -65,31 +65,6 @@
   .hero { overflow:hidden; min-height:min(76vh, 700px); margin-bottom:-44px; padding-bottom:44px; display:grid; grid-template-rows:1fr auto; text-align:center; background:linear-gradient(#fff 0%, #FAFAFB 60%, var(--soft) 100%); }
   .hero .wrap { position:relative; z-index:1; display:grid; justify-items:center; align-content:center; gap:24px; padding-block:64px 40px; }
   h1 { font-size:clamp(44px, 7.4vw, 92px); letter-spacing:-.045em; line-height:1; max-width:11em; }
-  /* ---- The robot ----
-     Drawn in this page (an SVG, no outside files). It floats over the headline, following the mouse on a computer;
-     the text under it stays still. To change it, edit the values in the next rule. */
-  .hbot { --size:1.3em;                                        /* how big the robot is, relative to the headline's letters */
-          --shell:#ECEEF1; --shell-dark:#C2C7CE;                /* the helmet and the ears */
-          --eye:#fff;                                           /* the whites of the eyes; the pupils, smile and cheeks are in the drawing */
-          --antenna:#4326A0;                                    /* the ball on top of the antenna */
-          /* the face has the headline's dark purple gradient: the one with id rb-face-g, inside the robot's drawing */
-          --blink:5s;                                           /* how often it blinks */
-          --wobble:2.4s; }                                      /* how fast the antenna sways */
-  .stage-h { position:relative; }
-  .hbot { position:absolute; left:0; top:0; z-index:2; width:var(--size); height:var(--size); font-size:clamp(42px, 6.3vw, 86px); pointer-events:none; }
-  .robot { display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 .12em .16em rgba(18,37,31,.22)); }
-  /* --lx and --ly run from -1 to 1 and say where the robot is heading; the face, eyes and ears shift by different
-     amounts, which reads as the head turning that way */
-  .rb-face { transform:translate(calc(var(--lx, 0) * 4px), calc(var(--ly, 0) * 3px)); }
-  .rb-eyes { transform:translate(calc(var(--lx, 0) * 7px), calc(var(--ly, 0) * 5px)); }
-  .rb-pupil { transform:translate(calc(var(--lx, 0) * 2.4px), calc(var(--ly, 0) * 1.8px)); }
-  .rb-ears { transform:translate(calc(var(--lx, 0) * -3px), 0); }
-  .rb-ant { transform-origin:60px 7px; transform:rotate(calc(var(--lx, 0) * -24deg)); }
-  .rb-sway { transform-origin:60px 7px; animation:rb-sway var(--wobble) ease-in-out infinite; }
-  @keyframes rb-sway { 0%, 100% { transform:rotate(-8deg); } 50% { transform:rotate(8deg); } }
-  .rb-eye { transform-box:fill-box; transform-origin:center; animation:rb-blink var(--blink) infinite; }
-  @keyframes rb-blink { 0%, 92%, 100% { transform:scaleY(1); } 96% { transform:scaleY(.08); } }
-  @media (prefers-reduced-motion:reduce) { .hbot { display:none; } }
   .hero .sub { font-size:clamp(17px, 1.55vw, 20px); max-width:34em; line-height:1.5; color:var(--muted); }
   .cta { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
   .hero .note { font-size:13px; color:#6E6E78; }
@@ -474,10 +449,7 @@
 <main id="top">
   <section class="hero rel">
     <div class="wrap">
-      <div class="stage-h">
-        <h1 id="headline">מנהלים את העסק <span class="g">מהוואטסאפ.</span></h1>
-        <div class="hbot" aria-hidden="true"><svg class="robot" viewBox="0 0 120 120"><defs><radialGradient id="rb-shell" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" style="stop-color:var(--shell)"/><stop offset="1" style="stop-color:var(--shell-dark)"/></radialGradient><linearGradient id="rb-face-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4326A0"/><stop offset=".55" stop-color="#2A1A6E"/><stop offset="1" stop-color="#1B1040"/></linearGradient></defs><g class="rb-ears" style="fill:var(--shell-dark)"><rect x="0" y="46" width="8" height="28" rx="4"/><rect x="112" y="46" width="8" height="28" rx="4"/></g><g class="rb-ant"><g class="rb-sway"><path d="M60 7q-5-4 0-7q5-3 0-7q-5-3 0-6" fill="none" style="stroke:var(--shell-dark)" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="-18" r="5.5" style="fill:var(--antenna)"/><circle cx="58.2" cy="-19.9" r="1.6" fill="#fff" opacity=".7"/></g></g><circle cx="60" cy="61" r="56" fill="url(#rb-shell)"/><ellipse cx="60" cy="6.5" rx="7" ry="2.4" style="fill:var(--shell-dark)"/><g fill="#AEB5BE" opacity=".55"><circle cx="19" cy="88" r=".9"/><circle cx="33" cy="104" r=".8"/><circle cx="58" cy="113" r=".9"/><circle cx="84" cy="107" r=".8"/><circle cx="101" cy="91" r=".9"/><circle cx="108" cy="72" r=".7"/><circle cx="12" cy="70" r=".7"/></g><g class="rb-face"><circle cx="60" cy="60" r="47" fill="url(#rb-face-g)"/><circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-width="2.4"/><g class="rb-eyes" style="fill:var(--eye)"><g class="rb-eye"><ellipse cx="47" cy="50" rx="8.6" ry="11"/><g class="rb-pupil"><circle cx="47.6" cy="52" r="5.2" fill="#1B1040"/><circle cx="49.6" cy="49.6" r="1.9" fill="#fff"/></g></g><g class="rb-eye"><ellipse cx="73" cy="50" rx="8.6" ry="11"/><g class="rb-pupil"><circle cx="73.6" cy="52" r="5.2" fill="#1B1040"/><circle cx="75.6" cy="49.6" r="1.9" fill="#fff"/></g></g></g><path d="M50 72q10 8.500 20 0" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/><g fill="#F9A8D4" opacity=".5"><ellipse cx="32" cy="66" rx="5.500" ry="3.400"/><ellipse cx="88" cy="66" rx="5.500" ry="3.400"/></g></g></svg></div>
-      </div>
+      <h1 id="headline">מנהלים את העסק <span class="g">מהוואטסאפ.</span></h1>
       <p class="sub">מיבו הוא עוזר אישי לעצמאיים: קובע פגישות ביומן, זוכר את הלקוחות ומזכיר להם לחזור. שום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
       <div class="cta">
         <a class="pill" href="signup.html">נרשמים בדקה <i class="tag">חינם</i></a>
@@ -1021,51 +993,7 @@
     });
   });
 
-  // The robot floats over the headline: it follows the mouse on a computer and drifts slowly otherwise. The text stays still.
-  (function () {
-    var h1 = document.getElementById("headline"), bot = document.querySelector(".hbot"), stage = h1.parentNode;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var robot = { x: stage.offsetWidth / 2, y: stage.offsetHeight / 2 }, look = { x: 0, y: 0 }, mouse = null, lastMove = -1e9, t0 = performance.now();
-    var SPIN = 700, spinAt = -1e9, spinWay = 1, nextSpin = t0 + 3500;  // a spin lasts SPIN ms
-    function spin(now) {
-      if (now - spinAt < 2500) return;  // not twice in a row
-      spinAt = now; spinWay = Math.random() < 0.5 ? -1 : 1;
-      nextSpin = now + 6000 + Math.random() * 8000;  // the next one on its own comes 6 to 14 seconds later
-    }
-    if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", function (e) {
-      var s = stage.getBoundingClientRect();
-      mouse = { x: e.clientX - s.left, y: e.clientY - s.top };
-      if (performance.now() - lastMove > 2500) spin(performance.now());  // a hello spin when the mouse comes back
-      lastMove = performance.now();
-    }, { passive: true });
 
-    function frame(now) {
-      var w = stage.offsetWidth, h = stage.offsetHeight, em = parseFloat(getComputedStyle(h1).fontSize), half = bot.offsetWidth / 2, t = (now - t0) / 1000;
-      var tx, ty;
-      if (mouse && now - lastMove < 2500 && mouse.y > -2 * em && mouse.y < h + 2 * em) {
-        tx = mouse.x; ty = mouse.y;  // follow the mouse while it moves near the headline
-      } else {
-        tx = w / 2 + w * 0.42 * Math.sin(t * 0.31); ty = h / 2 + h * 0.38 * Math.sin(t * 0.53 + 1);  // a slow figure-eight over the words
-      }
-      tx = Math.max(0, Math.min(w, tx)); ty = Math.max(0, Math.min(h, ty));
-      var vx = (tx - robot.x) * 0.05, vy = (ty - robot.y) * 0.05;
-      robot.x += vx; robot.y += vy;
-      // it looks where it is going: the speed, as a share of the headline's letter size, eased so the head turns smoothly
-      look.x += (Math.max(-1, Math.min(1, vx / (em * 0.03))) - look.x) * 0.08;
-      look.y += (Math.max(-1, Math.min(1, vy / (em * 0.03))) - look.y) * 0.08;
-      bot.style.setProperty("--lx", look.x.toFixed(3));
-      bot.style.setProperty("--ly", look.y.toFixed(3));
-      if (now > nextSpin) spin(now);
-      // during a spin it turns once round with a little overshoot, hops and swells, then settles
-      var k = (now - spinAt) / SPIN, turn = 0, hop = 0, swell = 1;
-      if (k < 1) { var q = k - 1; turn = spinWay * 360 * (1 + 2.70158 * q * q * q + 1.70158 * q * q); hop = Math.sin(k * Math.PI) * em * 0.28; swell = 1 + Math.sin(k * Math.PI) * 0.14; }
-      bot.style.transform = "translate(" + (robot.x - half) + "px," + (robot.y + Math.sin(t * 2.2) * em * 0.06 - hop - half) + "px) rotate(" + (Math.max(-14, Math.min(14, vx * 1.4)) + turn) + "deg) scale(" + swell + ")";
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  })();
-
-  // use-case buttons: show the one picked
 </script>
 </body>
 </html>
