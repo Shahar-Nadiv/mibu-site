@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
   /* Layout: a flat pale page, as on the landing page; the form sits on one white card in the middle. */
-  :root { --ink:#123B36; --muted:#55655F; --soft:#EAF6EF; --line:#D8EADF; --mint:#A8EDCB; --lime:#E2F27C; --green:#0C7F5B; --err:#A33B2A;
+  :root { --ink:#0B0B0F; --muted:#52525B; --soft:#F5F5F7; --line:rgba(11,11,15,.09); --mint:#A8EDCB; --lime:#E2F27C; --green:#0C7F5B; --err:#A33B2A;
           --ease:cubic-bezier(.2,.8,.2,1);
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
@@ -22,7 +22,7 @@
   :focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
 
   header { position:relative; width:100%; max-width:1140px; height:68px; display:flex; align-items:center; justify-content:space-between; }
-  .brand { font-size:26px; font-weight:800; text-decoration:none; letter-spacing:-.02em; display:inline-flex; align-items:center; gap:8px; }
+  .brand { font-size:23px; font-weight:700; text-decoration:none; letter-spacing:-.02em; display:inline-flex; align-items:center; gap:8px; }
   .count { font-size:14px; font-weight:500; }
 
   .shell { position:relative; width:100%; max-width:500px; min-height:540px; margin:auto; padding:26px 28px 28px; display:flex; flex-direction:column;
@@ -34,7 +34,7 @@
 
   .step { display:none; flex-direction:column; gap:20px; flex:1; }
   .step.on { display:flex; animation:in .6s var(--ease) both; }
-  h1 { margin:0; font-size:clamp(30px,8vw,40px); line-height:1.08; font-weight:600; letter-spacing:-.035em; text-wrap:balance; }
+  h1 { margin:0; font-size:clamp(30px,8vw,40px); line-height:1.08; font-weight:600; letter-spacing:-.04em; text-wrap:balance; }
   .sub { margin:-10px 0 4px; color:var(--muted); font-size:17px; }
   label, .label { display:flex; flex-direction:column; gap:6px; font-size:15px; font-weight:500; }
   label small { font-weight:400; color:var(--muted); }
@@ -56,13 +56,13 @@
   .review dt { color:var(--muted); } .review dd { margin:0; font-weight:500; text-align:left; overflow-wrap:anywhere; }
 
   .actions { margin-top:auto; padding-top:20px; display:flex; gap:10px; }
-  .cta { flex:1; display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 24px; border:0; border-radius:12px;
-         background:var(--green); color:#FDFCFA; font:inherit; font-weight:600; font-size:17px; text-decoration:none; cursor:pointer;
+  .cta { flex:1; display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 24px; border:0; border-radius:999px;
+         background:var(--ink); color:#fff; font:inherit; font-weight:500; font-size:17px; text-decoration:none; cursor:pointer;
          transition:transform .25s var(--ease), box-shadow .25s; }
   .cta:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(18,37,31,.22); }
   .cta:active { transform:scale(.98); }
   .cta:disabled { opacity:.6; cursor:default; transform:none; }
-  .back { min-height:56px; padding:0 22px; border:0; border-radius:12px; background:var(--soft); font:inherit; font-size:16px; font-weight:500; color:var(--ink); cursor:pointer; }
+  .back { min-height:56px; padding:0 22px; border:0; border-radius:999px; background:var(--soft); font:inherit; font-size:16px; font-weight:500; color:var(--ink); cursor:pointer; }
 
   /* Mibu, the character */
   .mibu { width:1em; height:1em; overflow:visible; }
