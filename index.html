@@ -157,9 +157,8 @@
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
   .card { display:flex; flex-direction:column; min-width:0; background:var(--soft); border-radius:32px; overflow:hidden; transition:transform .5s var(--ease), box-shadow .5s; }
   .card:hover { transform:translateY(-4px); box-shadow:0 30px 60px -30px rgba(30,20,80,.3); }
-  .card.full, .banner { grid-column:1 / -1; }
+  .banner { grid-column:1 / -1; }
   .card .pic { height:480px; display:grid; place-items:center; min-width:0; overflow:hidden; border-radius:0; background:radial-gradient(70% 80% at 50% 100%, rgba(79,70,229,.13), rgba(79,70,229,0) 70%), #ECECF0; }
-  .card.full .pic { height:340px; }
   .card .pic > * { position:relative; z-index:1; }
   /* the two phone cards can be tried: their own arrow over the picture, and a lime dot over what can be tapped */
   .card:not(.full) .pic { cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M5 3l17 8.5-7.2 2.3L12.5 21z' fill='%2312251F' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto; }
@@ -180,16 +179,6 @@
   .js [data-seq]:not(.in) > [style] { opacity:0; transform:translateY(14px); }
   [data-seq] > [style] { transition:opacity .5s, transform .5s; transition-delay:calc(var(--n, 0) * .5s + .15s); }
 
-  /* card 1: the tools, each with what Mibu did there */
-  .tools { width:min(980px, 90%); display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; }
-  .next { grid-column:1 / -1; }
-  .tool { background:#fff; color:var(--ink); border-radius:20px; padding:16px 18px; display:flex; gap:14px; align-items:center; box-shadow:0 1px 2px rgba(11,11,15,.04), 0 30px 60px -36px rgba(11,11,15,.28); }
-  .tool .lg { width:42px; height:42px; padding:9px; border:1px solid var(--line); border-radius:13px; background:#fff; }
-  .tool b { display:block; font-weight:600; font-size:15.5px; line-height:1.3; }
-  .tool span { display:block; font-size:14.5px; color:var(--muted); line-height:1.4; }
-  .tools .tov { position:absolute; top:-26px; inset-inline-end:-18px; width:50px; height:50px; animation:bob 4.5s ease-in-out infinite; --tilt:10deg; z-index:2; filter:drop-shadow(0 6px 10px rgba(18,37,31,.2)); }
-  .next { display:flex; align-items:center; justify-content:center; gap:11px; background:rgba(255,255,255,.92); color:var(--ink); border-radius:999px; padding:9px 16px; justify-self:center; }
-  .next .lg { width:20px; height:20px; }
 
   /* phones */
   .phone { width:300px; max-width:82%; height:calc(100% - 46px); align-self:end; display:flex; flex-direction:column; background:#fff; color:var(--ink); border:9px solid #16161B; border-bottom:0; border-radius:48px 48px 0 0; box-shadow:0 50px 90px -40px rgba(30,20,80,.45); overflow:hidden; }
@@ -293,6 +282,48 @@
   .day-list .num { padding-top:7px; }
   .dot { position:absolute; inset-inline-start:-30px; top:36px; width:12px; height:12px; border-radius:50%; background:#fff; box-shadow:0 0 0 2px var(--line); transition:background .3s, transform .3s; }
 
+  /* ---- Mibu in numbers: soft grey cards, each a big figure, a line, and a scrap of chat ---- */
+  .cases { padding-block:clamp(96px, 12vw, 170px) 0; }
+  .cases-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; margin-top:48px; }
+  .case { border-radius:32px; background:var(--soft); padding:28px; display:flex; flex-direction:column; gap:22px; transition:transform .5s var(--ease), box-shadow .5s; }
+  .case:hover { transform:translateY(-4px); box-shadow:0 30px 60px -30px rgba(30,20,80,.3); }
+  .case-top { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:14px; font-weight:600; }
+  .case-top span { font-size:11px; font-weight:500; letter-spacing:.08em; color:#6E6E78; }
+  .case-stat { font-size:clamp(64px, 8vw, 88px); line-height:.95; font-weight:600; letter-spacing:-.06em; }
+  .case-line { margin-top:12px; font-size:19px; line-height:1.3; font-weight:500; letter-spacing:-.02em; }
+  .case-chat { border-radius:18px; background:#EFEAE2; padding:11px; display:flex; flex-direction:column; gap:5px; font-size:13px; line-height:1.35; }
+  .case-chat .o { align-self:flex-end; background:var(--out); padding:6px 10px; border-radius:12px; border-start-end-radius:3px; }
+  .case-chat .i { align-self:flex-start; background:#fff; padding:6px 10px; border-radius:12px; border-start-start-radius:3px; }
+  .case-note { margin-top:auto; font-size:15px; line-height:1.45; color:var(--muted); }
+
+  /* ---- connections: logos on a ring around a small chat. They arrive one by one as you scroll, then the ring
+     takes turns lighting each one up, and the chat in the middle shows what that connection does. ---- */
+  .orbit-sec { padding-block:clamp(96px, 12vw, 170px) 0; }
+  .orbit-wrap { display:flex; flex-wrap:wrap; gap:56px 80px; align-items:center; }
+  .orbit-head { flex:1 1 360px; display:flex; flex-direction:column; align-items:flex-start; gap:20px; }
+  .orbit-head p { color:var(--muted); font-size:19px; max-width:26em; }
+  .orbit-col { flex:1.2 1 420px; display:grid; justify-items:center; min-width:0; }
+  .orbit { position:relative; width:min(100% - 110px, 430px); margin:34px 0; aspect-ratio:1; }
+  .orbit > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .orbit-glow { opacity:.45; transform-box:view-box; transform-origin:300px 300px; }
+  .orb { --c:rgba(11,11,15,.1); position:absolute; translate:-50% -50%; display:flex; align-items:center; gap:6px; padding-block:4px; padding-inline:4px 11px; border-radius:999px; background:#fff;
+         border:1px solid rgba(11,11,15,.1); box-shadow:0 8px 20px -14px rgba(11,11,15,.35); font-size:12.5px; font-weight:500; white-space:nowrap;
+         transition:scale .45s var(--ease), opacity .45s, filter .45s, border-color .45s, box-shadow .45s; }
+  .orb .lg { width:22px; height:22px; padding:3px; border-radius:7px; box-shadow:inset 0 0 0 1px rgba(11,11,15,.1); }
+  .orb.hot { scale:1.1; border-color:var(--c); box-shadow:0 14px 34px -10px var(--c); }
+  .orb.gone { scale:.85; opacity:0; filter:blur(4px); }
+  .orbit-card { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:54%; max-width:250px; border-radius:16px; background:#EFEAE2; box-shadow:0 30px 60px -24px rgba(30,20,80,.35), 0 0 0 1px rgba(11,11,15,.07);
+                padding:10px; display:flex; flex-direction:column; gap:6px; font-size:12px; text-align:start; transition:opacity .3s; }
+  .orbit-card.swap { opacity:.25; }
+  .orbit-card-head { display:flex; align-items:center; gap:6px; font-weight:600; }
+  .orbit-card-head .tov { width:18px; height:18px; }
+  .orbit-ask { align-self:flex-end; background:var(--out); padding:5px 9px; border-radius:11px; border-start-end-radius:3px; line-height:1.3; max-width:94%; }
+  .orbit-conn { display:flex; flex-direction:column; gap:3px; padding:7px 8px; border-radius:10px; background:rgba(255,255,255,.85); border:1px solid rgba(11,11,15,.07); line-height:1.3; }
+  .orbit-conn b { display:flex; align-items:center; gap:6px; font-weight:600; }
+  .orbit-conn b::after { content:""; width:7px; height:7px; border-radius:50%; background:#10B981; margin-inline-start:auto; }
+  .orbit-conn.later b::after { background:#D4D4D8; }
+  .orbit-conn small { font-size:10.5px; color:#6E6E78; }
+
   /* who it's for */
   .who-sec { padding-block:clamp(96px, 12vw, 170px) 0; text-align:center; }
   .who { overflow:hidden; margin-top:34px; -webkit-mask-image:linear-gradient(to left, transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(to left, transparent, #000 14%, #000 86%, transparent); }
@@ -353,10 +384,12 @@
     .card { --r:28px; }
     .card .txt { padding:22px 24px 28px; }
     .card .pic { height:470px; }
-    .card.full .pic { height:auto; padding:52px 0 36px; }
-    .tools { grid-template-columns:1fr; width:min(390px, 86%); }
     .banner { padding:24px; border-radius:26px; }
-    .three, .runs ul, .faq { grid-template-columns:1fr; }
+    .three, .runs ul, .faq, .cases-grid { grid-template-columns:1fr; }
+    .orbit { width:min(100% - 50px, 340px); }
+    .orb { font-size:0; gap:0; padding:5px; }
+    .orb .lg { width:30px; height:30px; padding:5px; }
+    .orbit-card { width:64%; }
     .faq .list { grid-column:1; grid-row:auto; margin-top:20px; }
     .who-sec { padding-top:70px; }
   }
@@ -540,7 +573,69 @@
     </div>
   </section>
 
-  <section class="stack wrap" id="tools">
+  <section class="cases wrap" aria-labelledby="h-cases">
+    <span class="eyebrow kick" data-r>מיבו במספרים</span>
+    <h2 id="h-cases" data-r>קל להתחיל, <span class="g">קל להמשיך.</span></h2>
+    <div class="cases-grid">
+      <article class="case" data-r>
+        <div class="case-top">ההרשמה<span>מתחילים</span></div>
+        <div><div class="case-stat">דקה</div><p class="case-line">זה כל מה שלוקח להירשם ולהתחיל לעבוד</p></div>
+        <div class="case-chat"><div class="o">היי מיבו, נרשמתי באתר 👋</div><div class="i">נעים מאוד! אפשר לשלוח לי את האישור הראשון.</div></div>
+        <p class="case-note">ממלאים שם, שם העסק ומספר עוסק, ושולחים למיבו הודעה אחת.</p>
+      </article>
+      <article class="case" data-r>
+        <div class="case-top">ההתקנה<span>בוואטסאפ</span></div>
+        <div><div class="case-stat">0</div><p class="case-line">אפליקציות להתקין וסיסמאות לזכור</p></div>
+        <div class="case-chat"><div class="o">דנה כהן שילמה 450 ₪ על ייעוץ</div><div class="i">הכנתי אישור תשלום לבדיקה שלך.</div></div>
+        <p class="case-note">מיבו עובד בתוך הוואטסאפ שכבר יש לכם, בטקסט או בהודעה קולית.</p>
+      </article>
+      <article class="case" data-r>
+        <div class="case-top">המחיר<span>בטא</span></div>
+        <div><div class="case-stat">30</div><p class="case-line">מסמכים בחודש, חינם בתקופת הבטא</p></div>
+        <div class="case-chat"><div class="i">✓ אישור מספר 128 נשלח לדנה כהן</div></div>
+        <p class="case-note">כל אישור הוא קובץ PDF מסודר, עם שם העסק ומספר רץ.</p>
+      </article>
+      <article class="case" data-r>
+        <div class="case-top">השליטה<span>אתם מחליטים</span></div>
+        <div><div class="case-stat">100%</div><p class="case-line">מההודעות ללקוחות יוצאות רק אחרי אישור שלכם</p></div>
+        <div class="case-chat"><div class="i">לשלוח את האישור לדנה כהן?</div><div class="o">אשר ושלח</div></div>
+        <p class="case-note">מיבו מציג סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="orbit-sec wrap" id="tools">
+    <div class="orbit-wrap">
+      <div class="orbit-head" data-r>
+        <span class="eyebrow">חיבורים</span>
+        <h2>עובד עם מה <span class="g">שכבר יש לכם.</span></h2>
+        <p>מיבו עובד בתוך וואטסאפ ומתחבר ל-Google Calendar שלכם. אין אפליקציה להתקין ואין מערכת ללמוד, ואתם בוחרים למה לחבר אותו. תשלום בקישור וקמפיינים יגיעו בהמשך.</p>
+        <a class="go" href="#faq" style="font-weight:600; text-decoration:none">לאילו כלים מיבו מתחבר ←</a>
+      </div>
+      <div class="orbit-col">
+        <div class="orbit" id="orbit" role="img" aria-label="מיבו מתחבר לוואטסאפ, ל-Google Calendar ולאישורי תשלום. בקרוב: ביט, Apple Pay, Google Pay וקמפיינים ב-Facebook וב-Google">
+          <svg viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="orb-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#DB2777"/><stop offset="1" stop-color="#4F46E5"/></linearGradient><filter id="orb-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+            <circle cx="300" cy="300" r="300" fill="none" stroke="rgba(11,11,15,.08)" stroke-width="1"/><circle cx="300" cy="300" r="232" fill="none" stroke="rgba(11,11,15,.05)" stroke-width="1" stroke-dasharray="3 7"/>
+            <circle class="orbit-glow" id="orbitGlow" cx="300" cy="300" r="300" fill="none" stroke="url(#orb-g)" stroke-width="6" stroke-dasharray="340 1545" stroke-linecap="round" filter="url(#orb-blur)"/></svg>
+          <span class="orb" data-orb style="left:50.0%; top:0.0%; --c:#25D366" data-icon="i-wa" data-live="1" data-ask="דנה שילמה 450 ₪ על ייעוץ" data-sync="טקסט או הודעה קולית" data-can="מיבו מכין אישור תשלום, ושולח אחרי שאישרתם."><svg class="lg" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</span>
+          <span class="orb" data-orb style="left:85.4%; top:14.6%; --c:#4285F4" data-icon="i-gcal" data-live="1" data-ask="תקבע עם דנה ביום שלישי ב-11" data-sync="היומן שלכם" data-can="הפגישה נרשמת ביומן, והלקוחה מקבלת תזכורת."><svg class="lg" aria-hidden="true"><use href="#i-gcal"/></svg>Google Calendar</span>
+          <span class="orb" data-orb style="left:100.0%; top:50.0%; --c:#0C7F5B" data-icon="i-doc" data-live="1" data-ask="תוציא אישור לדנה כהן" data-sync="PDF עם שם העסק ומספר רץ" data-can="הלקוחה מקבלת את הקובץ בוואטסאפ."><svg class="lg" aria-hidden="true"><use href="#i-doc"/></svg>אישורי תשלום</span>
+          <span class="orb" data-orb style="left:85.4%; top:85.4%; --c:#0FA3B1" data-icon="i-bit" data-live="0" data-ask="תשלח לדנה קישור לתשלום" data-sync="בקרוב" data-can="הלקוחה תשלם בלחיצה, והאישור ייצא אליה."><svg class="lg" aria-hidden="true"><use href="#i-bit"/></svg>ביט</span>
+          <span class="orb" data-orb style="left:50.0%; top:100.0%; --c:#0B0B0F" data-icon="i-apay" data-live="0" data-ask="תשלח לדנה קישור לתשלום" data-sync="בקרוב" data-can="תשלום בלחיצה מהטלפון."><svg class="lg" aria-hidden="true"><use href="#i-apay"/></svg>Apple Pay</span>
+          <span class="orb" data-orb style="left:14.6%; top:85.4%; --c:#3C4043" data-icon="i-gpay" data-live="0" data-ask="תשלח לדנה קישור לתשלום" data-sync="בקרוב" data-can="תשלום בלחיצה מהטלפון."><svg class="lg" aria-hidden="true"><use href="#i-gpay"/></svg>Google Pay</span>
+          <span class="orb" data-orb style="left:0.0%; top:50.0%; --c:#0866FF" data-icon="i-fb" data-live="0" data-ask="תעלה קמפיין לסדנה החדשה" data-sync="בקרוב" data-can="קמפיינים בפייסבוק, ישר מהצ'אט."><svg class="lg" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</span>
+          <span class="orb" data-orb style="left:14.6%; top:14.6%; --c:#34A853" data-icon="i-gads" data-live="0" data-ask="תעלה מודעה לסדנה החדשה" data-sync="בקרוב" data-can="מודעות בגוגל, ישר מהצ'אט."><svg class="lg" aria-hidden="true"><use href="#i-gads"/></svg>Google Ads</span>
+          <div class="orbit-card" id="orbitCard" aria-hidden="true">
+            <div class="orbit-card-head"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg>מיבו</div>
+            <div class="orbit-ask" data-ig="ask">דנה שילמה 450 ₪ על ייעוץ</div>
+            <div class="orbit-conn" data-ig="conn"><b><svg class="lg" style="width:16px;height:16px"><use data-ig="icon" href="#i-wa"/></svg><span data-ig="n">WhatsApp</span></b><small data-ig="sync">טקסט או הודעה קולית</small><span data-ig="can">מיבו מכין אישור תשלום, ושולח אחרי שאישרתם.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack wrap" id="try">
     <span class="eyebrow kick" data-r>נסו בעצמכם</span>
     <h2 data-r>לחצו ותראו: <span class="g">ככה זה נראה בוואטסאפ.</span></h2>
     <div class="grid">
@@ -581,24 +676,6 @@
           <h3>מבקשים. מיבו מכין. אתם מאשרים.</h3>
           <p>אומרים למיבו מה צריך בעברית רגילה, מ"מה יש לי היום" ועד "תזכיר למי שלא הגיע מזמן". הוא בודק ביומן וברשימת הלקוחות, ומראה לכם מה הוא עומד לשלוח.</p>
           <a class="go" href="#features">מה עוד אפשר לבקש ←</a>
-        </div>
-      </article>
-
-      <article class="card full">
-        <div class="pic rel">
-          <div class="tools" data-seq>
-            <svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg>
-            <div class="tool" style="--n:0"><svg class="lg"><use href="#i-wa"/></svg><div><b>WhatsApp</b><span>הקלטתם הודעה, ומיבו הכין אישור תשלום לדנה.</span></div></div>
-            <div class="tool" style="--n:1"><svg class="lg"><use href="#i-gcal"/></svg><div><b>Google Calendar</b><span>הפגישה עם דנה נרשמה ליום שלישי ב-11:00.</span></div></div>
-            <div class="tool" style="--n:2"><svg class="lg"><use href="#i-doc"/></svg><div><b>אישורי תשלום</b><span>אישור מספר 128 נשלח ללקוחה, אחרי שאישרתם.</span></div></div>
-            <div class="next" style="--n:3" role="img" aria-label="בקרוב: ביט, Apple Pay, Google Pay וקמפיינים ב-Facebook וב-Google"><i class="soon">בקרוב</i><svg class="lg"><use href="#i-bit"/></svg><svg class="lg"><use href="#i-apay"/></svg><svg class="lg"><use href="#i-gpay"/></svg><svg class="lg"><use href="#i-fb"/></svg><svg class="lg"><use href="#i-gads"/></svg></div>
-          </div>
-        </div>
-        <div class="txt">
-          <span class="eyebrow">חיבורים</span>
-          <h3>עובד עם וואטסאפ ועם היומן שלכם</h3>
-          <p>מיבו עובד בתוך וואטסאפ ומתחבר ל-Google Calendar שלכם. אין אפליקציה להתקין ואין מערכת ללמוד, ואתם בוחרים למה לחבר אותו.</p>
-          <a class="go" href="#faq">לאילו כלים מיבו מתחבר ←</a>
         </div>
       </article>
 
@@ -681,6 +758,22 @@
     var hsPin = $("hsPin"), hs = $("hs"), hsScroll = $("hsScroll"), hsInner = hsScroll.firstElementChild, tEls = all("[data-t]"), tNow = 0;
     var stage = $("stage"), arcs = all("#ring [data-arc]"), chs = all("[data-ch]"), labs = all("[data-lab]"), NA = arcs.length, STEP = 360 / NA;
     var dayList = $("dayList"), dayFill = $("dayFill"), days = all("[data-day]");
+    var orbit = $("orbit"), orbs = all("[data-orb]"), orbitGlow = $("orbitGlow"), orbitCard = $("orbitCard"), shown = -1, hot = -1, orbitOn = false, lastScroll = 0;
+    function ig(k) { return orbitCard.querySelector('[data-ig="' + k + '"]'); }
+    // light one connection up, and let the chat in the middle show what it does
+    function setHot(k) {
+      if (k === hot) return;
+      hot = k;
+      orbs.forEach(function (o, i) { o.classList.toggle("hot", i === k); });
+      var o = orbs[k]; if (!o) return;
+      orbitCard.classList.add("swap");
+      setTimeout(function () {
+        ig("ask").textContent = o.getAttribute("data-ask"); ig("sync").textContent = o.getAttribute("data-sync"); ig("can").textContent = o.getAttribute("data-can");
+        ig("n").textContent = o.textContent; ig("icon").setAttribute("href", "#" + o.getAttribute("data-icon"));
+        ig("conn").classList.toggle("later", o.getAttribute("data-live") === "0");
+        orbitCard.classList.remove("swap");
+      }, still ? 0 : 300);
+    }
 
     function setT(n) { if (n === tNow) return; tNow = n; tEls.forEach(function (el) { el.classList.toggle("on", n >= +el.getAttribute("data-t")); }); }
 
@@ -714,6 +807,11 @@
         });
       } else chs.forEach(function (el) { el.style.opacity = el.style.transform = el.style.visibility = ""; });
 
+      // the connections arrive one by one; the newest is the one lit up
+      var or = orbit.getBoundingClientRect(), qo = still ? 1 : clamp((VH * 0.8 - or.top) / (or.height * 0.9), 0, 1), n = qo <= 0 ? 0 : Math.min(orbs.length, 1 + Math.floor(qo * (orbs.length - 0.01)));
+      orbitOn = or.bottom > 0 && or.top < VH; lastScroll = performance.now();
+      if (n !== shown) { shown = n; orbs.forEach(function (o, i) { o.classList.toggle("gone", i >= n); }); if (n) setHot(still ? 0 : n - 1); }
+
       // the steps: the line fills, and each step lights up as the line reaches it
       var dr = dayList.getBoundingClientRect(), dp = still ? 1 : clamp((VH * 0.62 - dr.top) / dr.height, 0, 1);
       dayFill.style.transform = "scaleY(" + dp.toFixed(3) + ")";
@@ -730,6 +828,19 @@
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", function () { VH = innerHeight; schedule(); });
     paint();
+    if (!still) {
+      // once every connection is in, they take turns; the logos float a little and a light circles the ring
+      setInterval(function () { if (shown >= orbs.length && orbitOn && performance.now() - lastScroll > 700) setHot((hot + 1) % orbs.length); }, 2200);
+      var t0 = performance.now();
+      (function spin(now) {
+        if (orbitOn) {
+          var t = (now - t0) / 1000;
+          orbs.forEach(function (o, i) { o.style.transform = "translateY(" + (Math.sin(t * 0.9 + i * 1.7) * 3).toFixed(2) + "px)"; });
+          orbitGlow.style.transform = "rotate(" + (t * 12) + "deg)";
+        }
+        requestAnimationFrame(spin);
+      })(t0);
+    }
   })();
   var BOT_NUMBER = "15551484068";
   if (BOT_NUMBER) document.querySelectorAll(".join").forEach(function (a) {
