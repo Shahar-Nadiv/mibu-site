@@ -938,7 +938,7 @@
       }
       lines[i].classList.add("on"); wave.classList.add("on");
       var next = function () { wave.classList.remove("on"); later(function () { say(k, i + 1); }, 380); };
-      var a = audio = new Audio("audio/v" + k + "-" + i + ".mp3");
+      var a = audio = new Audio("audio/v" + k + "-" + i + ".mp3?v=2");
       // no sound (blocked, or the file did not load): keep the captions moving at reading speed. Not after a hang-up.
       var silent = function () { if (audio !== a) return; a.onerror = a.onended = null; later(next, 900 + lines[i].textContent.length * 55); };
       a.onended = next; a.onerror = silent;
@@ -946,7 +946,7 @@
     }
     function call(k) {
       stop(k, "idle"); setState(k, "ringing"); ring();
-      new Audio("audio/v" + k + "-0.mp3").preload = "auto";
+      new Audio("audio/v" + k + "-0.mp3?v=2").preload = "auto";
       later(function () {
         setState(k, "live");
         var t0 = Date.now(), status = part(k, ".vp-status");
