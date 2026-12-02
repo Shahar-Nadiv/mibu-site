@@ -16,14 +16,14 @@
           --shade:0 1px 2px rgba(11,11,15,.04), 0 30px 60px -36px rgba(11,11,15,.28);
           --g:linear-gradient(100deg, #0891B2 0%, #DB2777 58%, #EA580C 100%); --g-night:linear-gradient(100deg, #22D3EE 0%, #F472B6 58%, #FB923C 100%);
           --mint:#A8EDCB; --lime:#E2F27C; --green:#0C7F5B;
-          --out:#D9FDD3; --ok:#0E7A55; --r:24px; }
+          --out:#D9FDD3; --ok:#0E7A55; --r:24px; --ease:cubic-bezier(.2,.8,.2,1); }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; scroll-padding-top:90px; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:Heebo,system-ui,"Segoe UI",Arial,sans-serif; font-size:17px; line-height:1.6; overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
   h1, h2, h3, p { margin:0; }
   h1, h2, h3 { font-weight:600; letter-spacing:-.04em; line-height:1.04; text-wrap:balance; }
-  h2 { font-size:clamp(34px, 5vw, 62px); }
+  h2 { font-size:clamp(40px, 6.2vw, 88px); line-height:1; letter-spacing:-.045em; }
   /* the coloured words of a headline */
   .g { background-image:var(--g); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.12em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
   .night .g { background-image:var(--g-night); }
@@ -36,7 +36,11 @@
   .pill.glass { background:rgba(255,255,255,.08); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); }
   .pill .tag { font-style:normal; font-size:11px; font-weight:600; background:rgba(255,255,255,.16); border-radius:6px; padding:2px 7px; }
   .pill.small { font-size:15px; padding:9px 18px; }
-  .eyebrow { font-size:12px; font-weight:500; letter-spacing:.08em; color:#6E6E78; }
+  .eyebrow { font-size:12px; font-weight:500; letter-spacing:.12em; color:#6E6E78; }
+  .kick { display:block; margin-bottom:22px; }
+  /* cards rise a little under the mouse */
+  .lift { transition:transform .5s var(--ease), box-shadow .5s; }
+  .lift:hover { transform:translateY(-4px); box-shadow:0 30px 60px -30px rgba(30,20,80,.3); }
   .soon { font-size:11px; font-weight:600; font-style:normal; background:var(--lime); color:var(--ink); border-radius:999px; padding:2px 9px; white-space:nowrap; }
   .lg { width:22px; height:22px; flex:none; }
   .rel { position:relative; }
@@ -91,22 +95,70 @@
   /* what Mibu plugs into: three small cards under the buttons */
   .runs { display:grid; gap:16px; justify-items:center; margin-top:26px; width:100%; }
   .runs ul { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; width:min(780px, 100%); margin:0; padding:0; list-style:none; text-align:start; }
-  .runs li { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shade); padding:18px 20px; }
+  .runs li { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shade); padding:18px 20px; transition:transform .35s var(--ease), box-shadow .35s; }
+  .runs li:hover { transform:translateY(-4px); box-shadow:0 1px 2px rgba(11,11,15,.04), 0 40px 70px -36px rgba(11,11,15,.36); }
   .runs .lg { width:34px; height:34px; }
   .runs b { display:block; font-weight:600; font-size:17px; line-height:1.25; }
   .runs small { display:block; font-size:13px; color:#6E6E78; }
   .hero .more { position:relative; z-index:1; padding:0 0 34px; font-size:15px; font-weight:500; color:var(--muted); text-decoration:none; }
 
-  /* the feature cards: two side by side, one full width, then a slim banner. Each card is a picture on top and words below */
-  /* a full-width dark band; the shadow carries the colour out to the edges of the screen */
-  .stack { padding-block:110px; background:var(--night); box-shadow:0 0 0 100vmax var(--night); clip-path:inset(0 -100vmax); color:#fff; }
+  /* ---- the mock under the hero: your chat with Mibu inside a glowing ring, and your client's phone beside it.
+     On a computer it stays in place while you scroll, and the scroll plays the conversation. ---- */
+  .hs-sec { background:linear-gradient(var(--soft), #fff 70%); overflow-x:clip; padding-top:56px; }
+  .hs { position:relative; z-index:1; display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:40px 0; max-width:1160px; margin:0 auto; padding:0 20px 110px; }
+  .cap { font-size:11.5px; letter-spacing:.08em; color:#6E6E78; }
+  .owner { margin:0; position:relative; flex:none; width:min(100%, 420px); display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .halo { position:absolute; left:50%; top:54%; width:min(980px, 240vw); aspect-ratio:1; transform:translate(-50%, -50%); pointer-events:none; z-index:-1; }
+  .halo i { position:absolute; inset:14%; border-radius:50%; background:conic-gradient(#22D3EE, #3B82F6, #4F46E5, #DB2777, #EF4444, #22D3EE); filter:blur(40px); opacity:.16;
+            -webkit-mask:radial-gradient(circle, transparent 62%, #000 67%, #000 71%, transparent 76%); mask:radial-gradient(circle, transparent 62%, #000 67%, #000 71%, transparent 76%); }
+  .halo svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .frame { width:100%; border-radius:26px; padding:6px; background:rgba(255,255,255,.6); border:1px solid rgba(11,11,15,.07); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+           box-shadow:0 50px 100px -40px rgba(30,20,80,.35), 0 12px 30px -18px rgba(11,11,15,.2); }
+  .panel { border-radius:21px; overflow:hidden; text-align:start; background:#EFEAE2; box-shadow:0 0 0 1px rgba(11,11,15,.05); }
+  .panel-head { display:flex; align-items:center; gap:8px; padding:11px 16px; background:#fff; border-bottom:1px solid rgba(11,11,15,.06); font-weight:600; font-size:14px; }
+  .panel-head .tov { width:24px; height:24px; }
+  .panel-head span { margin-inline-start:auto; font-size:11px; font-weight:500; color:#6E6E78; background:rgba(11,11,15,.04); border-radius:999px; padding:3px 10px; }
+  .scroller { position:relative; height:392px; overflow:hidden; -webkit-mask:linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 36px), transparent 100%); mask:linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 36px), transparent 100%); }
+  .scroller > div { padding:16px; display:flex; flex-direction:column; gap:10px; will-change:transform; transition:transform .7s var(--ease); }
+  .js [data-t] { opacity:0; transform:translateY(8px); transition:opacity .7s, transform .7s var(--ease); }
+  .js [data-t].on { opacity:1; transform:none; }
+  .wo, .wi { max-width:86%; padding:8px 11px; font-size:14px; line-height:1.4; border-radius:14px; }
+  .wo { align-self:flex-end; background:var(--out); border-start-end-radius:4px; }
+  .wi { align-self:flex-start; background:#fff; border-start-start-radius:4px; }
+  .wi b { display:block; }
+  .wi small { display:block; color:#6E6E78; font-size:12.5px; }
+  .wcta { display:grid; place-items:center; height:34px; margin-top:8px; border-radius:10px; background:#F0F2F5; font-size:13px; font-weight:600; color:#0E7490; }
+  .wdoc { display:flex; align-items:center; gap:10px; width:86%; }
+  .wdoc .lg { width:30px; height:30px; padding:5px; border-radius:8px; background:#F0F2F5; }
+  .inputbar { margin:0 12px 12px; height:42px; border-radius:14px; border:1px solid rgba(11,11,15,.09); background:#fff; display:flex; align-items:center; padding:0 14px; font-size:13px; color:#6E6E78; }
+  .client { margin:0; position:relative; z-index:3; flex:none; width:min(100%, 300px); display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .bezel { width:100%; border-radius:48px; padding:9px; background:linear-gradient(160deg, #3A3A42, #16161B 35%, #26262D);
+           box-shadow:0 70px 110px -40px rgba(30,20,80,.45), 0 20px 40px -20px rgba(11,11,15,.4), inset 0 1px 0 rgba(255,255,255,.18); }
+  .screen { position:relative; border-radius:40px; overflow:hidden; background:#EFEAE2; }
+  .notch { position:absolute; left:50%; top:10px; width:84px; height:24px; border-radius:999px; background:var(--ink); transform:translateX(-50%); z-index:2; }
+  .screen-head { display:flex; align-items:center; gap:10px; padding:44px 16px 12px; background:#fff; border-bottom:1px solid rgba(11,11,15,.06); font-weight:600; font-size:14px; line-height:1.25; text-align:start; }
+  .screen-head small { display:block; font-weight:400; font-size:11.5px; color:#6E6E78; }
+  .avatar { width:34px; height:34px; flex:none; border-radius:50%; background:#F5E6D3; display:grid; place-items:center; font-size:12px; font-weight:600; }
+  .wbody { padding:14px 11px 22px; display:flex; flex-direction:column; gap:7px; min-height:372px; text-align:start; }
+  .wbody .wo, .wbody .wi { font-size:13.5px; }
+  @media (min-width:880px) {
+    .owner { width:clamp(440px, 44vw, 640px); }
+    .client { margin-block:130px 0; margin-inline:28px 0; }
+  }
+  @media (min-width:880px) and (prefers-reduced-motion:no-preference) {
+    .js .hs { position:sticky; top:76px; padding-bottom:60px; }
+    .js .hs-pin::after { content:""; display:block; height:110vh; }
+  }
+
+  /* the try-it cards: two side by side, one full width, then a slim banner. Each card is a picture on top and words below */
+  .stack { padding-block:clamp(96px, 12vw, 170px); }
   .stack > h2 { max-width:12em; margin-bottom:48px; }
-  .stack .eyebrow { color:#67E8F9; }
   .stack .banner .eyebrow { color:var(--lime); }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-  .card { display:flex; flex-direction:column; min-width:0; background:#111018; border:1px solid rgba(255,255,255,.09); border-radius:var(--r); overflow:hidden; }
+  .card { display:flex; flex-direction:column; min-width:0; background:var(--soft); border-radius:32px; overflow:hidden; transition:transform .5s var(--ease), box-shadow .5s; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 30px 60px -30px rgba(30,20,80,.3); }
   .card.full, .banner { grid-column:1 / -1; }
-  .card .pic { height:480px; display:grid; place-items:center; min-width:0; overflow:hidden; border-radius:0; background:radial-gradient(70% 80% at 50% 100%, rgba(103,232,249,.17), rgba(103,232,249,0) 70%), #0C0B12; }
+  .card .pic { height:480px; display:grid; place-items:center; min-width:0; overflow:hidden; border-radius:0; background:radial-gradient(70% 80% at 50% 100%, rgba(79,70,229,.13), rgba(79,70,229,0) 70%), #ECECF0; }
   .card.full .pic { height:340px; }
   .card .pic > * { position:relative; z-index:1; }
   /* the two phone cards can be tried: their own arrow over the picture, and a lime dot over what can be tapped */
@@ -115,10 +167,10 @@
   [hidden] { display:none !important; }
   .card .txt { padding:28px 34px 34px; display:grid; gap:12px; align-content:start; flex:1; }
   .card h3 { font-size:clamp(24px, 2.3vw, 31px); line-height:1.12; }
-  .card .txt p { color:rgba(255,255,255,.66); font-size:17px; line-height:1.55; max-width:36em; }
+  .card .txt p { color:var(--muted); font-size:17px; line-height:1.55; max-width:36em; }
   .card .go { justify-self:start; margin-top:8px; font-weight:600; text-decoration:none; }
   .card .go:hover { text-decoration:underline; text-underline-offset:4px; }
-  .banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px 32px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:#fff; border-radius:var(--r); padding:30px 34px; }
+  .banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px 32px; background:var(--night); color:#fff; border-radius:32px; padding:30px 34px; }
   .banner div { display:grid; gap:8px; max-width:40em; }
   .banner .eyebrow { color:var(--lime); }
   .banner h3 { font-size:clamp(21px, 2vw, 26px); line-height:1.2; }
@@ -131,7 +183,7 @@
   /* card 1: the tools, each with what Mibu did there */
   .tools { width:min(980px, 90%); display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; }
   .next { grid-column:1 / -1; }
-  .tool { background:#fff; color:var(--ink); border-radius:20px; padding:16px 18px; display:flex; gap:14px; align-items:center; box-shadow:0 0 0 7px rgba(255,255,255,.08), 0 16px 40px rgba(0,0,0,.45); }
+  .tool { background:#fff; color:var(--ink); border-radius:20px; padding:16px 18px; display:flex; gap:14px; align-items:center; box-shadow:0 1px 2px rgba(11,11,15,.04), 0 30px 60px -36px rgba(11,11,15,.28); }
   .tool .lg { width:42px; height:42px; padding:9px; border:1px solid var(--line); border-radius:13px; background:#fff; }
   .tool b { display:block; font-weight:600; font-size:15.5px; line-height:1.3; }
   .tool span { display:block; font-size:14.5px; color:var(--muted); line-height:1.4; }
@@ -140,7 +192,7 @@
   .next .lg { width:20px; height:20px; }
 
   /* phones */
-  .phone { width:300px; max-width:82%; height:calc(100% - 46px); align-self:end; display:flex; flex-direction:column; background:#fff; color:var(--ink); border-radius:46px 46px 0 0; box-shadow:0 0 0 9px rgba(255,255,255,.1), 0 24px 60px rgba(0,0,0,.5); overflow:hidden; }
+  .phone { width:300px; max-width:82%; height:calc(100% - 46px); align-self:end; display:flex; flex-direction:column; background:#fff; color:var(--ink); border:9px solid #16161B; border-bottom:0; border-radius:48px 48px 0 0; box-shadow:0 50px 90px -40px rgba(30,20,80,.45); overflow:hidden; }
   .phone .bar { display:flex; justify-content:space-between; align-items:center; padding:16px 26px 6px; font-size:14px; font-weight:600; direction:ltr; }
   .phone .bar svg { width:56px; height:12px; }
   .phone .head { display:flex; align-items:center; gap:10px; padding:8px 20px 12px; border-bottom:1px solid #EDF3EF; font-weight:600; font-size:15px; line-height:1.25; }
@@ -183,14 +235,6 @@
   .send svg { width:14px; height:14px; }
 
   /* use cases */
-  .work-sec { padding-block:130px 30px; text-align:center; }
-  .tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:30px 0 10px; }
-  .tabs button { font:inherit; font-size:15px; font-weight:500; color:var(--ink); background:#fff; border:0; border-radius:999px; padding:10px 19px; cursor:pointer; display:inline-flex; gap:8px; align-items:center; box-shadow:inset 0 0 0 1px var(--line); transition:transform .15s; }
-  .tabs button:hover { transform:translateY(-1px); }
-  .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; }
-  .stage { padding:56px 0 10px; background:radial-gradient(48% 62% at 50% 38%, #EEEEF2 0%, rgba(238,238,242,0) 76%); }
-  .stage > div { display:grid; justify-items:center; gap:34px; }
-  .stage > div[hidden] { display:none; }
   .mini { position:relative; background:#fff; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shade); padding:20px 24px 14px; width:min(430px, 100%); min-height:206px; text-align:start; }
   .mini small { display:block; text-align:center; font-size:12px; color:var(--muted); margin-bottom:8px; }
   .mini p { display:flex; gap:12px; align-items:center; padding:11px 0; font-size:15.5px; line-height:1.4; border-bottom:1px solid #EDF3EF; animation:pop .5s both; animation-delay:calc(var(--n, 0) * .45s + .2s); }
@@ -198,37 +242,81 @@
   @keyframes pop { from { opacity:0; transform:translateY(10px); } }
   .mini .tick { width:22px; height:22px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; font-size:12px; flex:none; }
   .mini .tov { position:absolute; top:-24px; inset-inline-end:-20px; width:48px; height:48px; animation:bob 4.5s ease-in-out infinite; --tilt:12deg; filter:drop-shadow(0 6px 10px rgba(18,37,31,.2)); }
-  .say { font-size:clamp(17px, 1.5vw, 19px); max-width:33em; line-height:1.55; color:var(--muted); }
-  .say b { color:var(--ink); font-weight:600; }
+
+  /* ---- what Mibu does: a dark band. On a computer it stays in place while you scroll: a ring fills one arc per ability,
+     and the card inside it and the words beside it change. On a phone the abilities are a plain list of cards. ---- */
+  .mods { position:relative; background:var(--night); color:#F5F5F7; border-radius:44px; padding-block:clamp(96px, 12vw, 160px); }
+  .mods-glow { position:absolute; inset:0 0 auto; height:600px; border-radius:44px 44px 0 0; background:radial-gradient(60% 60% at 50% 0%, rgba(93,50,208,.24), rgba(7,6,11,0) 70%); pointer-events:none; }
+  .mods-head { position:relative; text-align:center; display:grid; justify-items:center; gap:22px; }
+  .mods-head .eyebrow { color:#A1A1AA; }
+  .mods-head h2 { font-size:clamp(46px, 7.2vw, 108px); line-height:.98; background:linear-gradient(180deg, #fff 40%, #9A9AA6); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.1em; }
+  .mods-head p { color:#A1A1AA; font-size:18px; max-width:32em; }
+  .stage { position:relative; margin-top:56px; }
+  .stage-box { position:relative; max-width:1240px; margin:0 auto; padding:0 20px; display:flex; flex-direction:column; gap:20px; }
+  .bigring { display:none; }
+  .ch { position:relative; display:grid; gap:26px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:32px; padding:34px 24px 28px; }
+  .ch-text { display:flex; flex-direction:column; gap:14px; }
+  .ch-kick { font-size:12px; font-weight:500; letter-spacing:.1em; }
+  .ch-h { font-size:clamp(34px, 4.2vw, 60px); line-height:1; letter-spacing:-.045em; }
+  .ch-sub { font-size:17px; line-height:1.5; color:#A1A1AA; max-width:30em; }
+  .ch-chat { justify-self:center; width:min(100%, 360px); }
+  .ch .mini { color:var(--ink); width:100%; }
+  .ring-labels { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 14px; font-size:11.5px; letter-spacing:.06em; }
+  .ring-labels span { opacity:.3; transition:opacity .5s; }
+  .arc { transform-box:fill-box; transform-origin:center; }
+  .bigring-box { position:relative; width:min(60vh, 540px); aspect-ratio:1; }
+  .bigring-halo { position:absolute; inset:-4%; border-radius:50%; background:conic-gradient(#22D3EE, #3B82F6, #4F46E5, #DB2777, #EF4444, #22D3EE); filter:blur(46px); opacity:.16;
+                  -webkit-mask:radial-gradient(circle, transparent 60%, #000 66%, #000 73%, transparent 80%); mask:radial-gradient(circle, transparent 60%, #000 66%, #000 73%, transparent 80%); }
+  .bigring-box svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  @media (min-width:880px) and (prefers-reduced-motion:no-preference) {
+    .js .mods { padding-bottom:0; }
+    .js .stage { height:calc(6 * 110vh); margin-top:48px; }
+    .js .stage-sticky { position:sticky; top:0; height:100vh; padding-block:64px 86px; overflow:hidden; }
+    .js .stage-box { height:100%; }
+    .js .bigring { display:flex; position:absolute; inset-inline-start:20px; top:0; bottom:0; width:calc((100% - 40px) * .54); flex-direction:column; align-items:center; justify-content:center; gap:28px; pointer-events:none; }
+    .js .ch { position:absolute; inset:0; grid-template-columns:54% minmax(0, 1fr); align-content:center; align-items:center; column-gap:64px; background:transparent; border:0; border-radius:0; padding:0 20px 46px; }
+  }
+
+  /* ---- how to start: the headline on one side, and three steps on a line that fills as you scroll ---- */
+  .how { padding-block:clamp(96px, 12vw, 170px); }
+  .day { display:flex; flex-wrap:wrap; gap:56px 80px; align-items:flex-start; }
+  .day-head { flex:1 1 360px; display:flex; flex-direction:column; align-items:flex-start; gap:20px; }
+  .day-head p { color:var(--muted); font-size:19px; max-width:24em; }
+  .day-list { flex:1.3 1 480px; position:relative; padding-inline-start:30px; min-width:0; }
+  .day-list ol { list-style:none; margin:0; padding:0; }
+  .day-track, .day-fill { position:absolute; inset-inline-start:5px; top:14px; bottom:14px; width:2px; border-radius:2px; background:var(--line); }
+  .day-fill { background:linear-gradient(180deg, #5D32D0, #22D3EE 18%, #EF4444 36%, #3B82F6 54%, #DB2777 72%, #4F46E5 88%, #5D32D0); transform-origin:top; }
+  .day-list li { position:relative; display:grid; grid-template-columns:44px 1fr; gap:16px; padding:28px 0; border-bottom:1px solid var(--line); }
+  .day-list li > div { display:grid; gap:10px; justify-items:start; }
+  .day-list h3 { font-size:26px; line-height:1.15; letter-spacing:-.03em; }
+  .day-list p { color:var(--muted); font-size:16.5px; }
+  .day-list .num { padding-top:7px; }
+  .dot { position:absolute; inset-inline-start:-30px; top:36px; width:12px; height:12px; border-radius:50%; background:#fff; box-shadow:0 0 0 2px var(--line); transition:background .3s, transform .3s; }
 
   /* who it's for */
-  .who-sec { padding-block:110px 0; text-align:center; }
+  .who-sec { padding-block:clamp(96px, 12vw, 170px) 0; text-align:center; }
   .who { overflow:hidden; margin-top:34px; -webkit-mask-image:linear-gradient(to left, transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(to left, transparent, #000 14%, #000 86%, transparent); }
   .who ul { display:flex; gap:12px; width:max-content; margin:0; padding:0; list-style:none; animation:slide 44s linear infinite; }
   .who li { background:#fff; box-shadow:inset 0 0 0 1px var(--line); border-radius:999px; padding:11px 22px; font-size:17px; font-weight:500; white-space:nowrap; }
   @keyframes slide { to { transform:translateX(50%); } }
 
   /* you decide */
-  .charge { padding-block:130px 30px; text-align:center; }
+  .charge { padding-block:clamp(96px, 12vw, 170px) 30px; text-align:center; }
   .shield { width:60px; height:60px; margin:0 auto 20px; display:block; filter:drop-shadow(0 8px 14px rgba(18,37,31,.18)); }
   .charge .lead { color:var(--muted); font-size:20px; margin-top:14px; }
   .three { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-top:46px; text-align:start; }
-  .three > * { background:var(--soft); border-radius:var(--r); padding:30px; display:grid; gap:10px; align-content:start; }
+  .three > * { background:var(--soft); border-radius:32px; transition:transform .5s var(--ease), box-shadow .5s; padding:30px; display:grid; gap:10px; align-content:start; }
+  .three > *:hover { transform:translateY(-4px); box-shadow:0 30px 60px -30px rgba(30,20,80,.3); }
   .three svg { width:26px; height:26px; margin-bottom:6px; }
   .three h3 { font-size:21px; line-height:1.25; letter-spacing:-.02em; }
   .three p { color:var(--muted); font-size:16px; }
 
   /* steps */
-  .how { padding-block:110px 96px; }
-  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:50px; }
-  .steps > * { background:var(--soft); border-radius:var(--r); padding:28px; display:grid; gap:10px; align-content:start; }
-  .steps h3 { font-size:22px; line-height:1.25; letter-spacing:-.02em; }
-  .steps p { color:var(--muted); font-size:16px; }
-  .num { font-size:12px; font-weight:500; letter-spacing:.08em; color:#6E6E78; }
+  .num { font-size:12px; font-weight:500; letter-spacing:.1em; color:#6E6E78; }
   .quote { background:var(--out); border-radius:16px 16px 16px 4px; padding:9px 14px; font-size:14.5px; justify-self:start; margin-top:6px; }
 
   /* questions */
-  .faq { padding-block:130px 40px; display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:14px 60px; align-content:start; }
+  .faq { padding-block:clamp(96px, 12vw, 170px) 60px; display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:14px 60px; align-content:start; }
   .faq .sub { color:var(--muted); grid-column:1; }
   .faq .list { grid-column:2; grid-row:1 / span 3; border-top:1px solid var(--line); }
   .faq details { border-bottom:1px solid var(--line); }
@@ -239,20 +327,24 @@
   .faq details p { color:var(--muted); padding:0 0 24px; max-width:38em; }
 
   /* closing */
-  .end { margin-top:70px; padding:110px 0 104px; text-align:center; background:var(--night); color:#fff; }
+  .end { margin-top:70px; padding:clamp(110px, 13vw, 180px) 0; text-align:center; background:var(--night); color:#fff; border-radius:44px 44px 0 0; overflow:hidden; }
+  .end-halo { position:absolute; left:50%; top:50%; width:min(820px, 150vw); aspect-ratio:1; transform:translate(-50%, -50%); border-radius:50%; background:conic-gradient(#22D3EE, #3B82F6, #4F46E5, #DB2777, #EF4444, #22D3EE); filter:blur(50px); opacity:.28; pointer-events:none;
+              -webkit-mask:radial-gradient(circle, transparent 60%, #000 66%, #000 72%, transparent 79%); mask:radial-gradient(circle, transparent 60%, #000 66%, #000 72%, transparent 79%); }
+  .end h2 { font-size:clamp(44px, 7vw, 100px); }
   .end .pill:not(.glass) { background:#fff; color:var(--ink); }
   .end p { color:rgba(255,255,255,.66); }
   .end .wrap { position:relative; z-index:1; display:grid; justify-items:center; gap:22px; }
   footer { font-size:13.5px; color:rgba(255,255,255,.6); background:var(--night); }
   footer .wrap { border-top:1px solid rgba(255,255,255,.1); display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; padding-block:18px 96px; }
   /* the two buttons that follow you down the page, once the first screen is behind you */
-  .dock { position:fixed; bottom:16px; left:50%; z-index:30; display:flex; gap:6px; padding:6px; border-radius:999px; white-space:nowrap; background:rgba(255,255,255,.82);
-          -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 0 0 1px var(--line), 0 16px 40px rgba(11,11,15,.2);
-          transform:translate(-50%, 90px); visibility:hidden; transition:transform .3s, visibility .3s; }
-  .dock.on { transform:translate(-50%, 0); visibility:visible; }
+  .dock { position:fixed; bottom:16px; left:50%; z-index:30; display:flex; gap:6px; padding:7px; border-radius:999px; white-space:nowrap; background:rgba(255,255,255,.86);
+          -webkit-backdrop-filter:saturate(1.8) blur(20px); backdrop-filter:saturate(1.8) blur(20px); box-shadow:0 0 0 1px var(--line), 0 20px 50px -20px rgba(11,11,15,.35);
+          opacity:0; transform:translate(-50%, 16px); visibility:hidden; transition:opacity .35s var(--ease), transform .35s var(--ease), visibility .35s; }
+  .dock.on { opacity:1; transform:translate(-50%, 0); visibility:visible; }
+  .dock .pill { height:46px; padding-block:0; }
 
-  .js [data-r] { opacity:0; transform:translateY(18px); }
-  [data-r] { transition:opacity .6s, transform .6s; }
+  .js [data-r] { opacity:0; transform:translateY(32px); }
+  [data-r] { transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
   .js [data-r].in { opacity:1; transform:none; }
 
   @media (max-width:860px) {
@@ -264,10 +356,8 @@
     .card.full .pic { height:auto; padding:52px 0 36px; }
     .tools { grid-template-columns:1fr; width:min(390px, 86%); }
     .banner { padding:24px; border-radius:26px; }
-    .three, .steps, .runs ul, .faq { grid-template-columns:1fr; }
+    .three, .runs ul, .faq { grid-template-columns:1fr; }
     .faq .list { grid-column:1; grid-row:auto; margin-top:20px; }
-    .stack { padding-block:84px; }
-    .work-sec, .charge, .how, .faq { padding-top:84px; }
     .who-sec { padding-top:70px; }
   }
   @media (prefers-reduced-motion:reduce) {
@@ -329,17 +419,130 @@
     <a class="more" href="#how">איך מתחילים ↓</a>
   </section>
 
-  <section class="how wrap" id="how">
-    <h2 data-r>שלושה צעדים, <span class="g">ואתם בפנים.</span></h2>
-    <div class="steps" data-r>
-      <div><span class="num">01</span><h3>נרשמים באתר</h3><p>ממלאים שם, שם העסק ומספר עוסק. אחר כך שולחים למיבו הודעה אחת בוואטסאפ, וזה מחבר את המספר שלכם לעסק.</p><span class="quote">היי מיבו, נרשמתי באתר 👋</span></div>
-      <div><span class="num">02</span><h3>מקליטים או כותבים</h3><p>שם הלקוח, הטלפון שלו, הסכום ועל מה. בהודעה קולית או בטקסט, בעברית רגילה.</p><span class="quote">דנה כהן 050-1234567 שילמה 450 ₪ על ייעוץ, בביט</span></div>
-      <div><span class="num">03</span><h3>מאשרים, והלקוח מקבל</h3><p>מיבו מציג לכם סיכום לבדיקה. אחרי שלחצתם "אשר ושלח", המסמך נשלח ללקוח בוואטסאפ.</p><span class="quote">✓ נשלח לדנה כהן</span></div>
+  <section class="hs-sec" aria-label="כך זה נראה">
+    <div class="hs-pin" id="hsPin">
+      <div class="hs" id="hs">
+        <figure class="owner">
+          <div class="halo" aria-hidden="true"><i></i><svg viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="345" fill="none" stroke="rgba(11,11,15,.06)" stroke-width="1"/><circle cx="500" cy="500" r="357" fill="none" stroke="rgba(11,11,15,.04)" stroke-width="1"/></svg></div>
+          <figcaption class="cap">אתם, בוואטסאפ עם מיבו</figcaption>
+          <div class="frame">
+            <div class="panel">
+              <div class="panel-head"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg>מיבו<span>WhatsApp</span></div>
+              <div class="scroller" id="hsScroll"><div>
+                <div class="wo" data-t="1"><span class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:13px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:8px"></i><i style="height:14px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i></span>"דנה כהן שילמה 450 שקל על ייעוץ, בביט"</div>
+                <div class="wi" data-t="2"><b>אישור תשלום, לבדיקה</b><small>דנה כהן · ₪450.00 · ייעוץ · ביט</small><span class="wcta">אשר ושלח</span></div>
+                <div class="wo" data-t="3">אשר ושלח</div>
+                <div class="wi" data-t="4">✓ אישור מספר 128 נשלח לדנה כהן</div>
+                <div class="wo" data-t="6">תקבע לי פגישה עם דנה ביום שלישי ב-11</div>
+                <div class="wi" data-t="7"><b>לקבוע ביומן?</b><small>דנה כהן · יום שלישי, 11:00</small><span class="wcta">קבע</span></div>
+                <div class="wo" data-t="8">קבע</div>
+                <div class="wi" data-t="8">נקבע ביומן ✅ דנה תקבל תזכורת יום לפני.</div>
+              </div></div>
+              <div class="inputbar">כתבו או הקליטו למיבו…</div>
+            </div>
+          </div>
+        </figure>
+        <figure class="client">
+          <figcaption class="cap">הלקוחה שלכם, בוואטסאפ</figcaption>
+          <div class="bezel"><div class="screen">
+            <span class="notch"></span>
+            <div class="screen-head"><span class="avatar">סנ</span><div>סטודיו נועה<small>חשבון עסקי</small></div></div>
+            <div class="wbody">
+              <div class="wi wdoc" data-t="5"><svg class="lg" aria-hidden="true"><use href="#i-doc"/></svg><div><b>אישור תשלום 128</b><small>PDF · עמוד 1</small></div></div>
+              <div class="wi" data-t="5">שלום דנה, מצורף אישור תשלום מסטודיו נועה על ₪450.00.</div>
+              <div class="wo" data-t="6">תודה רבה! 🙏</div>
+              <div class="wi" data-t="9">תזכורת: מחר ב-11:00 יש לך פגישה בסטודיו נועה.</div>
+              <div class="wo" data-t="9">מגיעה 👍</div>
+            </div>
+          </div></div>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <section class="stack wrap night" id="tools">
-    <h2 data-r>נסו בעצמכם: <span class="g">ככה זה נראה בוואטסאפ.</span></h2>
+  <section class="how wrap" id="how">
+    <div class="day">
+      <div class="day-head" data-r>
+        <span class="eyebrow">איך מתחילים</span>
+        <h2>שלושה צעדים, <span class="g">ואתם בפנים.</span></h2>
+        <p>בלי אפליקציה להתקין ובלי מערכת ללמוד. הכול קורה בוואטסאפ שכבר יש לכם.</p>
+        <a class="pill" href="signup.html">נרשמים בדקה</a>
+      </div>
+      <div class="day-list" id="dayList">
+        <i class="day-track"></i><i class="day-fill" id="dayFill"></i>
+        <ol>
+          <li data-day="0"><span class="dot" data-dot="#22D3EE"></span><span class="num">01</span><div><h3>נרשמים באתר</h3><p>ממלאים שם, שם העסק ומספר עוסק. אחר כך שולחים למיבו הודעה אחת בוואטסאפ, וזה מחבר את המספר שלכם לעסק.</p><span class="quote">היי מיבו, נרשמתי באתר 👋</span></div></li>
+          <li data-day="1"><span class="dot" data-dot="#DB2777"></span><span class="num">02</span><div><h3>מקליטים או כותבים</h3><p>שם הלקוח, הטלפון שלו, הסכום ועל מה. בהודעה קולית או בטקסט, בעברית רגילה.</p><span class="quote">דנה כהן 050-1234567 שילמה 450 ₪ על ייעוץ, בביט</span></div></li>
+          <li data-day="2"><span class="dot" data-dot="#4F46E5"></span><span class="num">03</span><div><h3>מאשרים, והלקוח מקבל</h3><p>מיבו מציג לכם סיכום לבדיקה. אחרי שלחצתם "אשר ושלח", המסמך נשלח ללקוח בוואטסאפ.</p><span class="quote">✓ נשלח לדנה כהן</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="mods night" id="features">
+    <div class="mods-glow"></div>
+    <div class="mods-head wrap" data-r>
+      <span class="eyebrow">שש יכולות · עוזר אחד</span>
+      <h2>מה אפשר לבקש ממיבו.</h2>
+      <p>כותבים או מקליטים למיבו בוואטסאפ, בעברית רגילה. הוא מכין, אתם מאשרים.</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stage-sticky">
+        <div class="stage-box">
+          <div class="bigring" aria-hidden="true">
+            <div class="bigring-box"><i class="bigring-halo"></i><svg id="ring" viewBox="0 0 600 600"><defs><filter id="ring-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="300" cy="300" r="270" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/><circle cx="300" cy="300" r="294" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/><g filter="url(#ring-glow)"><circle class="arc" data-arc="0" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#22D3EE" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="1" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#3B82F6" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="2" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#4F46E5" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="3" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#DB2777" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="4" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#EF4444" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="5" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#F59E0B" stroke-width="22" style="stroke-dasharray:0 100"/></g></svg></div>
+            <div class="ring-labels"><span data-lab="0">אישורי תשלום</span><span data-lab="1">פגישות ויומן</span><span data-lab="2">רשימת לקוחות</span><span data-lab="3">תזכורות והצעות</span><span data-lab="4">ביטולים</span><span data-lab="5">תשלום בקישור</span></div>
+          </div>
+          <article class="ch" data-ch="0">
+            <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 09:12</small>
+          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>הקלטתם: דנה כהן שילמה 450 ₪ על ייעוץ</p>
+          <p style="--n:1"><svg class="lg"><use href="#i-doc"/></svg>אישור תשלום מוכן ומחכה ללחיצה שלכם</p>
+          <p style="--n:2"><span class="tick">✓</span>אישרתם, והקובץ נשלח לדנה בוואטסאפ</p></div></div>
+            <div class="ch-text"><p class="ch-kick" style="color:#22D3EE">01 · אישורי תשלום</p><h3 class="ch-h">אישור תשלום <span class="g">בהודעה אחת.</span></h3><p class="ch-sub">כותבים או מקליטים מי שילם, כמה ועל מה. מיבו מכין קובץ PDF מסודר עם שם העסק ומספר רץ, ואחרי האישור שלכם הלקוח מקבל אותו בוואטסאפ.</p></div>
+          </article>
+          <article class="ch" data-ch="1">
+            <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 10:40</small>
+          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>דנה בחרה שעה פנויה: יום שלישי, 11:00</p>
+          <p style="--n:1"><span class="tick">✓</span>אישרתם את הפגישה</p>
+          <p style="--n:2"><svg class="lg"><use href="#i-gcal"/></svg>הפגישה נרשמה ב-Google Calendar</p></div></div>
+            <div class="ch-text"><p class="ch-kick" style="color:#3B82F6">02 · פגישות ויומן</p><h3 class="ch-h">היומן מתמלא <span class="g">בלי טלפונים.</span></h3><p class="ch-sub">הלקוחות קובעים בעצמם מתוך השעות הפנויות שלכם, והפגישה נרשמת ב-Google Calendar. אפשר גם לבקש: "תקבע עם דנה ביום שלישי ב-11".</p></div>
+          </article>
+          <article class="ch" data-ch="2">
+            <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>הלקוחות שלכם</small>
+          <p style="--n:0"><span class="tick">מ</span>מיקה לוי · פילאטיס · כל 30 יום</p>
+          <p style="--n:1"><span class="tick">ד</span>דנה כהן · יוגה · כל שבועיים</p>
+          <p style="--n:2"><svg class="lg"><use href="#i-wa"/></svg>מיקה לא הגיעה מעל 30 יום</p></div></div>
+            <div class="ch-text"><p class="ch-kick" style="color:#4F46E5">03 · רשימת לקוחות</p><h3 class="ch-h">מיבו זוכר <span class="g">את הלקוחות.</span></h3><p class="ch-sub">מעבירים למיבו איש קשר, והוא נשמר כלקוח. מיבו זוכר כל כמה זמן כל לקוח מגיע, בשביל מה, ומי מזמן לא היה.</p></div>
+          </article>
+          <article class="ch" data-ch="3">
+            <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 14:02</small>
+          <p style="--n:0"><svg class="lg"><use href="#i-gcal"/></svg>מצא 12 לקוחות שלא הגיעו מעל 30 יום</p>
+          <p style="--n:1"><svg class="lg"><use href="#i-doc"/></svg>הציג לכם את ההודעה ואת רשימת הנמענים</p>
+          <p style="--n:2"><span class="tick">✓</span>אישרתם, וההודעה נשלחה ל-12</p></div></div>
+            <div class="ch-text"><p class="ch-kick" style="color:#DB2777">04 · תזכורות והצעות</p><h3 class="ch-h">לקוחות חוזרים <span class="g">בהודעה אחת.</span></h3><p class="ch-sub">מבקשים "תזכיר למי שלא הגיע מזמן לקבוע תור", רואים את ההודעה ואת רשימת הנמענים, ושולחים בלחיצה. רק ללקוחות שהסכימו לקבל הודעות.</p></div>
+          </article>
+          <article class="ch" data-ch="4">
+            <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 07:30</small>
+          <p style="--n:0"><svg class="lg"><use href="#i-gcal"/></svg>מצא 4 פגישות מחר והציג לכם אותן</p>
+          <p style="--n:1"><span class="tick">✓</span>אישרתם את הביטול</p>
+          <p style="--n:2"><svg class="lg"><use href="#i-wa"/></svg>כל לקוח קיבל הודעה וקישור למועד חדש</p></div></div>
+            <div class="ch-text"><p class="ch-kick" style="color:#EF4444">05 · ביטולים</p><h3 class="ch-h">יום שהתבטל, <span class="g">בלי בלגן.</span></h3><p class="ch-sub">חולים או נתקעתם? מבקשים "תבטל לי את מחר", רואים את רשימת הפגישות ומאשרים בלחיצה. כל לקוח מקבל הודעה וקישור לקביעת מועד חדש.</p></div>
+          </article>
+          <article class="ch" data-ch="5">
+            <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>בקרוב</small>
+          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>קישור לתשלום נשלח ללקוח בוואטסאפ</p>
+          <p style="--n:1"><svg class="lg"><use href="#i-bit"/></svg>הלקוח שילם בלחיצה</p>
+          <p style="--n:2"><svg class="lg"><use href="#i-doc"/></svg>אישור התשלום יצא אליו</p></div></div>
+            <div class="ch-text"><p class="ch-kick" style="color:#F59E0B">06 · תשלום בקישור</p><h3 class="ch-h">תשלום בקישור, <span class="g">בקרוב.</span></h3><p class="ch-sub">קישור לתשלום בביט, ב-Apple Pay או ב-Google Pay, שהלקוח מקבל בוואטסאפ ומשלם בלחיצה. עדיין לא זמין.</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack wrap" id="tools">
+    <span class="eyebrow kick" data-r>נסו בעצמכם</span>
+    <h2 data-r>לחצו ותראו: <span class="g">ככה זה נראה בוואטסאפ.</span></h2>
     <div class="grid">
       <article class="card">
         <div class="pic rel" style="--lx:100%; --ly:100%; --mx:0%; --my:0%">
@@ -412,68 +615,13 @@
 
   <section class="charge wrap">
     <svg class="shield" viewBox="0 0 24 24" aria-hidden="true" data-r><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FBF95"/><stop offset=".55" stop-color="#12251F"/></linearGradient></defs><path d="M12 2.500l8 3v6.200c0 4.700-3.200 8.400-8 9.800-4.800-1.400-8-5.100-8-9.800V5.500z" fill="url(#sh)"/><path d="M8.300 12.200l2.700 2.700 4.900-5.400" fill="none" stroke="#E2F27C" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="eyebrow kick" data-r>אתם מחליטים</span>
     <h2 data-r>שום דבר לא נשלח <span class="g">בלי אישור שלכם.</span></h2>
     <p class="lead" data-r>מיבו עושה את העבודה. אתם מאשרים.</p>
     <div class="three" data-r>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.500 12.300l2.400 2.400 4.600-5"/></svg><h3>שום דבר לא יוצא בלי אישור</h3><p>אישור תשלום, פגישה, ביטול או הודעה ללקוחות: מיבו מציג לכם סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.500A2.500 2.500 0 017.500 4h9A2.500 2.500 0 0119 6.500v6a2.500 2.500 0 01-2.500 2.500H11l-4 3.500V15a2.500 2.500 0 01-2-2.500z"/></svg><h3>רק ללקוחות שהסכימו</h3><p>תזכורות והצעות נשלחות רק למי שהסכים לקבל הודעות, וכל לקוח יכול להשיב "הסר" ולצאת מהרשימה.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l2.600-2.600a4 4 0 00-5.700-5.700l-.9.9"/><path d="M14 10a4 4 0 00-5.700 0l-2.600 2.600a4 4 0 005.700 5.700l.9-.9"/></svg><h3>אתם בוחרים למה לחבר אותו</h3><p>מחברים את Google Calendar רק אם רוצים, ואפשר לנתק בכל רגע. מיבו לא נוגע במה שלא חיברתם.</p></div>
-    </div>
-  </section>
-
-  <section class="work-sec wrap" id="features">
-    <h2 data-r>מה אפשר <span class="g">לבקש ממיבו.</span></h2>
-    <div class="tabs" data-r>
-      <button type="button" aria-pressed="true" aria-controls="t-pay">אישורי תשלום</button>
-      <button type="button" aria-pressed="false" aria-controls="t-meet">פגישות ויומן</button>
-      <button type="button" aria-pressed="false" aria-controls="t-clients">רשימת לקוחות</button>
-      <button type="button" aria-pressed="false" aria-controls="t-remind">תזכורות והצעות</button>
-      <button type="button" aria-pressed="false" aria-controls="t-cancel">ביטולים</button>
-      <button type="button" aria-pressed="false" aria-controls="t-link">תשלום בקישור <i class="soon">בקרוב</i></button>
-    </div>
-    <div class="stage" data-r>
-      <div id="t-pay">
-        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 09:12</small>
-          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>הקלטתם: דנה כהן שילמה 450 ₪ על ייעוץ</p>
-          <p style="--n:1"><svg class="lg"><use href="#i-doc"/></svg>אישור תשלום מוכן ומחכה ללחיצה שלכם</p>
-          <p style="--n:2"><span class="tick">✓</span>אישרתם, והקובץ נשלח לדנה בוואטסאפ</p></div>
-        <p class="say"><b>אישור תשלום בהודעה אחת.</b> כותבים או מקליטים מי שילם, כמה ועל מה. מיבו מכין קובץ PDF מסודר עם שם העסק ומספר רץ, ואחרי האישור שלכם הלקוח מקבל אותו בוואטסאפ.</p>
-      </div>
-      <div id="t-meet" hidden>
-        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 10:40</small>
-          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>דנה בחרה שעה פנויה: יום שלישי, 11:00</p>
-          <p style="--n:1"><span class="tick">✓</span>אישרתם את הפגישה</p>
-          <p style="--n:2"><svg class="lg"><use href="#i-gcal"/></svg>הפגישה נרשמה ב-Google Calendar</p></div>
-        <p class="say"><b>היומן מתמלא בלי טלפונים.</b> הלקוחות קובעים בעצמם מתוך השעות הפנויות שלכם, והפגישה נרשמת ב-Google Calendar. אפשר גם לבקש: "תקבע עם דנה ביום שלישי ב-11".</p>
-      </div>
-      <div id="t-clients" hidden>
-        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>הלקוחות שלכם</small>
-          <p style="--n:0"><span class="tick">מ</span>מיקה לוי · פילאטיס · כל 30 יום</p>
-          <p style="--n:1"><span class="tick">ד</span>דנה כהן · יוגה · כל שבועיים</p>
-          <p style="--n:2"><svg class="lg"><use href="#i-wa"/></svg>מיקה לא הגיעה מעל 30 יום</p></div>
-        <p class="say"><b>מיבו זוכר את הלקוחות.</b> מעבירים למיבו איש קשר, והוא נשמר כלקוח. מיבו זוכר כל כמה זמן כל לקוח מגיע, בשביל מה, ומי מזמן לא היה.</p>
-      </div>
-      <div id="t-remind" hidden>
-        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 14:02</small>
-          <p style="--n:0"><svg class="lg"><use href="#i-gcal"/></svg>מצא 12 לקוחות שלא הגיעו מעל 30 יום</p>
-          <p style="--n:1"><svg class="lg"><use href="#i-doc"/></svg>הציג לכם את ההודעה ואת רשימת הנמענים</p>
-          <p style="--n:2"><span class="tick">✓</span>אישרתם, וההודעה נשלחה ל-12</p></div>
-        <p class="say"><b>לקוחות חוזרים בהודעה אחת.</b> מבקשים "תזכיר למי שלא הגיע מזמן לקבוע תור", רואים את ההודעה ואת רשימת הנמענים, ושולחים בלחיצה. רק ללקוחות שהסכימו לקבל הודעות.</p>
-      </div>
-      <div id="t-cancel" hidden>
-        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 07:30</small>
-          <p style="--n:0"><svg class="lg"><use href="#i-gcal"/></svg>מצא 4 פגישות מחר והציג לכם אותן</p>
-          <p style="--n:1"><span class="tick">✓</span>אישרתם את הביטול</p>
-          <p style="--n:2"><svg class="lg"><use href="#i-wa"/></svg>כל לקוח קיבל הודעה וקישור למועד חדש</p></div>
-        <p class="say"><b>יום שהתבטל, בלי בלגן.</b> חולים או נתקעתם? מבקשים "תבטל לי את מחר", רואים את רשימת הפגישות ומאשרים בלחיצה. כל לקוח מקבל הודעה וקישור לקביעת מועד חדש.</p>
-      </div>
-      <div id="t-link" hidden>
-        <div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>בקרוב</small>
-          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>קישור לתשלום נשלח ללקוח בוואטסאפ</p>
-          <p style="--n:1"><svg class="lg"><use href="#i-bit"/></svg>הלקוח שילם בלחיצה</p>
-          <p style="--n:2"><svg class="lg"><use href="#i-doc"/></svg>אישור התשלום יצא אליו</p></div>
-        <p class="say"><b>תשלום בקישור, בקרוב.</b> קישור לתשלום בביט, ב-Apple Pay או ב-Google Pay, שהלקוח מקבל בוואטסאפ ומשלם בלחיצה. עדיין לא זמין.</p>
-      </div>
     </div>
   </section>
 
@@ -502,6 +650,7 @@
   </section>
 
   <section class="end rel night">
+    <i class="end-halo" aria-hidden="true"></i>
     <div class="wrap">
       <h2>רוצים לנסות? <span class="g">מיבו מחכה לכם.</span></h2>
       <p>ההרשמה לוקחת דקה, והכול קורה בוואטסאפ שכבר יש לכם.</p>
@@ -522,8 +671,66 @@
 
 <script>
   // Set the bot's WhatsApp number (digits only, e.g. 9725XXXXXXXX) and the buttons open a chat with it.
-  var dock = document.getElementById("dock");
-  addEventListener("scroll", function () { dock.classList.toggle("on", scrollY > 600 && scrollY + innerHeight < document.documentElement.scrollHeight - 420); }, { passive: true });
+  // ---- Scroll-driven motion: the hero conversation, the ring of abilities, the steps line and the floating buttons ----
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var all = function (sel) { return [].slice.call(document.querySelectorAll(sel)); };
+    var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 880px)");
+    var VH = innerHeight, dock = $("dock");
+    var hsPin = $("hsPin"), hs = $("hs"), hsScroll = $("hsScroll"), hsInner = hsScroll.firstElementChild, tEls = all("[data-t]"), tNow = 0;
+    var stage = $("stage"), arcs = all("#ring [data-arc]"), chs = all("[data-ch]"), labs = all("[data-lab]"), NA = arcs.length, STEP = 360 / NA;
+    var dayList = $("dayList"), dayFill = $("dayFill"), days = all("[data-day]");
+
+    function setT(n) { if (n === tNow) return; tNow = n; tEls.forEach(function (el) { el.classList.toggle("on", n >= +el.getAttribute("data-t")); }); }
+
+    function paint() {
+      var y = scrollY, pinned = wide.matches && !still;
+      dock.classList.toggle("on", y > VH * 0.7 && y + VH < document.documentElement.scrollHeight - 420);
+
+      // hero: the scroll plays the conversation, and the chat follows its newest message
+      var q;
+      if (still) q = 1;
+      else if (pinned) { var pr = hsPin.getBoundingClientRect(); q = clamp((76 - pr.top) / Math.max(1, pr.height - hs.offsetHeight), 0, 1); }
+      else q = clamp((VH * 0.75 - hsScroll.getBoundingClientRect().top) / (VH * 0.5), 0, 1);
+      setT(1 + Math.floor(q * 8.99));
+      var last = hsInner.querySelectorAll(".on"); last = last[last.length - 1];
+      hsInner.style.transform = still || !last ? "" : "translateY(" + -Math.max(0, last.offsetTop + last.offsetHeight + 40 - hsScroll.clientHeight) + "px)";
+
+      // the ring: one arc per ability, and the matching card and words fade in and out
+      if (pinned) {
+        var r = stage.getBoundingClientRect(), seg = clamp(-r.top / Math.max(1, stage.offsetHeight - VH), 0, 1) * NA;
+        var close = clamp((seg - (NA - 0.45)) / 0.45, 0, 1), gap = 4 * (1 - close), len = (STEP - gap) / 3.6, act = Math.min(NA - 1, Math.floor(seg));
+        arcs.forEach(function (c, k) {
+          c.style.strokeDasharray = (len * clamp((seg - k) / 0.55, 0, 1)).toFixed(3) + " 100";
+          c.style.transform = "rotate(" + (-90 + k * STEP + gap / 2) + "deg)";
+        });
+        labs.forEach(function (l, k) { l.style.opacity = k === act ? 1 : (k < act ? 0.65 : 0.3); });
+        chs.forEach(function (el, k) {
+          var a = k === 0 ? 1 : clamp((seg - k) / 0.14, 0, 1), b = k === NA - 1 ? 1 : clamp((k + 1 - seg) / 0.14, 0, 1), o = Math.min(a, b);
+          el.style.opacity = o;
+          el.style.transform = "translateY(" + ((1 - a) * 28 - (1 - b) * 28).toFixed(1) + "px)";
+          el.style.visibility = o < 0.01 ? "hidden" : "visible";
+        });
+      } else chs.forEach(function (el) { el.style.opacity = el.style.transform = el.style.visibility = ""; });
+
+      // the steps: the line fills, and each step lights up as the line reaches it
+      var dr = dayList.getBoundingClientRect(), dp = still ? 1 : clamp((VH * 0.62 - dr.top) / dr.height, 0, 1);
+      dayFill.style.transform = "scaleY(" + dp.toFixed(3) + ")";
+      days.forEach(function (li, i) {
+        var t = clamp((dp * days.length - i) * 1.6, 0, 1), d = li.querySelector(".dot");
+        li.style.opacity = (0.28 + 0.72 * t).toFixed(3);
+        li.style.transform = "translateX(" + ((1 - t) * -12).toFixed(1) + "px)";
+        d.style.background = t > 0.6 ? d.getAttribute("data-dot") : "#fff";
+        d.style.transform = "scale(" + (t > 0.6 ? 1.15 : 1) + ")";
+      });
+    }
+    var raf = 0;
+    function schedule() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; paint(); }); }
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", function () { VH = innerHeight; schedule(); });
+    paint();
+  })();
   var BOT_NUMBER = "15551484068";
   if (BOT_NUMBER) document.querySelectorAll(".join").forEach(function (a) {
     a.href = "https://wa.me/" + BOT_NUMBER + "?text=" + encodeURIComponent("הרשמה ");
@@ -622,15 +829,6 @@
   })();
 
   // use-case buttons: show the one picked
-  var tabs = document.querySelectorAll(".tabs button");
-  tabs.forEach(function (b) {
-    b.addEventListener("click", function () {
-      tabs.forEach(function (o) {
-        o.setAttribute("aria-pressed", o === b);
-        document.getElementById(o.getAttribute("aria-controls")).hidden = o !== b;
-      });
-    });
-  });
 </script>
 </body>
 </html>
