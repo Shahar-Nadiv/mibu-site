@@ -280,19 +280,10 @@
   .day-list .num { padding-top:7px; }
   .dot { position:absolute; inset-inline-start:-30px; top:36px; width:12px; height:12px; border-radius:50%; background:#fff; box-shadow:0 0 0 2px var(--line); transition:background .3s, transform .3s; }
 
-  /* ---- Mibu in numbers: soft grey cards, each a big figure, a line, and a scrap of chat ---- */
-  .cases { padding-block:clamp(96px, 12vw, 170px) 0; }
-  .cases-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; margin-top:48px; }
-  .case { border-radius:32px; background:var(--soft); padding:28px; display:flex; flex-direction:column; gap:22px; transition:transform .5s var(--ease), box-shadow .5s; }
-  .case:hover { transform:translateY(-4px); box-shadow:0 30px 60px -30px rgba(30,20,80,.3); }
-  .case-top { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:14px; font-weight:600; }
-  .case-top span { font-size:11px; font-weight:500; letter-spacing:.08em; color:#6E6E78; }
-  .case-stat { font-size:clamp(64px, 8vw, 88px); line-height:.95; font-weight:600; letter-spacing:-.06em; }
-  .case-line { margin-top:12px; font-size:19px; line-height:1.3; font-weight:500; letter-spacing:-.02em; }
+  /* a scrap of WhatsApp chat inside a card */
   .case-chat { border-radius:18px; background:#EFEAE2; padding:11px; display:flex; flex-direction:column; gap:5px; font-size:13px; line-height:1.35; }
   .case-chat .o { align-self:flex-end; background:var(--out); padding:6px 10px; border-radius:12px; border-start-end-radius:3px; }
   .case-chat .i { align-self:flex-start; background:#fff; padding:6px 10px; border-radius:12px; border-start-start-radius:3px; }
-  .case-note { margin-top:auto; font-size:15px; line-height:1.45; color:var(--muted); }
 
   /* ---- connections: logos on a ring around a small chat. They arrive one by one as you scroll, then the ring
      takes turns lighting each one up, and the chat in the middle shows what that connection does. ---- */
@@ -322,8 +313,9 @@
   .orbit-conn.later b::after { background:#D4D4D8; }
   .orbit-conn small { font-size:10.5px; color:#6E6E78; }
 
-  /* ---- the voice agent: a dark band. Pick a kind of business; the middle card plays a phone call, the card beside it
-     lists what Mibu knows about that business, and the other shows how you change it from WhatsApp. ---- */
+  /* ---- the voice agent: a dark band. Pick a kind of business and press the green button on the phone: it rings, and the call
+     plays with sound and captions. One card beside it lists what Mibu knows about that business; the other shows how you
+     change it from WhatsApp, and gets Mibu's summary once the call ends. ---- */
   .voice { position:relative; margin-top:clamp(96px, 12vw, 170px); background:var(--night); color:#F5F5F7; border-radius:44px; padding-block:clamp(96px, 12vw, 150px); overflow:hidden; }
   .vtabs { position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:2px; padding:3px; border-radius:26px; background:rgba(255,255,255,.08); margin:40px auto 0; width:fit-content; max-width:calc(100% - 40px); }
   .vtabs button { font:inherit; font-size:14px; font-weight:500; height:38px; padding:0 18px; border:0; border-radius:999px; background:transparent; color:#A1A1AA; cursor:pointer; transition:background .3s var(--ease), color .3s; }
@@ -339,22 +331,41 @@
   .vknow li b { font-weight:500; text-align:end; }
   .vman .case-chat { font-size:13.5px; color:var(--ink); }
   .vman p { color:#A1A1AA; font-size:14px; line-height:1.45; }
-  .vcall { position:relative; background:#fff; color:var(--ink); border-radius:28px; padding:20px; display:grid; gap:14px; box-shadow:0 0 0 1px rgba(255,255,255,.1), 0 50px 110px -30px rgba(93,50,208,.7); animation:v-in .6s var(--ease) both; }
-  .vcall-top { display:flex; align-items:center; gap:9px; font-size:13.5px; font-weight:600; }
-  .vcall-top small { font-weight:400; color:#6E6E78; direction:ltr; }
-  .vcall-top time { margin-inline-start:auto; font-size:12px; font-weight:500; color:#6E6E78; direction:ltr; }
-  .vlive { width:9px; height:9px; border-radius:50%; background:#10B981; box-shadow:0 0 0 4px rgba(16,185,129,.18); animation:v-pulse 1.6s ease-in-out infinite; }
-  .vwave { display:flex; align-items:center; justify-content:center; gap:4px; height:54px; border-radius:16px; background:var(--soft); direction:ltr; }
-  .vwave i { width:4px; height:34px; border-radius:2px; background:linear-gradient(180deg, #22D3EE, #DB2777 60%, #EA580C); transform:scaleY(.2); animation:v-wave 1.1s ease-in-out infinite alternate; animation-delay:calc(var(--i) * -.137s); }
-  .vlines { display:flex; flex-direction:column; gap:8px; min-height:214px; }
-  .vlines p { max-width:88%; padding:9px 13px; border-radius:16px; font-size:14.5px; line-height:1.4; animation:v-in .5s var(--ease) both; animation-delay:calc(var(--n) * 1.15s + .5s); }
-  .vlines small { display:block; font-size:11px; font-weight:500; letter-spacing:.04em; opacity:.6; margin-bottom:1px; }
+  .vphone { width:min(100%, 320px); justify-self:center; animation:v-in .6s var(--ease) both; box-shadow:0 0 0 1px rgba(255,255,255,.1), 0 60px 120px -30px rgba(93,50,208,.75); }
+  .vscr { display:flex; flex-direction:column; height:540px; background:#fff; color:var(--ink); }
+  .vp-top { display:grid; justify-items:center; gap:4px; padding:52px 16px 10px; text-align:center; transition:padding .4s var(--ease); }
+  .vp-top .avatar { width:76px; height:76px; font-size:24px; margin-bottom:8px; transition:width .4s var(--ease), height .4s var(--ease), font-size .4s; }
+  .vp-top b { font-size:20px; font-weight:600; letter-spacing:-.02em; }
+  .vp-status { font-size:13px; color:#6E6E78; direction:ltr; }
+  .vwave { display:flex; align-items:center; justify-content:center; gap:4px; height:40px; margin:0 16px; border-radius:14px; background:var(--soft); direction:ltr; opacity:0; transition:opacity .3s; }
+  .vwave i { width:4px; height:26px; border-radius:2px; background:linear-gradient(180deg, #22D3EE, #DB2777 60%, #EA580C); transform:scaleY(.15); transition:transform .3s; }
+  .vwave.on i { animation:v-wave .5s ease-in-out infinite alternate; animation-delay:calc(var(--i) * -.137s); }
+  .vlines { flex:1; min-height:0; display:flex; flex-direction:column; justify-content:flex-end; gap:7px; padding:10px 12px; overflow:hidden; }
+  .vlines p { display:none; max-width:90%; padding:8px 12px; border-radius:15px; font-size:14px; line-height:1.38; }
+  .vlines p.on { display:block; animation:v-in .45s var(--ease) both; }
+  .vlines small { display:block; font-size:10.5px; font-weight:500; letter-spacing:.04em; opacity:.6; }
   .vlines .c { align-self:flex-start; background:var(--soft); border-start-start-radius:4px; }
   .vlines .a { align-self:flex-end; background:var(--ink); color:#fff; border-start-end-radius:4px; }
-  .vout { justify-self:start; display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:#0B6B3A; background:#DCFCE7; border-radius:999px; padding:6px 13px; animation:v-in .5s var(--ease) both; animation-delay:calc(var(--n) * 1.15s + .5s); }
+  .vout { align-self:center; display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:#0B6B3A; background:#DCFCE7; border-radius:999px; padding:6px 13px; margin-bottom:4px; animation:v-in .5s var(--ease) both; }
+  .vp-actions { display:grid; justify-items:center; gap:10px; padding:8px 16px 22px; }
+  .vp-call { width:64px; height:64px; border:0; border-radius:50%; background:#22C55E; color:#fff; display:grid; place-items:center; cursor:pointer; transition:background .3s, transform .2s; }
+  .vp-call:hover { transform:scale(1.06); }
+  .vp-call svg { width:28px; height:28px; transition:transform .35s var(--ease); }
+  .vp-hint { font-size:13px; color:#6E6E78; text-align:center; max-width:16em; line-height:1.35; }
+  /* waiting for a tap: a ring spreads from the green button */
+  .vscr[data-state="idle"] .vp-call, .vscr[data-state="done"] .vp-call { animation:v-pulse 1.8s ease-out infinite; }
+  .vscr[data-state="idle"] .vlines { visibility:hidden; }
+  /* in a call: the picture shrinks, the sound wave shows, and the button turns into a red hang-up */
+  .vscr:not([data-state="idle"]) .vp-top { padding-top:44px; }
+  .vscr:not([data-state="idle"]) .vp-top .avatar { width:40px; height:40px; font-size:14px; margin-bottom:2px; }
+  .vscr[data-state="ringing"] .vwave, .vscr[data-state="live"] .vwave { opacity:1; }
+  .vscr[data-state="ringing"] .vp-call, .vscr[data-state="live"] .vp-call { background:#EF4444; }
+  .vscr[data-state="ringing"] .vp-call svg, .vscr[data-state="live"] .vp-call svg { transform:rotate(135deg); }
+  .vscr[data-state="ringing"] .vp-hint, .vscr[data-state="live"] .vp-hint { visibility:hidden; }
+  .vsum { display:grid; gap:8px; padding-top:14px; border-top:1px solid rgba(255,255,255,.08); animation:v-in .6s var(--ease) both; }
   @keyframes v-in { from { opacity:0; transform:translateY(12px) scale(.97); } }
   @keyframes v-wave { to { transform:scaleY(1); } }
-  @keyframes v-pulse { 50% { box-shadow:0 0 0 8px rgba(16,185,129,0); } }
+  @keyframes v-pulse { 0% { box-shadow:0 0 0 0 rgba(34,197,94,.5); } 100% { box-shadow:0 0 0 18px rgba(34,197,94,0); } }
 
   /* who it's for */
   .who-sec { padding-block:clamp(96px, 12vw, 170px) 0; text-align:center; }
@@ -417,8 +428,8 @@
     .card .txt { padding:22px 24px 28px; }
     .card .pic { height:470px; }
     .banner { padding:24px; border-radius:26px; }
-    .three, .runs ul, .faq, .cases-grid, .vscene { grid-template-columns:1fr; }
-    .vcall { order:-1; }
+    .three, .runs ul, .faq, .vscene { grid-template-columns:1fr; }
+    .vphone { order:-1; }
     .vtabs button { padding:0 12px; font-size:13.5px; }
     .orbit { width:min(100% - 50px, 340px); }
     .orb { font-size:0; gap:0; padding:5px; }
@@ -590,37 +601,6 @@
     </div>
   </section>
 
-  <section class="cases wrap" aria-labelledby="h-cases">
-    <span class="eyebrow kick" data-r>מיבו במספרים</span>
-    <h2 id="h-cases" data-r>קל להתחיל, <span class="g">קל להמשיך.</span></h2>
-    <div class="cases-grid">
-      <article class="case" data-r>
-        <div class="case-top">ההרשמה<span>מתחילים</span></div>
-        <div><div class="case-stat">דקה</div><p class="case-line">זה כל מה שלוקח להירשם ולהתחיל לעבוד</p></div>
-        <div class="case-chat"><div class="o">היי מיבו, נרשמתי באתר 👋</div><div class="i">נעים מאוד! בואו נחבר את היומן שלך.</div></div>
-        <p class="case-note">ממלאים שם, שם העסק ומספר עוסק, ושולחים למיבו הודעה אחת.</p>
-      </article>
-      <article class="case" data-r>
-        <div class="case-top">ההתקנה<span>בוואטסאפ</span></div>
-        <div><div class="case-stat">0</div><p class="case-line">אפליקציות להתקין וסיסמאות לזכור</p></div>
-        <div class="case-chat"><div class="o">תקבע עם דנה ביום שלישי ב-11</div><div class="i">הכנתי את הפגישה, והיא מחכה לאישור שלך.</div></div>
-        <p class="case-note">מיבו עובד בתוך הוואטסאפ שכבר יש לכם, בטקסט או בהודעה קולית.</p>
-      </article>
-      <article class="case" data-r>
-        <div class="case-top">היומן<span>תמיד פתוח</span></div>
-        <div><div class="case-stat">24/7</div><p class="case-line">הלקוחות קובעים תור בעצמם, גם כשאתם באמצע עבודה</p></div>
-        <div class="case-chat"><div class="i">דנה בחרה שעה פנויה: יום שלישי, 11:00</div></div>
-        <p class="case-note">הם בוחרים מתוך השעות הפנויות שלכם, והפגישה נרשמת ב-Google Calendar.</p>
-      </article>
-      <article class="case" data-r>
-        <div class="case-top">השליטה<span>אתם מחליטים</span></div>
-        <div><div class="case-stat">100%</div><p class="case-line">מההודעות ללקוחות יוצאות רק אחרי אישור שלכם</p></div>
-        <div class="case-chat"><div class="i">לשלוח לדנה שהפגישה נקבעה?</div><div class="o">אשר ושלח</div></div>
-        <p class="case-note">מיבו מציג סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p>
-      </article>
-    </div>
-  </section>
-
   <section class="orbit-sec wrap" id="tools">
     <div class="orbit-wrap">
       <div class="orbit-head" data-r>
@@ -654,28 +634,56 @@
     <div class="mods-head wrap" data-r>
       <span class="eyebrow">סוכן קולי · בקרוב</span>
       <h2>עונה לטלפון בשבילכם.</h2>
-      <p>כשאתם באמצע עבודה, מיבו עונה לשיחות. הוא מכיר את השעות, המחירים והיומן של העסק שלכם, קובע ללקוחות ושולח לכם סיכום. כל עסק והפרטים שלו.</p>
+      <p>כשאתם באמצע עבודה, מיבו עונה לשיחות. הוא מכיר את השעות, המחירים והיומן של העסק שלכם, קובע ללקוחות ושולח לכם סיכום. בחרו עסק, והתקשרו אליו.</p>
     </div>
     <div class="vtabs" id="vtabs" role="group" aria-label="סוג העסק"><button type="button" aria-pressed="true" aria-controls="v-0">מספרה</button><button type="button" aria-pressed="false" aria-controls="v-1">מסעדה</button><button type="button" aria-pressed="false" aria-controls="v-2">סטודיו</button><button type="button" aria-pressed="false" aria-controls="v-3">בעל מקצוע</button></div>
       <div class="vscene wrap" id="v-0">
         <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: תורים</span><ul><li><span>שעות פתיחה</span><b>א׳–ה׳, 9:00–19:00</b></li><li><span>תספורת</span><b>₪80</b></li><li><span>תספורת וזקן</span><b>₪110</b></li><li><span>התור הפנוי הבא</span><b>היום, 16:30</b></li></ul></div>
-        <div class="vcall"><div class="vcall-top"><span class="vlive"></span>שיחה נכנסת <small>054-•••-4821</small><time>00:42</time></div><div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i></div><div class="vlines"><p class="c" style="--n:0"><small>מתקשר/ת</small>היי, יש תור לתספורת היום?</p><p class="a" style="--n:1"><small>מיבו</small>יש היום ב-16:30 או ב-18:00. מה נוח לך?</p><p class="c" style="--n:2"><small>מתקשר/ת</small>16:30 מעולה.</p><p class="a" style="--n:3"><small>מיבו</small>קבעתי לך תספורת היום ב-16:30. אשלח אישור בוואטסאפ.</p></div><span class="vout" style="--n:4">✓ התור נרשם ביומן</span></div>
-        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">מחר אני סוגר ב-15:00</div><div class="i">עודכן. מי שיתקשר מחר ישמע שסוגרים ב-15:00.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p></div>
+        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
+          <span class="notch"></span>
+          <div class="vp-top"><span class="avatar">יו</span><b>מספרת יוסי</b><span class="vp-status" data-idle="03-555-0142">03-555-0142</span></div>
+          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
+          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>מספרת יוסי, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>היי, יש תור לתספורת היום?</p><p class="a"><small>מיבו</small>יש היום ב-16:30 או ב-18:00. מה נוח לך?</p><p class="c"><small>אתם</small>ארבע וחצי מעולה.</p><p class="a"><small>מיבו</small>קבעתי לך תספורת היום ב-16:30. אשלח לך אישור בוואטסאפ.</p></div>
+          <span class="vout" hidden>✓ התור נרשם ביומן</span>
+          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל מספרת יוסי"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
+        </div></div>
+        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">מחר אני סוגר ב-15:00</div><div class="i">עודכן. מי שיתקשר מחר ישמע שסוגרים ב-15:00.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוח התקשר וקבע תספורת להיום ב-16:30. הוספתי ליומן.</div></div></div></div>
       </div>
       <div class="vscene wrap" id="v-1" hidden>
         <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: תפריט</span><ul><li><span>שעות פתיחה</span><b>כל יום עד 23:00</b></li><li><span>חומוס מלא</span><b>₪38</b></li><li><span>שקשוקה</span><b>₪46</b></li><li><span>משלוחים</span><b>עד 5 ק״מ</b></li></ul></div>
-        <div class="vcall"><div class="vcall-top"><span class="vlive"></span>שיחה נכנסת <small>052-•••-1907</small><time>00:42</time></div><div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i></div><div class="vlines"><p class="c" style="--n:0"><small>מתקשר/ת</small>יש לכם מנות טבעוניות?</p><p class="a" style="--n:1"><small>מיבו</small>כן: חומוס מלא, סלט קצוץ ומג׳דרה. לשמור לכם שולחן?</p><p class="c" style="--n:2"><small>מתקשר/ת</small>כן, לשניים ב-20:00.</p><p class="a" style="--n:3"><small>מיבו</small>שמרתי שולחן לשניים היום ב-20:00.</p></div><span class="vout" style="--n:4">✓ ההזמנה נרשמה ביומן</span></div>
-        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">נגמרה השקשוקה להיום</div><div class="i">עודכן. לא אציע שקשוקה עד מחר.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p></div>
+        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
+          <span class="notch"></span>
+          <div class="vp-top"><span class="avatar">מה</span><b>מסעדת השוק</b><span class="vp-status" data-idle="03-555-0178">03-555-0178</span></div>
+          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
+          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>מסעדת השוק, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>היי, יש לכם מנות טבעוניות?</p><p class="a"><small>מיבו</small>כן! יש חומוס מלא, סלט קצוץ ומג׳דרה. לשמור לכם שולחן?</p><p class="c"><small>אתם</small>כן, לשניים בשמונה בערב.</p><p class="a"><small>מיבו</small>שמרתי לכם שולחן לשניים, היום ב-20:00. נתראה!</p></div>
+          <span class="vout" hidden>✓ ההזמנה נרשמה ביומן</span>
+          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל מסעדת השוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
+        </div></div>
+        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">נגמרה השקשוקה להיום</div><div class="i">עודכן. לא אציע שקשוקה עד מחר.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוחה התקשרה ושמרה שולחן לשניים, היום ב-20:00.</div></div></div></div>
       </div>
       <div class="vscene wrap" id="v-2" hidden>
         <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: שיעורים</span><ul><li><span>פילאטיס</span><b>א׳ וג׳, 18:00</b></li><li><span>יוגה</span><b>ב׳ וד׳, 19:30</b></li><li><span>שיעור ניסיון</span><b>₪50</b></li><li><span>מקומות ביום ג׳</span><b>נשארו 3</b></li></ul></div>
-        <div class="vcall"><div class="vcall-top"><span class="vlive"></span>שיחה נכנסת <small>050-•••-3344</small><time>00:42</time></div><div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i></div><div class="vlines"><p class="c" style="--n:0"><small>מתקשר/ת</small>מתי יש פילאטיס למתחילות?</p><p class="a" style="--n:1"><small>מיבו</small>בימי ראשון ושלישי ב-18:00. ביום שלישי נשארו 3 מקומות.</p><p class="c" style="--n:2"><small>מתקשר/ת</small>תרשום אותי לשלישי.</p><p class="a" style="--n:3"><small>מיבו</small>נרשמת לשיעור ניסיון ביום שלישי ב-18:00, ₪50.</p></div><span class="vout" style="--n:4">✓ ההרשמה נשמרה, ונשלחה תזכורת</span></div>
-        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">תוסיף יוגה ביום שישי ב-9:00</div><div class="i">נוסף. אציע אותו למי שמתקשר.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p></div>
+        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
+          <span class="notch"></span>
+          <div class="vp-top"><span class="avatar">סנ</span><b>סטודיו נועה</b><span class="vp-status" data-idle="03-555-0116">03-555-0116</span></div>
+          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
+          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>סטודיו נועה, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>היי, מתי יש פילאטיס למתחילות?</p><p class="a"><small>מיבו</small>יש שיעור ביום ראשון וביום שלישי, ב-18:00. ביום שלישי נשארו 3 מקומות.</p><p class="c"><small>אתם</small>מעולה, תרשום אותי ליום שלישי.</p><p class="a"><small>מיבו</small>נרשמת לשיעור ניסיון ביום שלישי ב-18:00. המחיר ₪50.</p></div>
+          <span class="vout" hidden>✓ ההרשמה נשמרה ביומן</span>
+          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל סטודיו נועה"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
+        </div></div>
+        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">תוסיף יוגה ביום שישי ב-9:00</div><div class="i">נוסף. אציע אותו למי שמתקשר.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוחה חדשה נרשמה לשיעור ניסיון בפילאטיס, יום שלישי ב-18:00.</div></div></div></div>
       </div>
       <div class="vscene wrap" id="v-3" hidden>
         <div class="vcard vknow"><span class="eyebrow">מה מיבו יודע: מחירון</span><ul><li><span>תליית טלוויזיה</span><b>₪250</b></li><li><span>החלפת ברז</span><b>₪180</b></li><li><span>ביקור והצעת מחיר</span><b>חינם</b></li><li><span>אזור שירות</span><b>השרון</b></li></ul></div>
-        <div class="vcall"><div class="vcall-top"><span class="vlive"></span>שיחה נכנסת <small>053-•••-7712</small><time>00:42</time></div><div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i></div><div class="vlines"><p class="c" style="--n:0"><small>מתקשר/ת</small>כמה עולה לתלות טלוויזיה?</p><p class="a" style="--n:1"><small>מיבו</small>תליית טלוויזיה עולה ₪250, כולל חומרים. מתי נוח לך?</p><p class="c" style="--n:2"><small>מתקשר/ת</small>יום חמישי בבוקר.</p><p class="a" style="--n:3"><small>מיבו</small>קבעתי ליום חמישי ב-9:00. תקבל הודעה עם הפרטים.</p></div><span class="vout" style="--n:4">✓ העבודה נרשמה ביומן</span></div>
-        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">תעלה את תליית הטלוויזיה ל-280</div><div class="i">עודכן. המחיר החדש: ₪280.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p></div>
+        <div class="bezel vphone"><div class="screen vscr" data-state="idle">
+          <span class="notch"></span>
+          <div class="vp-top"><span class="avatar">אה</span><b>אבי הנדימן</b><span class="vp-status" data-idle="03-555-0193">03-555-0193</span></div>
+          <div class="vwave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
+          <div class="vlines" aria-live="polite"><p class="a"><small>מיבו</small>אבי הנדימן, שלום! איך אפשר לעזור?</p><p class="c"><small>אתם</small>שלום, כמה עולה לתלות טלוויזיה?</p><p class="a"><small>מיבו</small>תליית טלוויזיה עולה ₪250, כולל חומרים. מתי נוח לך?</p><p class="c"><small>אתם</small>יום חמישי בבוקר.</p><p class="a"><small>מיבו</small>קבעתי ליום חמישי ב-9:00. תקבל הודעה עם כל הפרטים.</p></div>
+          <span class="vout" hidden>✓ העבודה נרשמה ביומן</span>
+          <div class="vp-actions"><button type="button" class="vp-call" aria-label="התקשרו אל אבי הנדימן"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11.400 11.400 0 003.600.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1 11.400 11.400 0 00.57 3.600 1 1 0 01-.25 1z"/></svg></button><span class="vp-hint">לחצו כדי להתקשר, ותשמעו את מיבו עונה</span></div>
+        </div></div>
+        <div class="vcard vman" style="animation-delay:.12s"><span class="eyebrow">מעדכנים בוואטסאפ</span><div class="case-chat"><div class="o">תעלה את תליית הטלוויזיה ל-280</div><div class="i">עודכן. המחיר החדש: ₪280.</div></div><p>בלי מסכים ובלי הגדרות. כותבים למיבו, והסוכן הקולי כבר יודע.</p><div class="vsum" hidden><span class="eyebrow">אחרי השיחה, אצלכם בוואטסאפ</span><div class="case-chat"><div class="i">📞 לקוח קבע תליית טלוויזיה ליום חמישי ב-9:00, ₪250.</div></div></div></div>
       </div>
   </section>
 
@@ -886,18 +894,77 @@
       })(t0);
     }
   })();
-  // the voice agent: pick a kind of business. Until you pick one, the scenes take turns while the section is on screen.
+  // ---- the voice agent: pick a kind of business and call it. The call is five recorded lines (site/audio, made by
+  // scripts/site_voice_demo.py), played one after another with their captions; Mibu speaks first. ----
   (function () {
-    var tabs = [].slice.call(document.querySelectorAll("#vtabs button")), voice = document.getElementById("voice"), cur = 0;
-    function show(k) {
-      cur = k;
-      tabs.forEach(function (b, i) { b.setAttribute("aria-pressed", i === k); document.getElementById(b.getAttribute("aria-controls")).hidden = i !== k; });
+    var tabs = [].slice.call(document.querySelectorAll("#vtabs button")), scenes = tabs.map(function (b) { return document.getElementById(b.getAttribute("aria-controls")); });
+    var cur = 0, audio = null, timers = [], ctx = null;
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function part(k, sel) { return scenes[k].querySelector(sel); }
+    function setState(k, state) {
+      var status = part(k, ".vp-status");
+      part(k, ".vscr").setAttribute("data-state", state);
+      status.textContent = state === "ringing" ? "מחייג…" : state === "done" ? "השיחה הסתיימה" : state === "idle" ? status.getAttribute("data-idle") : "00:00";
+      part(k, ".vp-call").setAttribute("aria-label", state === "ringing" || state === "live" ? "ניתוק" : "התקשרו");
+      part(k, ".vp-hint").textContent = state === "done" ? "רוצים לשמוע שוב? התקשרו" : "לחצו כדי להתקשר, ותשמעו את מיבו עונה";
     }
-    var auto = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : setInterval(function () {
-      var r = voice.getBoundingClientRect();
-      if (r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4) show((cur + 1) % tabs.length);
-    }, 8000);
-    tabs.forEach(function (b, i) { b.addEventListener("click", function () { clearInterval(auto); show(i); }); });
+    function stop(k, state) {
+      timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = [];
+      if (audio) { audio.onended = audio.onerror = null; audio.pause(); audio = null; }
+      part(k, ".vwave").classList.remove("on");
+      if (state === "idle") {
+        [].forEach.call(scenes[k].querySelectorAll(".vlines p"), function (p) { p.classList.remove("on"); });
+        part(k, ".vout").hidden = true; part(k, ".vsum").hidden = true;
+      }
+      setState(k, state);
+    }
+    // the ringing tone: two short beeps, made here so there is nothing to download
+    function ring() {
+      try {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.55].forEach(function (at) {
+          var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
+          o.frequency.value = 425; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.07, t + 0.03); g.gain.setValueAtTime(0.07, t + 0.36); g.gain.linearRampToValueAtTime(0.0001, t + 0.4);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.42);
+        });
+      } catch (e) { /* no sound engine: the call still plays */ }
+    }
+    function say(k, i) {
+      var lines = scenes[k].querySelectorAll(".vlines p"), wave = part(k, ".vwave");
+      if (i >= lines.length) {  // the call is over: the result, and Mibu's summary to the owner
+        stop(k, "done"); part(k, ".vout").hidden = false; part(k, ".vsum").hidden = false;
+        return;
+      }
+      lines[i].classList.add("on"); wave.classList.add("on");
+      var next = function () { wave.classList.remove("on"); later(function () { say(k, i + 1); }, 380); };
+      var a = audio = new Audio("audio/v" + k + "-" + i + ".mp3");
+      // no sound (blocked, or the file did not load): keep the captions moving at reading speed. Not after a hang-up.
+      var silent = function () { if (audio !== a) return; a.onerror = a.onended = null; later(next, 900 + lines[i].textContent.length * 55); };
+      a.onended = next; a.onerror = silent;
+      var playing = a.play(); if (playing && playing.catch) playing.catch(silent);
+    }
+    function call(k) {
+      stop(k, "idle"); setState(k, "ringing"); ring();
+      new Audio("audio/v" + k + "-0.mp3").preload = "auto";
+      later(function () {
+        setState(k, "live");
+        var t0 = Date.now(), status = part(k, ".vp-status");
+        timers.push(setInterval(function () { var sec = Math.floor((Date.now() - t0) / 1000); status.textContent = "00:" + (sec < 10 ? "0" : "") + sec; }, 500));
+        say(k, 0);
+      }, 1300);
+    }
+    scenes.forEach(function (sc, k) {
+      part(k, ".vp-call").addEventListener("click", function () {
+        var state = part(k, ".vscr").getAttribute("data-state");
+        if (state === "ringing" || state === "live") stop(k, "idle"); else call(k);
+      });
+    });
+    tabs.forEach(function (b, k) {
+      b.addEventListener("click", function () {
+        stop(cur, "idle"); cur = k;
+        tabs.forEach(function (o, i) { o.setAttribute("aria-pressed", i === k); scenes[i].hidden = i !== k; });
+      });
+    });
   })();
   var BOT_NUMBER = "15551484068";
   if (BOT_NUMBER) document.querySelectorAll(".join").forEach(function (a) {
