@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Look: near-black type on white, a colour gradient on the last words of each headline, pill buttons, soft grey cards and two dark bands. */
+  /* Look: near-black type on white, deep purple on the last words of each headline, pill buttons, soft grey cards and two dark bands. */
   :root { --ink:#0B0B0F; --muted:#52525B; --bg:#FFFFFF; --soft:#F5F5F7; --line:rgba(11,11,15,.09); --night:#07060B;
           --shade:0 1px 2px rgba(11,11,15,.04), 0 30px 60px -36px rgba(11,11,15,.28);
-          --g:linear-gradient(100deg, #0891B2 0%, #DB2777 58%, #EA580C 100%); --g-night:linear-gradient(100deg, #22D3EE 0%, #F472B6 58%, #FB923C 100%);
+          --g:#180E30; --g-night:#C4B5FD;
           --mint:#A8EDCB; --lime:#E2F27C; --green:#0C7F5B;
           --out:#D9FDD3; --ok:#0E7A55; --r:24px; --ease:cubic-bezier(.2,.8,.2,1); }
   * { box-sizing:border-box; }
@@ -25,8 +25,8 @@
   h1, h2, h3 { font-weight:600; letter-spacing:-.04em; line-height:1.04; text-wrap:balance; }
   h2 { font-size:clamp(40px, 6.2vw, 88px); line-height:1; letter-spacing:-.045em; }
   /* the coloured words of a headline */
-  .g { background-image:var(--g); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.12em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
-  .night .g { background-image:var(--g-night); }
+  .g { color:var(--g); }
+  .night .g { color:var(--g-night); }  /* the deep purple would vanish on the dark bands */
   .night :focus-visible { outline-color:#fff; }
   :focus-visible { outline:2px solid var(--ink); outline-offset:3px; border-radius:6px; }
   .wrap { max-width:1180px; margin:0 auto; padding-inline:max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
