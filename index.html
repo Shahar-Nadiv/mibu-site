@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מיבו · עוזר אישי לעצמאיים</title>
-<meta name="description" content="מיבו מנהל לכם את העסק: פגישות, תשלומים, לקוחות. הכול בוואטסאפ.">
+<meta name="description" content="מיבו מנהל לכם את העסק: פגישות, לקוחות ותזכורות. הכול בוואטסאפ.">
 <meta name="theme-color" content="#C5EBD6">
 <script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,8 +128,6 @@
   .wi b { display:block; }
   .wi small { display:block; color:#6E6E78; font-size:12.5px; }
   .wcta { display:grid; place-items:center; height:34px; margin-top:8px; border-radius:10px; background:#F0F2F5; font-size:13px; font-weight:600; color:#0E7490; }
-  .wdoc { display:flex; align-items:center; gap:10px; width:86%; }
-  .wdoc .lg { width:30px; height:30px; padding:5px; border-radius:8px; background:#F0F2F5; }
   .inputbar { margin:0 12px 12px; height:42px; border-radius:14px; border:1px solid rgba(11,11,15,.09); background:#fff; display:flex; align-items:center; padding:0 14px; font-size:13px; color:#6E6E78; }
   .client { margin:0; position:relative; z-index:3; flex:none; width:min(100%, 300px); display:flex; flex-direction:column; align-items:center; gap:14px; }
   .bezel { width:100%; border-radius:48px; padding:9px; background:linear-gradient(160deg, #3A3A42, #16161B 35%, #26262D);
@@ -259,7 +257,7 @@
   .bigring-box svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
   @media (min-width:880px) and (prefers-reduced-motion:no-preference) {
     .js .mods { padding-bottom:0; }
-    .js .stage { height:calc(6 * 110vh); margin-top:48px; }
+    .js .stage { height:calc(4 * 110vh); margin-top:48px; }
     .js .stage-sticky { position:sticky; top:0; height:100vh; padding-block:64px 86px; overflow:hidden; }
     .js .stage-box { height:100%; }
     .js .bigring { display:flex; position:absolute; inset-inline-start:20px; top:0; bottom:0; width:calc((100% - 40px) * .54); flex-direction:column; align-items:center; justify-content:center; gap:28px; pointer-events:none; }
@@ -439,12 +437,10 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="i-wa" viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
         <symbol id="i-gcal" viewBox="0 0 24 24"><path fill="#4285F4" d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></symbol>
-        <symbol id="i-gpay" viewBox="0 0 24 24"><path fill="#3C4043" d="M3.963 7.235A3.963 3.963 0 00.422 9.419a3.963 3.963 0 000 3.559 3.963 3.963 0 003.541 2.184c1.07 0 1.97-.352 2.627-.957.748-.69 1.18-1.71 1.18-2.916a4.722 4.722 0 00-.07-.806H3.964v1.526h2.14a1.835 1.835 0 01-.79 1.205c-.356.241-.814.379-1.35.379-1.034 0-1.911-.697-2.225-1.636a2.375 2.375 0 010-1.517c.314-.94 1.191-1.636 2.225-1.636a2.152 2.152 0 011.52.594l1.132-1.13a3.808 3.808 0 00-2.652-1.033zm6.501.55v6.9h.886V11.89h1.465c.603 0 1.11-.196 1.522-.588a1.911 1.911 0 00.635-1.464 1.92 1.92 0 00-.635-1.456 2.125 2.125 0 00-1.522-.598zm2.427.85a1.156 1.156 0 01.823.365 1.176 1.176 0 010 1.686 1.171 1.171 0 01-.877.357H11.35V8.635h1.487a1.156 1.156 0 01.054 0zm4.124 1.175c-.842 0-1.477.308-1.907.925l.781.491c.288-.417.68-.626 1.175-.626a1.255 1.255 0 01.856.323 1.009 1.009 0 01.366.785v.202c-.34-.193-.774-.289-1.3-.289-.617 0-1.11.145-1.479.434-.37.288-.554.677-.554 1.165a1.476 1.476 0 00.525 1.156c.35.308.785.463 1.305.463.61 0 1.098-.27 1.465-.81h.038v.655h.848v-2.909c0-.61-.19-1.09-.568-1.44-.38-.35-.896-.525-1.551-.525zm2.263.154l1.946 4.422-1.098 2.38h.915L24 9.963h-.965l-1.368 3.391h-.02l-1.406-3.39zm-2.146 2.368c.494 0 .88.11 1.156.33 0 .372-.147.696-.44.973a1.413 1.413 0 01-.997.414 1.081 1.081 0 01-.69-.232.708.708 0 01-.293-.578c0-.257.12-.47.363-.647.24-.173.54-.26.9-.26Z"/></symbol>
-        <symbol id="i-apay" viewBox="0 0 24 24"><path fill="#000" d="M2.15 4.318a42.16 42.16 0 0 0-.454.003c-.15.005-.303.013-.452.04a1.44 1.44 0 0 0-1.06.772c-.07.138-.114.278-.14.43-.028.148-.037.3-.04.45A10.2 10.2 0 0 0 0 6.222v11.557c0 .07.002.138.003.207.004.15.013.303.04.452.027.15.072.291.142.429a1.436 1.436 0 0 0 .63.63c.138.07.278.115.43.142.148.027.3.036.45.04l.208.003h20.194l.207-.003c.15-.004.303-.013.452-.04.15-.027.291-.071.428-.141a1.432 1.432 0 0 0 .631-.631c.07-.138.115-.278.141-.43.027-.148.036-.3.04-.45.002-.07.003-.138.003-.208l.001-.246V6.221c0-.07-.002-.138-.004-.207a2.995 2.995 0 0 0-.04-.452 1.446 1.446 0 0 0-1.2-1.201 3.022 3.022 0 0 0-.452-.04 10.448 10.448 0 0 0-.453-.003zm0 .512h19.942c.066 0 .131.002.197.003.115.004.25.01.375.032.109.02.2.05.287.094a.927.927 0 0 1 .407.407.997.997 0 0 1 .094.288c.022.123.028.258.031.374.002.065.003.13.003.197v11.552c0 .065 0 .13-.003.196-.003.115-.009.25-.032.375a.927.927 0 0 1-.5.693 1.002 1.002 0 0 1-.286.094 2.598 2.598 0 0 1-.373.032l-.2.003H1.906c-.066 0-.133-.002-.196-.003a2.61 2.61 0 0 1-.375-.032c-.109-.02-.2-.05-.288-.094a.918.918 0 0 1-.406-.407 1.006 1.006 0 0 1-.094-.288 2.531 2.531 0 0 1-.032-.373 9.588 9.588 0 0 1-.002-.197V6.224c0-.065 0-.131.002-.197.004-.114.01-.248.032-.375.02-.108.05-.199.094-.287a.925.925 0 0 1 .407-.406 1.03 1.03 0 0 1 .287-.094c.125-.022.26-.029.375-.032.065-.002.131-.002.196-.003zm4.71 3.7c-.3.016-.668.199-.88.456-.191.22-.36.58-.316.918.338.03.675-.169.888-.418.205-.258.345-.603.308-.955zm2.207.42v5.493h.852v-1.877h1.18c1.078 0 1.835-.739 1.835-1.812 0-1.07-.742-1.805-1.808-1.805zm.852.719h.982c.739 0 1.161.396 1.161 1.089 0 .692-.422 1.092-1.164 1.092h-.979zm-3.154.3c-.45.01-.83.28-1.05.28-.235 0-.593-.264-.981-.257a1.446 1.446 0 0 0-1.23.747c-.527.908-.139 2.255.374 2.995.249.366.549.769.944.754.373-.014.52-.242.973-.242.454 0 .586.242.98.235.41-.007.667-.366.915-.733.286-.417.403-.82.41-.841-.007-.008-.79-.308-.797-1.209-.008-.754.615-1.113.644-1.135-.352-.52-.9-.578-1.09-.593a1.123 1.123 0 0 0-.092-.002zm8.204.397c-.99 0-1.606.533-1.652 1.256h.777c.072-.358.369-.586.845-.586.502 0 .803.266.803.711v.309l-1.097.064c-.951.054-1.488.484-1.488 1.184 0 .72.548 1.207 1.332 1.207.526 0 1.032-.281 1.264-.727h.019v.659h.788v-2.76c0-.803-.62-1.317-1.591-1.317zm1.94.072l1.446 4.009c0 .003-.073.24-.073.247-.125.41-.33.571-.711.571-.069 0-.206 0-.267-.015v.666c.06.011.267.019.335.019.83 0 1.226-.312 1.568-1.283l1.5-4.214h-.868l-1.012 3.259h-.015l-1.013-3.26zm-1.167 2.189v.316c0 .521-.45.917-1.024.917-.442 0-.731-.228-.731-.579 0-.342.278-.56.769-.593z"/></symbol>
         <symbol id="i-fb" viewBox="0 0 24 24"><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
         <symbol id="i-gads" viewBox="0 0 24 24"><path fill="#34A853" d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998z"/><path fill="#4285F4" d="M23.4641 16.9287L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644z"/><path fill="#FBBC04" d="M7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z"/></symbol>
-        <symbol id="i-bit" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#0FA3B1"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="11.5" fill="#fff">bit</text></symbol>
-        <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="#103B33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+        <symbol id="i-ppl" viewBox="0 0 24 24"><g fill="none" stroke="#103B33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.300 6 5.600M16 5.200a3.200 3.200 0 010 5.600M17.500 14.800c2.100.6 3.500 2.500 3.500 5.200"/></g></symbol>
+        <symbol id="i-call" viewBox="0 0 24 24"><path fill="none" stroke="#103B33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 006 6l1.500-2 4 1.500v3a2 2 0 01-2.200 2A16.500 16.500 0 014.500 5.700a2 2 0 012-2.200z"/></symbol>
   <defs><linearGradient id="g-mibu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2F27C"/><stop offset=".5" stop-color="#A8EDCB"/><stop offset="1" stop-color="#45C48F"/></linearGradient></defs>
   <symbol id="i-tov" viewBox="0 0 48 48"><path fill="url(#g-mibu)" stroke="#fff" stroke-width="1.5" d="M24 5c11.6 0 20 7.4 20 17.2 0 9.8-8.4 17.2-20 17.2-2.2 0-4.3-.3-6.3-.8L9.500 43.500c-1.300.7-2.800-.5-2.400-1.900l1.900-6.600C5.900 31.800 4 27.300 4 22.200 4 12.400 12.400 5 24 5z"/><ellipse class="eye" cx="18.5" cy="21.500" rx="2.700" ry="4.300" fill="#12251F"/><ellipse class="eye" cx="29.500" cy="21.500" rx="2.700" ry="4.300" fill="#12251F"/></symbol>
   <symbol id="i-status" viewBox="0 0 56 12"><g fill="#12251F"><rect y="8" width="3" height="4" rx="1"/><rect x="4.500" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.500" width="3" height="8.500" rx="1"/><rect x="13.500" y="1" width="3" height="11" rx="1"/><path d="M27 3.200c2.300 0 4.400.9 6 2.400l-1.300 1.400A6.800 6.800 0 0027 5.100c-1.800 0-3.500.7-4.700 1.900L21 5.600a8.700 8.700 0 016-2.400zm0 3.800c1.300 0 2.500.5 3.400 1.300L27 11.800l-3.400-3.500c.9-.8 2.100-1.300 3.400-1.300z"/><rect x="38" y="1.500" width="15" height="9" rx="2.800"/><rect x="54" y="4.500" width="1.500" height="3" rx=".7"/></g></symbol>
@@ -470,18 +466,18 @@
         <h1 id="headline">מנהלים את העסק <span class="g">מהוואטסאפ.</span></h1>
         <div class="hbot" aria-hidden="true"><svg class="robot" viewBox="0 0 120 120"><defs><radialGradient id="rb-shell" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" style="stop-color:var(--shell)"/><stop offset="1" style="stop-color:var(--shell-dark)"/></radialGradient></defs><g class="rb-ears" style="fill:var(--shell-dark)"><rect x="0" y="46" width="8" height="28" rx="4"/><rect x="112" y="46" width="8" height="28" rx="4"/></g><g class="rb-ant"><g class="rb-sway"><path d="M60 7q-5-4 0-7q5-3 0-7q-5-3 0-6" fill="none" style="stroke:var(--shell-dark)" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="-18" r="5.5" style="fill:var(--antenna)"/><circle cx="58.2" cy="-19.9" r="1.6" fill="#fff" opacity=".7"/></g></g><circle cx="60" cy="61" r="56" fill="url(#rb-shell)"/><ellipse cx="60" cy="6.5" rx="7" ry="2.4" style="fill:var(--shell-dark)"/><g fill="#AEB5BE" opacity=".55"><circle cx="19" cy="88" r=".9"/><circle cx="33" cy="104" r=".8"/><circle cx="58" cy="113" r=".9"/><circle cx="84" cy="107" r=".8"/><circle cx="101" cy="91" r=".9"/><circle cx="108" cy="72" r=".7"/><circle cx="12" cy="70" r=".7"/></g><g class="rb-face"><circle cx="60" cy="60" r="47" fill="url(#g-mibu)"/><circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-width="2.4"/><g class="rb-eyes" style="fill:var(--eye)"><ellipse class="rb-eye" cx="47" cy="50" rx="6.3" ry="10"/><ellipse class="rb-eye" cx="73" cy="50" rx="6.3" ry="10"/></g></g></svg></div>
       </div>
-      <p class="sub">מיבו הוא עוזר אישי לעצמאיים: מכין אישורי תשלום, קובע פגישות ומזכיר ללקוחות. שום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
+      <p class="sub">מיבו הוא עוזר אישי לעצמאיים: קובע פגישות ביומן, זוכר את הלקוחות ומזכיר להם לחזור. שום דבר לא יוצא ללקוח בלי אישור שלכם.</p>
       <div class="cta">
         <a class="pill" href="signup.html">נרשמים בדקה <i class="tag">חינם</i></a>
         <a class="pill ghost join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20"><svg class="lg" aria-hidden="true"><use href="#i-wa"/></svg>נרשמים בצ'אט עם מיבו</a>
       </div>
-      <p class="note">חינם בתקופת הבטא · עד 30 מסמכים בחודש · בלי אפליקציה ובלי סיסמה</p>
+      <p class="note">חינם בתקופת הבטא · בלי אפליקציה ובלי סיסמה</p>
       <div class="runs">
         <span class="eyebrow">עובד בתוך מה שכבר יש לכם</span>
         <ul>
           <li><svg class="lg" aria-hidden="true"><use href="#i-wa"/></svg><div><b>WhatsApp</b><small>כותבים או מקליטים</small></div></li>
           <li><svg class="lg" aria-hidden="true"><use href="#i-gcal"/></svg><div><b>Google Calendar</b><small>פגישות ותזכורות</small></div></li>
-          <li><svg class="lg" aria-hidden="true"><use href="#i-doc"/></svg><div><b>אישורי תשלום</b><small>PDF ישר ללקוח</small></div></li>
+          <li><svg class="lg" aria-hidden="true"><use href="#i-ppl"/></svg><div><b>רשימת לקוחות</b><small>מי הגיע, ומי מזמן לא</small></div></li>
         </ul>
       </div>
     </div>
@@ -498,14 +494,14 @@
             <div class="panel">
               <div class="panel-head"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg>מיבו<span>WhatsApp</span></div>
               <div class="scroller" id="hsScroll"><div>
-                <div class="wo" data-t="1"><span class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:13px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:8px"></i><i style="height:14px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i></span>"דנה כהן שילמה 450 שקל על ייעוץ, בביט"</div>
-                <div class="wi" data-t="2"><b>אישור תשלום, לבדיקה</b><small>דנה כהן · ₪450.00 · ייעוץ · ביט</small><span class="wcta">אשר ושלח</span></div>
-                <div class="wo" data-t="3">אשר ושלח</div>
-                <div class="wi" data-t="4">✓ אישור מספר 128 נשלח לדנה כהן</div>
-                <div class="wo" data-t="6">תקבע לי פגישה עם דנה ביום שלישי ב-11</div>
-                <div class="wi" data-t="7"><b>לקבוע ביומן?</b><small>דנה כהן · יום שלישי, 11:00</small><span class="wcta">קבע</span></div>
-                <div class="wo" data-t="8">קבע</div>
-                <div class="wi" data-t="8">נקבע ביומן ✅ דנה תקבל תזכורת יום לפני.</div>
+                <div class="wo" data-t="1"><span class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:13px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:8px"></i><i style="height:14px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i></span>"תקבע לי פגישה עם דנה כהן ביום שלישי ב-11"</div>
+                <div class="wi" data-t="2"><b>לקבוע ביומן?</b><small>דנה כהן · יום שלישי, 11:00 · ייעוץ</small><span class="wcta">קבע</span></div>
+                <div class="wo" data-t="3">קבע</div>
+                <div class="wi" data-t="4">נקבע ביומן ✅ שלחתי לדנה הודעה.</div>
+                <div class="wo" data-t="6">מי לא הגיע מזמן?</div>
+                <div class="wi" data-t="7"><b>4 לקוחות לא הגיעו מעל 3 חודשים</b><small>הכנתי להם תזכורת לקבוע תור</small><span class="wcta">שלח</span></div>
+                <div class="wo" data-t="8">שלח</div>
+                <div class="wi" data-t="8">✓ התזכורת נשלחה ל-4 לקוחות.</div>
               </div></div>
               <div class="inputbar">כתבו או הקליטו למיבו…</div>
             </div>
@@ -517,9 +513,8 @@
             <span class="notch"></span>
             <div class="screen-head"><span class="avatar">סנ</span><div>סטודיו נועה<small>חשבון עסקי</small></div></div>
             <div class="wbody">
-              <div class="wi wdoc" data-t="5"><svg class="lg" aria-hidden="true"><use href="#i-doc"/></svg><div><b>אישור תשלום 128</b><small>PDF · עמוד 1</small></div></div>
-              <div class="wi" data-t="5">שלום דנה, מצורף אישור תשלום מסטודיו נועה על ₪450.00.</div>
-              <div class="wo" data-t="6">תודה רבה! 🙏</div>
+              <div class="wi" data-t="5">שלום דנה, נקבעה לך פגישה בסטודיו נועה ביום שלישי ב-11:00.</div>
+              <div class="wo" data-t="6">תודה!</div>
               <div class="wi" data-t="9">תזכורת: מחר ב-11:00 יש לך פגישה בסטודיו נועה.</div>
               <div class="wo" data-t="9">מגיעה 👍</div>
             </div>
@@ -541,8 +536,8 @@
         <i class="day-track"></i><i class="day-fill" id="dayFill"></i>
         <ol>
           <li data-day="0"><span class="dot" data-dot="#22D3EE"></span><span class="num">01</span><div><h3>נרשמים באתר</h3><p>ממלאים שם, שם העסק ומספר עוסק. אחר כך שולחים למיבו הודעה אחת בוואטסאפ, וזה מחבר את המספר שלכם לעסק.</p><span class="quote">היי מיבו, נרשמתי באתר 👋</span></div></li>
-          <li data-day="1"><span class="dot" data-dot="#DB2777"></span><span class="num">02</span><div><h3>מקליטים או כותבים</h3><p>שם הלקוח, הטלפון שלו, הסכום ועל מה. בהודעה קולית או בטקסט, בעברית רגילה.</p><span class="quote">דנה כהן 050-1234567 שילמה 450 ₪ על ייעוץ, בביט</span></div></li>
-          <li data-day="2"><span class="dot" data-dot="#4F46E5"></span><span class="num">03</span><div><h3>מאשרים, והלקוח מקבל</h3><p>מיבו מציג לכם סיכום לבדיקה. אחרי שלחצתם "אשר ושלח", המסמך נשלח ללקוח בוואטסאפ.</p><span class="quote">✓ נשלח לדנה כהן</span></div></li>
+          <li data-day="1"><span class="dot" data-dot="#DB2777"></span><span class="num">02</span><div><h3>מחברים את היומן</h3><p>מחברים את Google Calendar בלחיצה, ואומרים למיבו באילו ימים ושעות אתם עובדים.</p><span class="quote">אני עובדת א׳–ה׳, מ-9:00 עד 18:00</span></div></li>
+          <li data-day="2"><span class="dot" data-dot="#4F46E5"></span><span class="num">03</span><div><h3>מבקשים, ומאשרים</h3><p>כותבים או מקליטים מה צריך, בעברית רגילה. מיבו מציג לכם סיכום, ואחרי האישור שלכם הפגישה ביומן והלקוח מקבל הודעה.</p><span class="quote">תקבע עם דנה ביום שלישי ב-11</span></div></li>
         </ol>
       </div>
     </div>
@@ -551,7 +546,7 @@
   <section class="mods night" id="features">
     <div class="mods-glow"></div>
     <div class="mods-head wrap" data-r>
-      <span class="eyebrow">שש יכולות · עוזר אחד</span>
+      <span class="eyebrow">ארבע יכולות · עוזר אחד</span>
       <h2>מה אפשר לבקש ממיבו.</h2>
       <p>כותבים או מקליטים למיבו בוואטסאפ, בעברית רגילה. הוא מכין, אתם מאשרים.</p>
     </div>
@@ -559,50 +554,36 @@
       <div class="stage-sticky">
         <div class="stage-box">
           <div class="bigring" aria-hidden="true">
-            <div class="bigring-box"><i class="bigring-halo"></i><svg id="ring" viewBox="0 0 600 600"><defs><filter id="ring-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="300" cy="300" r="270" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/><circle cx="300" cy="300" r="294" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/><g filter="url(#ring-glow)"><circle class="arc" data-arc="0" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#22D3EE" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="1" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#3B82F6" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="2" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#4F46E5" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="3" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#DB2777" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="4" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#EF4444" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="5" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#F59E0B" stroke-width="22" style="stroke-dasharray:0 100"/></g></svg></div>
-            <div class="ring-labels"><span data-lab="0">אישורי תשלום</span><span data-lab="1">פגישות ויומן</span><span data-lab="2">רשימת לקוחות</span><span data-lab="3">תזכורות והצעות</span><span data-lab="4">ביטולים</span><span data-lab="5">תשלום בקישור</span></div>
+            <div class="bigring-box"><i class="bigring-halo"></i><svg id="ring" viewBox="0 0 600 600"><defs><filter id="ring-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="300" cy="300" r="270" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/><circle cx="300" cy="300" r="294" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/><g filter="url(#ring-glow)"><circle class="arc" data-arc="0" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#22D3EE" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="1" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#4F46E5" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="2" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#DB2777" stroke-width="22" style="stroke-dasharray:0 100"/><circle class="arc" data-arc="3" cx="300" cy="300" r="270" pathLength="100" fill="none" stroke="#F59E0B" stroke-width="22" style="stroke-dasharray:0 100"/></g></svg></div>
+            <div class="ring-labels"><span data-lab="0">פגישות ויומן</span><span data-lab="1">רשימת לקוחות</span><span data-lab="2">תזכורות והצעות</span><span data-lab="3">ביטולים</span></div>
           </div>
           <article class="ch" data-ch="0">
-            <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 09:12</small>
-          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>הקלטתם: דנה כהן שילמה 450 ₪ על ייעוץ</p>
-          <p style="--n:1"><svg class="lg"><use href="#i-doc"/></svg>אישור תשלום מוכן ומחכה ללחיצה שלכם</p>
-          <p style="--n:2"><span class="tick">✓</span>אישרתם, והקובץ נשלח לדנה בוואטסאפ</p></div></div>
-            <div class="ch-text"><p class="ch-kick" style="color:#22D3EE">01 · אישורי תשלום</p><h3 class="ch-h">אישור תשלום <span class="g">בהודעה אחת.</span></h3><p class="ch-sub">כותבים או מקליטים מי שילם, כמה ועל מה. מיבו מכין קובץ PDF מסודר עם שם העסק ומספר רץ, ואחרי האישור שלכם הלקוח מקבל אותו בוואטסאפ.</p></div>
-          </article>
-          <article class="ch" data-ch="1">
             <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 10:40</small>
           <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>דנה בחרה שעה פנויה: יום שלישי, 11:00</p>
           <p style="--n:1"><span class="tick">✓</span>אישרתם את הפגישה</p>
           <p style="--n:2"><svg class="lg"><use href="#i-gcal"/></svg>הפגישה נרשמה ב-Google Calendar</p></div></div>
-            <div class="ch-text"><p class="ch-kick" style="color:#3B82F6">02 · פגישות ויומן</p><h3 class="ch-h">היומן מתמלא <span class="g">בלי טלפונים.</span></h3><p class="ch-sub">הלקוחות קובעים בעצמם מתוך השעות הפנויות שלכם, והפגישה נרשמת ב-Google Calendar. אפשר גם לבקש: "תקבע עם דנה ביום שלישי ב-11".</p></div>
+            <div class="ch-text"><p class="ch-kick" style="color:#22D3EE">01 · פגישות ויומן</p><h3 class="ch-h">היומן מתמלא <span class="g">בלי טלפונים.</span></h3><p class="ch-sub">הלקוחות קובעים בעצמם מתוך השעות הפנויות שלכם, והפגישה נרשמת ב-Google Calendar. אפשר גם לבקש: "תקבע עם דנה ביום שלישי ב-11".</p></div>
           </article>
-          <article class="ch" data-ch="2">
+          <article class="ch" data-ch="1">
             <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>הלקוחות שלכם</small>
           <p style="--n:0"><span class="tick">מ</span>מיקה לוי · פילאטיס · כל 30 יום</p>
           <p style="--n:1"><span class="tick">ד</span>דנה כהן · יוגה · כל שבועיים</p>
           <p style="--n:2"><svg class="lg"><use href="#i-wa"/></svg>מיקה לא הגיעה מעל 30 יום</p></div></div>
-            <div class="ch-text"><p class="ch-kick" style="color:#4F46E5">03 · רשימת לקוחות</p><h3 class="ch-h">מיבו זוכר <span class="g">את הלקוחות.</span></h3><p class="ch-sub">מעבירים למיבו איש קשר, והוא נשמר כלקוח. מיבו זוכר כל כמה זמן כל לקוח מגיע, בשביל מה, ומי מזמן לא היה.</p></div>
+            <div class="ch-text"><p class="ch-kick" style="color:#4F46E5">02 · רשימת לקוחות</p><h3 class="ch-h">מיבו זוכר <span class="g">את הלקוחות.</span></h3><p class="ch-sub">מעבירים למיבו איש קשר, והוא נשמר כלקוח. מיבו זוכר כל כמה זמן כל לקוח מגיע, בשביל מה, ומי מזמן לא היה.</p></div>
           </article>
-          <article class="ch" data-ch="3">
+          <article class="ch" data-ch="2">
             <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 14:02</small>
           <p style="--n:0"><svg class="lg"><use href="#i-gcal"/></svg>מצא 12 לקוחות שלא הגיעו מעל 30 יום</p>
-          <p style="--n:1"><svg class="lg"><use href="#i-doc"/></svg>הציג לכם את ההודעה ואת רשימת הנמענים</p>
+          <p style="--n:1"><svg class="lg"><use href="#i-ppl"/></svg>הציג לכם את ההודעה ואת רשימת הנמענים</p>
           <p style="--n:2"><span class="tick">✓</span>אישרתם, וההודעה נשלחה ל-12</p></div></div>
-            <div class="ch-text"><p class="ch-kick" style="color:#DB2777">04 · תזכורות והצעות</p><h3 class="ch-h">לקוחות חוזרים <span class="g">בהודעה אחת.</span></h3><p class="ch-sub">מבקשים "תזכיר למי שלא הגיע מזמן לקבוע תור", רואים את ההודעה ואת רשימת הנמענים, ושולחים בלחיצה. רק ללקוחות שהסכימו לקבל הודעות.</p></div>
+            <div class="ch-text"><p class="ch-kick" style="color:#DB2777">03 · תזכורות והצעות</p><h3 class="ch-h">לקוחות חוזרים <span class="g">בהודעה אחת.</span></h3><p class="ch-sub">מבקשים "תזכיר למי שלא הגיע מזמן לקבוע תור", רואים את ההודעה ואת רשימת הנמענים, ושולחים בלחיצה. רק ללקוחות שהסכימו לקבל הודעות.</p></div>
           </article>
-          <article class="ch" data-ch="4">
+          <article class="ch" data-ch="3">
             <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>היום, 07:30</small>
           <p style="--n:0"><svg class="lg"><use href="#i-gcal"/></svg>מצא 4 פגישות מחר והציג לכם אותן</p>
           <p style="--n:1"><span class="tick">✓</span>אישרתם את הביטול</p>
           <p style="--n:2"><svg class="lg"><use href="#i-wa"/></svg>כל לקוח קיבל הודעה וקישור למועד חדש</p></div></div>
-            <div class="ch-text"><p class="ch-kick" style="color:#EF4444">05 · ביטולים</p><h3 class="ch-h">יום שהתבטל, <span class="g">בלי בלגן.</span></h3><p class="ch-sub">חולים או נתקעתם? מבקשים "תבטל לי את מחר", רואים את רשימת הפגישות ומאשרים בלחיצה. כל לקוח מקבל הודעה וקישור לקביעת מועד חדש.</p></div>
-          </article>
-          <article class="ch" data-ch="5">
-            <div class="ch-chat"><div class="mini"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><small>בקרוב</small>
-          <p style="--n:0"><svg class="lg"><use href="#i-wa"/></svg>קישור לתשלום נשלח ללקוח בוואטסאפ</p>
-          <p style="--n:1"><svg class="lg"><use href="#i-bit"/></svg>הלקוח שילם בלחיצה</p>
-          <p style="--n:2"><svg class="lg"><use href="#i-doc"/></svg>אישור התשלום יצא אליו</p></div></div>
-            <div class="ch-text"><p class="ch-kick" style="color:#F59E0B">06 · תשלום בקישור</p><h3 class="ch-h">תשלום בקישור, <span class="g">בקרוב.</span></h3><p class="ch-sub">קישור לתשלום בביט, ב-Apple Pay או ב-Google Pay, שהלקוח מקבל בוואטסאפ ומשלם בלחיצה. עדיין לא זמין.</p></div>
+            <div class="ch-text"><p class="ch-kick" style="color:#F59E0B">04 · ביטולים</p><h3 class="ch-h">יום שהתבטל, <span class="g">בלי בלגן.</span></h3><p class="ch-sub">חולים או נתקעתם? מבקשים "תבטל לי את מחר", רואים את רשימת הפגישות ומאשרים בלחיצה. כל לקוח מקבל הודעה וקישור לקביעת מועד חדש.</p></div>
           </article>
         </div>
       </div>
@@ -616,25 +597,25 @@
       <article class="case" data-r>
         <div class="case-top">ההרשמה<span>מתחילים</span></div>
         <div><div class="case-stat">דקה</div><p class="case-line">זה כל מה שלוקח להירשם ולהתחיל לעבוד</p></div>
-        <div class="case-chat"><div class="o">היי מיבו, נרשמתי באתר 👋</div><div class="i">נעים מאוד! אפשר לשלוח לי את האישור הראשון.</div></div>
+        <div class="case-chat"><div class="o">היי מיבו, נרשמתי באתר 👋</div><div class="i">נעים מאוד! בואו נחבר את היומן שלך.</div></div>
         <p class="case-note">ממלאים שם, שם העסק ומספר עוסק, ושולחים למיבו הודעה אחת.</p>
       </article>
       <article class="case" data-r>
         <div class="case-top">ההתקנה<span>בוואטסאפ</span></div>
         <div><div class="case-stat">0</div><p class="case-line">אפליקציות להתקין וסיסמאות לזכור</p></div>
-        <div class="case-chat"><div class="o">דנה כהן שילמה 450 ₪ על ייעוץ</div><div class="i">הכנתי אישור תשלום לבדיקה שלך.</div></div>
+        <div class="case-chat"><div class="o">תקבע עם דנה ביום שלישי ב-11</div><div class="i">הכנתי את הפגישה, והיא מחכה לאישור שלך.</div></div>
         <p class="case-note">מיבו עובד בתוך הוואטסאפ שכבר יש לכם, בטקסט או בהודעה קולית.</p>
       </article>
       <article class="case" data-r>
-        <div class="case-top">המחיר<span>בטא</span></div>
-        <div><div class="case-stat">30</div><p class="case-line">מסמכים בחודש, חינם בתקופת הבטא</p></div>
-        <div class="case-chat"><div class="i">✓ אישור מספר 128 נשלח לדנה כהן</div></div>
-        <p class="case-note">כל אישור הוא קובץ PDF מסודר, עם שם העסק ומספר רץ.</p>
+        <div class="case-top">היומן<span>תמיד פתוח</span></div>
+        <div><div class="case-stat">24/7</div><p class="case-line">הלקוחות קובעים תור בעצמם, גם כשאתם באמצע עבודה</p></div>
+        <div class="case-chat"><div class="i">דנה בחרה שעה פנויה: יום שלישי, 11:00</div></div>
+        <p class="case-note">הם בוחרים מתוך השעות הפנויות שלכם, והפגישה נרשמת ב-Google Calendar.</p>
       </article>
       <article class="case" data-r>
         <div class="case-top">השליטה<span>אתם מחליטים</span></div>
         <div><div class="case-stat">100%</div><p class="case-line">מההודעות ללקוחות יוצאות רק אחרי אישור שלכם</p></div>
-        <div class="case-chat"><div class="i">לשלוח את האישור לדנה כהן?</div><div class="o">אשר ושלח</div></div>
+        <div class="case-chat"><div class="i">לשלוח לדנה שהפגישה נקבעה?</div><div class="o">אשר ושלח</div></div>
         <p class="case-note">מיבו מציג סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p>
       </article>
     </div>
@@ -645,26 +626,23 @@
       <div class="orbit-head" data-r>
         <span class="eyebrow">חיבורים</span>
         <h2>עובד עם מה <span class="g">שכבר יש לכם.</span></h2>
-        <p>מיבו עובד בתוך וואטסאפ ומתחבר ל-Google Calendar שלכם. אין אפליקציה להתקין ואין מערכת ללמוד, ואתם בוחרים למה לחבר אותו. תשלום בקישור וקמפיינים יגיעו בהמשך.</p>
+        <p>מיבו עובד בתוך וואטסאפ ומתחבר ל-Google Calendar שלכם. אין אפליקציה להתקין ואין מערכת ללמוד, ואתם בוחרים למה לחבר אותו. מענה לשיחות טלפון וקמפיינים יגיעו בהמשך.</p>
         <a class="go" href="#faq" style="font-weight:600; text-decoration:none">לאילו כלים מיבו מתחבר ←</a>
       </div>
       <div class="orbit-col">
-        <div class="orbit" id="orbit" role="img" aria-label="מיבו מתחבר לוואטסאפ, ל-Google Calendar ולאישורי תשלום. בקרוב: ביט, Apple Pay, Google Pay וקמפיינים ב-Facebook וב-Google">
+        <div class="orbit" id="orbit" role="img" aria-label="מיבו מתחבר לוואטסאפ ול-Google Calendar. בקרוב: מענה לשיחות טלפון וקמפיינים ב-Facebook וב-Google">
           <svg viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="orb-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#DB2777"/><stop offset="1" stop-color="#4F46E5"/></linearGradient><filter id="orb-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter></defs>
             <circle cx="300" cy="300" r="300" fill="none" stroke="rgba(11,11,15,.08)" stroke-width="1"/><circle cx="300" cy="300" r="232" fill="none" stroke="rgba(11,11,15,.05)" stroke-width="1" stroke-dasharray="3 7"/>
             <circle class="orbit-glow" id="orbitGlow" cx="300" cy="300" r="300" fill="none" stroke="url(#orb-g)" stroke-width="6" stroke-dasharray="340 1545" stroke-linecap="round" filter="url(#orb-blur)"/></svg>
-          <span class="orb" data-orb style="left:50.0%; top:0.0%; --c:#25D366" data-icon="i-wa" data-live="1" data-ask="דנה שילמה 450 ₪ על ייעוץ" data-sync="טקסט או הודעה קולית" data-can="מיבו מכין אישור תשלום, ושולח אחרי שאישרתם."><svg class="lg" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</span>
-          <span class="orb" data-orb style="left:85.4%; top:14.6%; --c:#4285F4" data-icon="i-gcal" data-live="1" data-ask="תקבע עם דנה ביום שלישי ב-11" data-sync="היומן שלכם" data-can="הפגישה נרשמת ביומן, והלקוחה מקבלת תזכורת."><svg class="lg" aria-hidden="true"><use href="#i-gcal"/></svg>Google Calendar</span>
-          <span class="orb" data-orb style="left:100.0%; top:50.0%; --c:#0C7F5B" data-icon="i-doc" data-live="1" data-ask="תוציא אישור לדנה כהן" data-sync="PDF עם שם העסק ומספר רץ" data-can="הלקוחה מקבלת את הקובץ בוואטסאפ."><svg class="lg" aria-hidden="true"><use href="#i-doc"/></svg>אישורי תשלום</span>
-          <span class="orb" data-orb style="left:85.4%; top:85.4%; --c:#0FA3B1" data-icon="i-bit" data-live="0" data-ask="תשלח לדנה קישור לתשלום" data-sync="בקרוב" data-can="הלקוחה תשלם בלחיצה, והאישור ייצא אליה."><svg class="lg" aria-hidden="true"><use href="#i-bit"/></svg>ביט</span>
-          <span class="orb" data-orb style="left:50.0%; top:100.0%; --c:#0B0B0F" data-icon="i-apay" data-live="0" data-ask="תשלח לדנה קישור לתשלום" data-sync="בקרוב" data-can="תשלום בלחיצה מהטלפון."><svg class="lg" aria-hidden="true"><use href="#i-apay"/></svg>Apple Pay</span>
-          <span class="orb" data-orb style="left:14.6%; top:85.4%; --c:#3C4043" data-icon="i-gpay" data-live="0" data-ask="תשלח לדנה קישור לתשלום" data-sync="בקרוב" data-can="תשלום בלחיצה מהטלפון."><svg class="lg" aria-hidden="true"><use href="#i-gpay"/></svg>Google Pay</span>
-          <span class="orb" data-orb style="left:0.0%; top:50.0%; --c:#0866FF" data-icon="i-fb" data-live="0" data-ask="תעלה קמפיין לסדנה החדשה" data-sync="בקרוב" data-can="קמפיינים בפייסבוק, ישר מהצ'אט."><svg class="lg" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</span>
-          <span class="orb" data-orb style="left:14.6%; top:14.6%; --c:#34A853" data-icon="i-gads" data-live="0" data-ask="תעלה מודעה לסדנה החדשה" data-sync="בקרוב" data-can="מודעות בגוגל, ישר מהצ'אט."><svg class="lg" aria-hidden="true"><use href="#i-gads"/></svg>Google Ads</span>
+          <span class="orb" data-orb style="left:50.0%; top:0.0%; --c:#25D366" data-icon="i-wa" data-live="1" data-ask="תקבע עם דנה ביום שלישי ב-11" data-sync="טקסט או הודעה קולית" data-can="מיבו מכין את הפגישה, וקובע אחרי שאישרתם."><svg class="lg" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</span>
+          <span class="orb" data-orb style="left:97.6%; top:34.5%; --c:#4285F4" data-icon="i-gcal" data-live="1" data-ask="מה יש לי היום?" data-sync="היומן שלכם" data-can="מיבו קורא את היומן ורושם בו פגישות."><svg class="lg" aria-hidden="true"><use href="#i-gcal"/></svg>Google Calendar</span>
+          <span class="orb" data-orb style="left:79.4%; top:90.5%; --c:#7C3AED" data-icon="i-call" data-live="0" data-ask="תענה לשיחות כשאני בעבודה" data-sync="בקרוב" data-can="מיבו יענה ללקוחות ויקבע להם תור."><svg class="lg" aria-hidden="true"><use href="#i-call"/></svg>שיחות טלפון</span>
+          <span class="orb" data-orb style="left:20.6%; top:90.5%; --c:#0866FF" data-icon="i-fb" data-live="0" data-ask="תעלה קמפיין לסדנה החדשה" data-sync="בקרוב" data-can="קמפיינים בפייסבוק, ישר מהצ'אט."><svg class="lg" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</span>
+          <span class="orb" data-orb style="left:2.4%; top:34.5%; --c:#34A853" data-icon="i-gads" data-live="0" data-ask="תעלה מודעה לסדנה החדשה" data-sync="בקרוב" data-can="מודעות בגוגל, ישר מהצ'אט."><svg class="lg" aria-hidden="true"><use href="#i-gads"/></svg>Google Ads</span>
           <div class="orbit-card" id="orbitCard" aria-hidden="true">
             <div class="orbit-card-head"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg>מיבו</div>
-            <div class="orbit-ask" data-ig="ask">דנה שילמה 450 ₪ על ייעוץ</div>
-            <div class="orbit-conn" data-ig="conn"><b><svg class="lg" style="width:16px;height:16px"><use data-ig="icon" href="#i-wa"/></svg><span data-ig="n">WhatsApp</span></b><small data-ig="sync">טקסט או הודעה קולית</small><span data-ig="can">מיבו מכין אישור תשלום, ושולח אחרי שאישרתם.</span></div>
+            <div class="orbit-ask" data-ig="ask">תקבע עם דנה ביום שלישי ב-11</div>
+            <div class="orbit-conn" data-ig="conn"><b><svg class="lg" style="width:16px;height:16px"><use data-ig="icon" href="#i-wa"/></svg><span data-ig="n">WhatsApp</span></b><small data-ig="sync">טקסט או הודעה קולית</small><span data-ig="can">מיבו מכין את הפגישה, וקובע אחרי שאישרתם.</span></div>
           </div>
         </div>
       </div>
@@ -711,18 +689,18 @@
             <div class="bar" aria-hidden="true"><span>9:41</span><svg><use href="#i-status"/></svg></div>
             <div class="head"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><span>מיבו<small>מחובר</small></span></div>
             <div class="chat" data-seq>
-              <div class="b me" style="--n:0"><span class="wave" aria-hidden="true"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:12px"></i></span>"אישור לדנה כהן, 450 שקל על ייעוץ, שולם בביט"<time>09:12</time></div>
-              <div class="b sum" style="--n:2"><b>אישור תשלום, לבדיקה</b>
-                <dl><div><dt>לקוח:</dt><dd>דנה כהן</dd></div><div><dt>סכום:</dt><dd>₪450.00 · ביט</dd></div><div><dt>עבור:</dt><dd>ייעוץ</dd></div></dl>
-                <div class="btns"><button type="button" class="go hint" data-reply="✓ נשלח לדנה כהן">אשר ושלח</button><button type="button" data-reply="בוטל. שום דבר לא נשלח.">בטל</button></div></div>
-              <div class="b done" style="--n:4" role="status">✓ נשלח לדנה כהן</div>
+              <div class="b me" style="--n:0"><span class="wave" aria-hidden="true"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:12px"></i></span>"תקבע לי עם דנה כהן ביום שלישי ב-11, ייעוץ"<time>09:12</time></div>
+              <div class="b sum" style="--n:2"><b>לקבוע ביומן?</b>
+                <dl><div><dt>לקוחה:</dt><dd>דנה כהן</dd></div><div><dt>מתי:</dt><dd>יום שלישי, 11:00</dd></div><div><dt>עבור:</dt><dd>ייעוץ</dd></div></dl>
+                <div class="btns"><button type="button" class="go hint" data-reply="✓ נקבע, ודנה קיבלה הודעה">קבע</button><button type="button" data-reply="בוטל. שום דבר לא נקבע.">בטל</button></div></div>
+              <div class="b done" style="--n:4" role="status">✓ נקבע, ודנה קיבלה הודעה</div>
             </div>
           </div>
         </div>
         <div class="txt">
           <span class="eyebrow">בוואטסאפ</span>
           <h3>כותבים או מקליטים, כמו לכל איש קשר</h3>
-          <p>בלי אפליקציה ובלי מסכים. כותבים או מקליטים למיבו מי שילם, כמה ועל מה, והוא מכין את האישור ומחכה ללחיצה שלכם.</p>
+          <p>בלי אפליקציה ובלי מסכים. כותבים או מקליטים למיבו עם מי לקבוע ומתי, והוא מכין את הפגישה ומחכה ללחיצה שלכם.</p>
           <a class="go" href="#how">איך זה עובד ←</a>
         </div>
       </article>
@@ -733,7 +711,7 @@
             <div class="bar" aria-hidden="true"><span>9:41</span><svg><use href="#i-status"/></svg></div>
             <div class="idle"><svg class="tov" aria-hidden="true"><use href="#i-tov"/></svg><span>במה לעזור היום?</span></div>
             <div class="chat" aria-live="polite" hidden></div>
-            <div class="chips"><button type="button" data-reply="היום יש לכם 3 פגישות:&#10;09:30 דנה כהן&#10;12:00 יואב לוי&#10;16:30 מיכל אברהם"><svg class="lg" aria-hidden="true"><use href="#i-gcal"/></svg>מה יש לי היום?</button><button type="button" data-reply="בשמחה. כתבו או הקליטו מי שילם, כמה ועל מה, ואכין אישור לבדיקה שלכם."><svg class="lg" aria-hidden="true"><use href="#i-doc"/></svg>אישור תשלום</button></div>
+            <div class="chips"><button type="button" data-reply="היום יש לכם 3 פגישות:&#10;09:30 דנה כהן&#10;12:00 יואב לוי&#10;16:30 מיכל אברהם"><svg class="lg" aria-hidden="true"><use href="#i-gcal"/></svg>מה יש לי היום?</button><button type="button" data-reply="מחר יש לכם 2 פגישות:&#10;10:00 מיקה לוי&#10;14:30 דנה כהן"><svg class="lg" aria-hidden="true"><use href="#i-ppl"/></svg>מי מגיע מחר?</button></div>
             <div class="compose"><p data-type>תזכיר למי שלא הגיע מזמן לקבוע תור</p><button type="button" class="send hint" aria-label="שליחה" data-reply="מצאתי 4 לקוחות שלא הגיעו יותר משלושה חודשים. הכנתי להם תזכורת, והיא מחכה לאישור שלכם."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           </div>
         </div>
@@ -748,7 +726,7 @@
       <aside class="banner">
         <div>
           <span class="eyebrow">בטא</span>
-          <h3>חינם בתקופת הבטא, עד 30 מסמכים בחודש</h3>
+          <h3>חינם בתקופת הבטא</h3>
           <p>ההרשמה לוקחת דקה, בלי אפליקציה ובלי סיסמה.</p>
         </div>
         <a class="pill" href="signup.html">נרשמים בדקה</a>
@@ -762,7 +740,7 @@
     <h2 data-r>שום דבר לא נשלח <span class="g">בלי אישור שלכם.</span></h2>
     <p class="lead" data-r>מיבו עושה את העבודה. אתם מאשרים.</p>
     <div class="three" data-r>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.500 12.300l2.400 2.400 4.600-5"/></svg><h3>שום דבר לא יוצא בלי אישור</h3><p>אישור תשלום, פגישה, ביטול או הודעה ללקוחות: מיבו מציג לכם סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.500 12.300l2.400 2.400 4.600-5"/></svg><h3>שום דבר לא יוצא בלי אישור</h3><p>פגישה, ביטול או הודעה ללקוחות: מיבו מציג לכם סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.500A2.500 2.500 0 017.500 4h9A2.500 2.500 0 0119 6.500v6a2.500 2.500 0 01-2.500 2.500H11l-4 3.500V15a2.500 2.500 0 01-2-2.500z"/></svg><h3>רק ללקוחות שהסכימו</h3><p>תזכורות והצעות נשלחות רק למי שהסכים לקבל הודעות, וכל לקוח יכול להשיב "הסר" ולצאת מהרשימה.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="#12251F" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l2.600-2.600a4 4 0 00-5.700-5.700l-.9.9"/><path d="M14 10a4 4 0 00-5.700 0l-2.600 2.600a4 4 0 005.700 5.700l.9-.9"/></svg><h3>אתם בוחרים למה לחבר אותו</h3><p>מחברים את Google Calendar רק אם רוצים, ואפשר לנתק בכל רגע. מיבו לא נוגע במה שלא חיברתם.</p></div>
     </div>
@@ -783,12 +761,12 @@
     <p class="sub" data-r>לא מצאתם תשובה? <a class="join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20">כתבו למיבו בוואטסאפ</a>.</p>
     <div class="list" data-r>
       <details open><summary>צריך להתקין משהו?</summary><p>לא. מיבו עובד בתוך וואטסאפ, בלי אפליקציה ובלי סיסמה.</p></details>
-      <details><summary>מיבו שולח הודעות ללקוחות שלי בלי לשאול?</summary><p>לא. כל אישור תשלום, כל פגישה, כל ביטול וכל הודעה ללקוח מחכים ללחיצה שלכם.</p></details>
-      <details><summary>ומה אם טעיתי בסכום?</summary><p>שום דבר לא יוצא ללקוח בלי אישור שלכם. מיבו מציג סיכום, ואתם בוחרים "אשר ושלח" או "בטל".</p></details>
-      <details><summary>לאילו כלים מיבו מתחבר?</summary><p>לוואטסאפ ול-Google Calendar כבר היום. תשלום בביט, ב-Apple Pay וב-Google Pay וקמפיינים ב-Facebook וב-Google נמצאים בדרך.</p></details>
-      <details><summary>הלקוח צריך לעשות משהו?</summary><p>רק שיהיה לו וואטסאפ. המסמך מגיע אליו כקובץ PDF רגיל.</p></details>
+      <details><summary>מיבו שולח הודעות ללקוחות שלי בלי לשאול?</summary><p>לא. כל פגישה, כל ביטול וכל הודעה ללקוח מחכים ללחיצה שלכם.</p></details>
+      <details><summary>ומה אם טעיתי בשעה?</summary><p>שום דבר לא נקבע ולא נשלח בלי אישור שלכם. מיבו מציג סיכום, ואתם בוחרים לאשר או לבטל.</p></details>
+      <details><summary>לאילו כלים מיבו מתחבר?</summary><p>לוואטסאפ ול-Google Calendar כבר היום. מענה לשיחות טלפון וקמפיינים ב-Facebook וב-Google נמצאים בדרך.</p></details>
+      <details><summary>הלקוח צריך לעשות משהו?</summary><p>רק שיהיה לו וואטסאפ. הוא מקבל הודעה רגילה, עם קישור לקביעת תור כשצריך.</p></details>
       <details><summary>לאילו עסקים זה מתאים?</summary><p>לעצמאיים ולעסקים קטנים שעובדים עם לקוחות ותורים: מאמנות, מורים פרטיים, מטפלות, קוסמטיקאיות, צלמים ועוד.</p></details>
-      <details><summary>כמה זה עולה?</summary><p>בתקופת הבטא זה חינם, עד 30 מסמכים בחודש.</p></details>
+      <details><summary>כמה זה עולה?</summary><p>בתקופת הבטא זה חינם.</p></details>
     </div>
   </section>
 
@@ -810,7 +788,7 @@
   <a class="pill small ghost join" href="https://wa.me/?text=%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20"><svg class="lg" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ</a>
 </div>
 
-<footer class="night"><div class="wrap"><span>אישור תשלום / סיכום עסקה שמופק במיבו אינו מהווה מסמך חשבונאי מוכר לצורכי מס.</span><a href="privacy.html">מדיניות פרטיות</a></div></footer>
+<footer class="night"><div class="wrap"><span>מיבו · עוזר אישי לעצמאיים</span><a href="privacy.html">מדיניות פרטיות</a></div></footer>
 
 <script>
   // Set the bot's WhatsApp number (digits only, e.g. 9725XXXXXXXX) and the buttons open a chat with it.
@@ -961,7 +939,7 @@
       var btn = e.target.closest("button");
       if (!btn) return;
       phone.querySelectorAll(".hint").forEach(function (h) { h.classList.remove("hint"); });
-      if (done) {  // the payment card: the line under the buttons says what happened
+      if (done) {  // the summary card: the line under the buttons says what happened
         done.textContent = btn.dataset.reply;
         done.className = "b done on" + (btn.classList.contains("go") ? "" : " no");
         return;
