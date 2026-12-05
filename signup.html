@@ -82,6 +82,21 @@
   @keyframes bob { 0%, 100% { transform:translateY(0) rotate(-6deg); } 50% { transform:translateY(-6px) rotate(0deg); } }
   @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
   @media (max-width:480px) { .shell { padding:22px 20px 22px; border-radius:30px; margin-top:8px; } }
+
+  /* the look of the landing page: a dark page with teal smoke, and the content on a white sheet */
+  html { background:#060709; }
+  body::before { content:""; position:fixed; inset:-10%; z-index:-1; filter:blur(60px);
+                 background:radial-gradient(55% 60% at 8% 4%, #59A9BF, rgba(89,169,191,0) 70%), radial-gradient(45% 50% at 96% 100%, #CBE3EE, rgba(203,227,238,0) 70%),
+                            radial-gradient(60% 60% at 62% 44%, #19415C, rgba(25,65,92,0) 75%), #060709; }
+  body { background:none; }
+  header { color:#fff; }
+  :focus-visible { outline-color:#59A9BF; }
+  .shell { border-radius:32px; box-shadow:0 0 0 1px rgba(203,227,238,.1), 0 50px 100px -40px rgba(6,7,9,.8); }
+  h1 { font-weight:500; letter-spacing:-.03em; }
+  .progress i::after, .cta { background:#4056F4; }
+  .cta:hover { box-shadow:0 12px 28px -8px rgba(64,86,244,.55); }
+  input:focus { border-color:#4056F4; box-shadow:0 0 0 4px rgba(64,86,244,.14); }
+  .review div { border-bottom-color:rgba(6,7,9,.08); }
 </style>
 </head>
 <body>
