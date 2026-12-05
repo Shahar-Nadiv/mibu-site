@@ -651,6 +651,12 @@
   main { position:relative; z-index:1; }
   footer::after { content:""; position:absolute; inset:0; z-index:2; background:var(--night); opacity:var(--dim, 0); pointer-events:none; }
   @media (prefers-reduced-motion:no-preference) { .js footer { position:sticky; bottom:0; z-index:0; } }
+
+  /* real smoke: once the canvas draws, the CSS clouds under it are switched off */
+  .smoke canvas { position:absolute; inset:-4%; width:108%; height:108%; display:block; filter:blur(16px); opacity:0; transition:opacity 1.2s ease-out; }
+  .smoke.gl canvas { opacity:1; }
+  .smoke.gl { background:var(--night); }
+  .smoke.gl i, .smoke.gl::before { display:none; }
 </style>
 </head>
 <body>
@@ -1209,6 +1215,82 @@
     typed.textContent = "";
     var t = setInterval(function () { typed.textContent = full.slice(0, ++i); if (i >= full.length) clearInterval(t); }, 60);
   }
+
+  // ---- the smoke: layered noise that warps itself, drawn by the graphics card; it thickens around the mouse ----
+  (function () {
+    var FRAG = [
+      "precision mediump float;",
+      "uniform vec2 r, m, m2; uniform float t, k, amp, shade, rise, side;",
+      "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+      "float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);",
+      "  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }",
+      "float fbm(vec2 p){ float a = .5, v = 0.; for (int i = 0; i < 3; i++){ v += a * noise(p); p = p * 2.02 + vec2(17.3, 9.1); a *= .5; } return v; }",
+      "void main(){",
+      "  vec2 uv = gl_FragCoord.xy / r, asp = vec2(r.x / r.y, 1.) * .95, p = (uv - .5) * asp;",
+      "  float T = t * .05;",
+      "  vec2 q = vec2(fbm(p + vec2(0., T)), fbm(p + vec2(5.2, 1.7 - T * .8)));",
+      "  vec2 w = vec2(fbm(p + 1.8 * q + vec2(1.7 - T * .6, 9.2)), fbm(p + 1.8 * q + vec2(8.3, 2.8 + T * .5)));",
+      "  float f = fbm(p + 2. * w);",
+      "  float d1 = length(p - (m - .5) * asp), d2 = length(p - (m2 - .5) * asp);",
+      "  f += k * (.2 * exp(-d1 * d1 * 5.) + .14 * exp(-d2 * d2 * 2.5));",
+      "  float dens = smoothstep(.22, .82, f * 1.25 + .22 * length(w));",
+      "  vec3 night = vec3(.024, .027, .035), deep = vec3(.098, .255, .361), teal = vec3(.349, .663, .749), pale = vec3(.796, .89, .933);",
+      "  vec3 c = mix(night, deep, smoothstep(0., .34, dens));",
+      "  c = mix(c, teal, smoothstep(.3, .68, dens));",
+      "  c = mix(c, pale, smoothstep(.72, 1., dens) * .85);",
+      "  float x = mix(uv.x, 1. - uv.x, side);",                                   // the words' side stays dark enough to read
+      "  c = mix(c, night, smoothstep(.3, .95, x) * shade);",
+      "  c = mix(c, night, rise * smoothstep(.05, .95, uv.y));",                   // in the footer the smoke rises from below
+      "  gl_FragColor = vec4(mix(night, c, amp), 1.);",
+      "}"].join("\n");
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function smoke(box, opt) {
+      var cv = document.createElement("canvas"), gl;
+      try { gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" }); } catch (e) {}
+      if (!gl) return;
+      function shader(type, src) { var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null; }
+      var vs = shader(gl.VERTEX_SHADER, "attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }"), fs = shader(gl.FRAGMENT_SHADER, FRAG), prog = gl.createProgram();
+      if (!vs || !fs) return;
+      gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);  // one triangle that covers the screen
+      var at = gl.getAttribLocation(prog, "a"); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+      var U = {}; ["r", "m", "m2", "t", "k", "amp", "shade", "rise", "side"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      gl.uniform1f(U.amp, opt.amp); gl.uniform1f(U.shade, opt.shade); gl.uniform1f(U.rise, opt.rise);
+      gl.uniform1f(U.side, document.documentElement.dir === "rtl" ? 0 : 1);
+      box.insertBefore(cv, box.firstChild);
+
+      // smoke is soft (and blurred in CSS), so a third of the pixels is plenty: it keeps phones and old laptops cool
+      function size() {
+        var w = Math.min(560, Math.max(1, Math.round(box.clientWidth * .35))), h = Math.max(1, Math.round(w * box.clientHeight / Math.max(1, box.clientWidth)));
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); gl.uniform2f(U.r, w, h); }
+      }
+      var mx = .5, my = .5, x1 = .5, y1 = .5, x2 = .5, y2 = .5, near = 0, k = 0, seen = true, raf = 0, t0 = performance.now() - Math.random() * 60000;
+      box.parentElement.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        var b = box.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width; my = 1 - (e.clientY - b.top) / b.height; near = 1;
+      }, { passive: true });
+      box.parentElement.addEventListener("pointerleave", function () { near = 0; });
+      function draw(now) {
+        raf = 0;
+        size();
+        x1 += (mx - x1) * .06; y1 += (my - y1) * .06; x2 += (x1 - x2) * .03; y2 += (y1 - y2) * .03; k += (near - k) * .04;  // the smoke trails behind the mouse
+        gl.uniform2f(U.m, x1, y1); gl.uniform2f(U.m2, x2, y2); gl.uniform1f(U.k, k); gl.uniform1f(U.t, (now - t0) / 1000);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        if (!calm && seen && !document.hidden) raf = requestAnimationFrame(draw);
+      }
+      function wake() { if (!raf) raf = requestAnimationFrame(draw); }
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) wake(); }).observe(box);  // no drawing while off screen
+      document.addEventListener("visibilitychange", wake); addEventListener("resize", wake);
+      draw(performance.now()); box.classList.add("gl");
+    }
+    var hero = document.querySelector(".hero .smoke"), foot = document.querySelector("footer .smoke");
+    if (hero) smoke(hero, { amp: 1, shade: .8, rise: 0 });
+    if (foot) smoke(foot, { amp: .8, shade: 0, rise: 1 });
+  })();
 
   // ---- motion ----
   (function () {
