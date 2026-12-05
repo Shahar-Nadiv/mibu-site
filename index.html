@@ -9,7 +9,7 @@
 <script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   /* Look: near-black type on white, a dark purple gradient on the last words of each headline, pill buttons, soft grey cards and two dark bands. */
   :root { --ink:#060709; --muted:#4D5051; --bg:#FFFFFF; --soft:#F7F8F8; --line:rgba(6,7,9,.09); --night:#060709;
@@ -336,7 +336,7 @@
   .vscr:not([data-state="idle"]) .vp-top { padding-top:44px; }
   .vscr:not([data-state="idle"]) .vp-top .avatar { width:40px; height:40px; font-size:14px; margin-bottom:2px; }
   .vscr[data-state="ringing"] .vwave, .vscr[data-state="live"] .vwave { opacity:1; }
-  .vscr[data-state="ringing"] .vp-call, .vscr[data-state="live"] .vp-call { background:#E9F6C9; }
+  .vscr[data-state="ringing"] .vp-call, .vscr[data-state="live"] .vp-call { background:#EF4444; }
   .vscr[data-state="ringing"] .vp-call svg, .vscr[data-state="live"] .vp-call svg { transform:rotate(135deg); }
   .vscr[data-state="ringing"] .vp-hint, .vscr[data-state="live"] .vp-hint { visibility:hidden; }
   .vsum { display:grid; gap:8px; padding-top:14px; border-top:1px solid rgba(255,255,255,.08); animation:v-in .6s var(--ease) both; }
@@ -467,6 +467,64 @@
   /* the buttons that follow you: the same dark glass as the menu */
   .dock { background:rgba(13,21,22,.72); box-shadow:0 0 0 1px var(--hair), 0 20px 50px -20px rgba(6,7,9,.6); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); }
   main > .night:last-of-type, .end { border-radius:44px 44px 0 0; }
+
+  /* ---- third pass: the middle of the page, from plurai's measured cards ---- */
+  .pill { height:48px; padding:0 24px; }
+  .pill.small { height:40px; padding:0 18px; }
+  .eyebrow, .cap, .num, .ch-kick, .ring-labels, footer .legal { font-family:"IBM Plex Mono", Heebo, ui-monospace, monospace; font-weight:600; letter-spacing:.03em; }
+  .mods-head p, .day-head p, .orbit-head p, .charge .lead, .faq .sub { font-size:18px; font-weight:500; line-height:1.4; letter-spacing:-.01em; }
+  .mods-head p { color:rgba(255,255,255,.5); }
+
+  /* dark bands: a glow rising from below, and "skin" cards: near-black, a hairline, 32px corners */
+  .voice::before, .mods::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:radial-gradient(70% 46% at 60% 100%, rgba(49,116,142,.34), rgba(6,7,9,0) 70%); }
+  .mods::before { background:radial-gradient(70% 30% at 40% 100%, rgba(145,161,119,.3), rgba(6,7,9,0) 70%); }
+  .vcard, .ch { background:linear-gradient(rgba(203,227,238,.03), rgba(203,227,238,.03)), rgba(6,7,9,.6); border:1px solid var(--hair); border-radius:32px;
+                box-shadow:inset 0 0 20px rgba(6,7,9,.2); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+  .vcard { padding:26px; }
+  .vknow ul { display:grid; gap:6px; }
+  .vknow li, .vknow li:last-child { align-items:center; min-height:40px; padding:8px 12px; font-size:14px; font-weight:500; border:1px solid rgba(203,227,238,.06); border-radius:10px;
+              background:rgba(203,227,238,.04); box-shadow:inset 0 0 20px rgba(6,7,9,.1); }
+  .vknow li span { color:#CBCDCD; }
+  .vtabs { background:var(--night); box-shadow:inset 0 0 0 1px #1C1F21; }
+  .vtabs button { color:rgba(255,255,255,.5); }
+  .vphone { box-shadow:0 0 0 1px var(--hair), 0 60px 120px -30px rgba(49,116,142,.8); }
+  .vsum { border-top-color:var(--hair); }
+
+  /* what Mibu does: their product text block (label, 42px line, grey text) beside a dark glass panel; no blurred halo */
+  .bigring-halo { display:none; }
+  .ch-h { font-size:clamp(30px, 3.3vw, 42px); line-height:1; letter-spacing:-.03em; }
+  .ch-sub { font-size:16px; font-weight:500; line-height:1.4; color:#A7AFB0; }
+  .ch .mini { color:#fff; background:linear-gradient(rgba(203,227,238,.03), rgba(203,227,238,.03)), rgba(6,7,9,.85); border:1px solid var(--hair); border-radius:16px;
+              box-shadow:inset 0 0 20px rgba(6,7,9,.2); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+  .ch .mini small { color:rgba(255,255,255,.5); }
+  .ch .mini p { border-bottom-color:rgba(203,227,238,.08); font-weight:500; }
+  .ch .mini .tick { background:#59A9BF; color:var(--night); }
+  @media (min-width:880px) and (prefers-reduced-motion:no-preference) { .js .ch { -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; } }
+
+  /* the chat under the calls sits in a smoke box, like their research box; its coloured ring is gone */
+  .hs-sec { background:#fff; }
+  .halo { display:none; }
+  .hs { max-width:1200px; width:calc(100% - 40px); padding:36px 32px; border-radius:32px;
+        background:radial-gradient(50% 60% at 12% 8%, #E6F1F6, rgba(230,241,246,0) 70%), radial-gradient(60% 70% at 92% 100%, #5F9FB6, rgba(95,159,182,0) 72%),
+                   radial-gradient(40% 50% at 70% 10%, #8FB3C4, rgba(143,179,196,0) 70%), #A9BFCD; }
+  .hs .cap { color:var(--muted); }
+  .hs-sec { padding-bottom:90px; }
+  @media (min-width:880px) and (prefers-reduced-motion:no-preference) { .js .hs { top:70px; padding-bottom:36px; } }
+  .frame { background:rgba(255,255,255,.5); border-color:rgba(255,255,255,.6); box-shadow:0 40px 80px -40px rgba(25,65,92,.6); }
+
+  /* white sheets: flat grey tiles, 20 to 24px corners, no drop shadows */
+  .day-fill { background:linear-gradient(180deg, #4056F4, #59A9BF); }
+  .day-list h3 { font-size:24px; letter-spacing:-.03em; }
+  .orb { background:var(--soft); border-color:rgba(6,7,9,.06); box-shadow:none; }
+  .card h3 { font-size:clamp(24px, 2.4vw, 30px); letter-spacing:-.03em; }
+  .card .txt p, .three p { font-size:16px; font-weight:500; line-height:1.45; }
+  .card .pic { background:radial-gradient(50% 60% at 14% 8%, #E6F1F6, rgba(230,241,246,0) 70%), radial-gradient(70% 80% at 90% 100%, #5F9FB6, rgba(95,159,182,0) 72%), #A9BFCD; }
+  .banner { border:1px solid var(--hair); background:radial-gradient(60% 120% at 30% 120%, rgba(49,116,142,.45), rgba(6,7,9,0) 70%), var(--night); }
+  .three > * { border-radius:24px; padding:28px; }
+  .three > *:hover { box-shadow:none; background:#EFF0F0; }
+  .three h3 { font-size:22px; font-weight:500; letter-spacing:-.03em; }
+  .who li { background:var(--soft); box-shadow:none; border-radius:20px; padding:22px 30px; font-size:16px; }
+  .faq summary { font-weight:500; letter-spacing:-.01em; }
 
   @media (max-width:860px) {
     header nav { display:none; }
